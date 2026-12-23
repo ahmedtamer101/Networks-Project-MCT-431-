@@ -11,7 +11,7 @@ Message formats are in `docs/messages.md` (sections 3, 4, 5, 6, 7, 8). This file
 ## One-time setup
 1. **Hotspot.** Windows 11: Settings > Network & internet > Mobile hotspot. Turn it **On**. Set "Network band" to **2.4 GHz** (the ESP32 cannot use 5 GHz). Note the network name and password shown there.
 2. **Wi-Fi secrets for B.** Open `firmware/station_b/include/secrets.h` in the editor and type your hotspot name and password between the quotes. Save. This file is git-ignored and is never committed. The committed template is `secrets.example.h`.
-3. **Firewall.** Nothing to change for this link. The gateway makes an *outgoing* TCP connection to B, and Windows allows outgoing connections by default. (When Mosquitto on port 1883 and the web page on 8080 are added later, those need an *incoming* rule; that step will be given then.)
+3. **Firewall.** Nothing to change for this link. The gateway makes an *outgoing* TCP connection to B, and Windows allows outgoing connections by default. (Mosquitto on port 1883 and the web page on 8080 do need an *incoming* rule: see `docs/operator_interface.md`.)
 4. Python packages: `pip install pyserial` (already installed).
 
 ## Flash
@@ -20,6 +20,9 @@ cd firmware/station_a ; pio run -t upload      # A on COM6
 cd firmware/station_b ; pio run -t upload      # B on COM5
 ```
 Check the ports first with `pio device list` (Windows can renumber them).
+
+## Run the operator web page + MQTT instead
+See `docs/operator_interface.md` (`python -m s7gw.server`). The command below is the older one-batch command-line runner; both use the same gateway core.
 
 ## Run one batch (from the repo root)
 ```

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production &amp; Inspection - Operator</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1c2230; --mute:#5d6678; --line:#d9dde5; --accent:#1d5fd1;
+          --ok:#1a7f45; --warn:#9a6200; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; background:var(--ink); color:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  #link { margin-left:auto; font-size:13px; }
+  main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  section.wide { grid-column:1 / -1; }
+  h2 { margin:0 0 12px; font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
+  label { display:block; margin-bottom:10px; font-size:13px; color:var(--mute); }
+  input[type=number] { display:block; width:100%; margin-top:3px; padding:7px 8px; font-size:15px; border:1px solid var(--line); border-radius:5px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .modes { display:flex; gap:16px; margin-bottom:12px; }
+  .modes label { margin:0; color:var(--ink); font-size:15px; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  button { padding:9px 16px; font-size:15px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.danger { color:var(--bad); border-color:var(--bad); }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  .state { display:inline-block; padding:4px 14px; border-radius:99px; font-weight:700; font-size:18px; border:2px solid; }
+  .s-Idle { color:var(--mute); } .s-Running { color:var(--ok); } .s-Paused { color:var(--warn); } .s-Fault { color:var(--bad); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; text-align:center; }
+  .stats div { background:var(--bg); border-radius:6px; padding:8px 4px; }
+  .stats b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
+  .stats span { font-size:12px; color:var(--mute); }
+  .bar { height:10px; background:var(--bg); border-radius:5px; overflow:hidden; border:1px solid var(--line); }
+  .bar i { display:block; height:100%; background:var(--accent); width:0; transition:width .2s; }
+  .row { display:flex; justify-content:space-between; margin:6px 0; font-size:14px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; background:var(--bad); }
+  .dot.up { background:var(--ok); }
+  #msg { margin-top:12px; padding:8px 10px; border-radius:6px; font-size:14px; display:none; }
+  #msg.ok { display:block; background:#e6f4ec; color:var(--ok); }
+  #msg.err { display:block; background:#fbe9e7; color:var(--bad); }
+  #fault { display:none; margin-top:10px; padding:8px 10px; background:#fbe9e7; color:var(--bad); border-radius:6px; font-size:14px; }
+  ul#events { list-style:none; margin:0; padding:0; max-height:200px; overflow:auto; font-size:14px; font-variant-numeric:tabular-nums; }
+  ul#events li { padding:3px 0; border-bottom:1px solid var(--bg); }
+  .PASS { color:var(--ok); font-weight:600; } .FAIL { color:var(--bad); font-weight:600; }
+  .note { font-size:13px; color:var(--mute); margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Production &amp; Inspection Network</h1>
+  <span id="link">connecting...</span>
+</header>
+<main>
+  <section>
+    <h2>Mode</h2>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="production" checked> Production</label>
+      <label><input type="radio" name="mode" value="benchmark"> Benchmarking</label>
+    </div>
+    <p class="note" id="modenote">Mode can only be changed while Idle. Benchmarking is a placeholder for now.</p>
+
+    <h2 style="margin-top:18px">Batch settings</h2>
+    <div class="grid2">
+      <label>Batch size (parts)<input type="number" id="target" min="1" max="65535" value="20"></label>
+      <label>Production cycle time (ms)<input type="number" id="cycle_ms" min="10" max="60000" value="500"></label>
+      <label>Inspection time (ms)<input type="number" id="inspect_ms" min="0" max="60000" value="300"></label>
+      <span></span>
+      <label>N (reject rule)<input type="number" id="N" min="1" max="65535" placeholder="1 to 65535"></label>
+      <label>K (reject rule)<input type="number" id="K" min="0" max="65535" placeholder="0 to 65535"></label>
+    </div>
+    <p class="note">A part is rejected when (part_id + K) mod N = 0. Station B decides this.</p>
+    <div class="btns">
+      <button id="b-start" class="primary">Start</button>
+      <button id="b-pause">Pause</button>
+      <button id="b-resume">Resume</button>
+      <button id="b-stop" class="danger">Stop</button>
+    </div>
+    <div id="msg"></div>
+  </section>
+
+  <section>
+    <h2>Live status</h2>
+    <span class="state s-Idle" id="state">Idle</span>
+    <span id="modeview" style="margin-left:10px;color:var(--mute)"></span>
+    <div id="fault"></div>
+    <div class="stats">
+      <div><b id="c-produced">0</b><span>produced</span></div>
+      <div><b id="c-inspected">0</b><span>inspected</span></div>
+      <div><b id="c-accepted">0</b><span>accepted (PASS)</span></div>
+      <div><b id="c-rejected">0</b><span>rejected (FAIL)</span></div>
+    </div>
+    <div class="row"><span>Batch progress</span><span id="progress-t">0 / 0</span></div>
+    <div class="bar"><i id="progress"></i></div>
+    <div class="row" style="margin-top:12px"><span>Inspection queue</span><span id="queue-t">0 / 16</span></div>
+    <div class="bar"><i id="queue"></i></div>
+    <div class="row" style="margin-top:14px"><span><span class="dot" id="a-dot"></span>Station A (production)</span><span id="a-t">-</span></div>
+    <div class="row"><span><span class="dot" id="b-dot"></span>Station B (inspection)</span><span id="b-t">-</span></div>
+  </section>
+
+  <section class="wide">
+    <h2>Recent results</h2>
+    <ul id="events"></ul>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let last = null;
+
+function show(text, ok) { const m = $("msg"); m.textContent = text; m.className = ok ? "ok" : "err"; }
+
+function render(s) {
+  last = s;
+  const st = $("state"); st.textContent = s.state; st.className = "state s-" + s.state;
+  $("modeview").textContent = "mode: " + s.mode;
+  $("c-produced").textContent = s.batch.produced; $("c-inspected").textContent = s.batch.inspected;
+  $("c-accepted").textContent = s.batch.accepted; $("c-rejected").textContent = s.batch.rejected;
+  const tg = s.batch.target;
+  $("progress-t").textContent = s.batch.inspected + " / " + tg;
+  $("progress").style.width = (tg ? 100 * s.batch.inspected / tg : 0) + "%";
+  $("queue-t").textContent = s.queue.depth + " / " + s.queue.capacity;
+  $("queue").style.width = (100 * s.queue.depth / s.queue.capacity) + "%";
+  for (const d of ["a", "b"]) {
+    const c = s[d];
+    $(d + "-dot").className = "dot" + (c.conn ? " up" : "");
+    $(d + "-t").textContent = c.conn ? "connected, last heartbeat " + c.hb_age_ms + " ms ago"
+                                     : (c.hb_age_ms === null ? "not connected" : "STALE: no heartbeat for " + c.hb_age_ms + " ms");
+  }
+  const f = $("fault");
+  if (s.state === "Fault") { f.style.display = "block"; f.textContent = "Fault: " + (s.fault || "unknown") + ". Press Stop to acknowledge."; }
+  else f.style.display = "none";
+  const idle = s.state === "Idle";
+  $("b-start").disabled = !idle || s.mode !== "production";
+  $("b-pause").disabled = s.state !== "Running";
+  $("b-resume").disabled = s.state !== "Paused";
+  $("b-stop").disabled = idle;
+  document.querySelectorAll("input[name=mode]").forEach(r => { r.disabled = !idle; r.checked = (r.value === s.mode); });
+  document.querySelectorAll("section input[type=number]").forEach(i => { i.disabled = !idle; });
+}
+
+function addEvent(e) {
+  const li = document.createElement("li");
+  if (e.type === "part_result") {
+    li.append("part " + e.part_id + " (job " + e.job_id + "): ");
+    const v = document.createElement("span"); v.className = e.verdict; v.textContent = e.verdict; li.append(v);
+  } else { li.textContent = "FAULT: " + e.reason; li.className = "FAIL"; }
+  const ul = $("events"); ul.prepend(li);
+  while (ul.children.length > 100) ul.removeChild(ul.lastChild);
+}
+
+async function send(action, body) {
+  try {
+    const r = await fetch("/api/" + action, { method: "POST", headers: { "Content-Type": "application/json" },
+                                              body: JSON.stringify(body || {}) });
+    const j = await r.json();
+    if (j.status === "accepted") show(action + ": accepted" + (j.detail ? " (" + j.detail + ")" : ""), true);
+    else show(action + " rejected: " + j.reason + (j.detail ? " - " + j.detail : ""), false);
+  } catch (e) { show(action + ": could not reach the gateway", false); }
+}
+
+function num(id) { const v = $(id).value.trim(); return v === "" ? null : Number(v); }
+
+$("b-start").onclick = () => {
+  const body = { target: num("target"), cycle_ms: num("cycle_ms"), inspect_ms: num("inspect_ms"), N: num("N"), K: num("K") };
+  if (body.N === null || body.K === null) { show("Type N and K first (they are not pre-set).", false); return; }
+  $("events").innerHTML = "";
+  send("start", body);
+};
+$("b-pause").onclick = () => send("pause");
+$("b-resume").onclick = () => send("resume");
+$("b-stop").onclick = () => send("stop");
+document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => send("set_mode", { mode: r.value }));
+
+function connect() {
+  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onopen = () => { $("link").textContent = "live"; };
+  ws.onmessage = m => { const d = JSON.parse(m.data); if (d.type === "status") render(d); else addEvent(d); };
+  ws.onclose = () => { $("link").textContent = "connection lost, retrying..."; if (last) { last.a.conn = last.b.conn = false; render(last); }
+                       setTimeout(connect, 1000); };
+}
+connect();
+</script>
+</body>
+</html>

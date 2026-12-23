@@ -36,3 +36,8 @@ Thumbs.db
 
 # --- Gateway run-time state (id counters) ---
 gateway/state/
+
+# --- Mosquitto / gateway runtime ---
+mosquitto/mosquitto.log
+mosquitto/passwd
+gateway/secrets.json

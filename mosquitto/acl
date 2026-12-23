@@ -1,0 +1,39 @@
+# Who may publish (write) and subscribe (read) to which topics. See docs/messages.md section 9.
+# A client that publishes to a topic it may not write to is dropped by the broker and the broker logs it.
+
+user gateway
+topic write s7/op/ack
+topic write s7/gw/#
+topic write s7/b/job
+topic write s7/b/cmd
+topic write s7/a/cmd
+topic write s7/bench/b/req
+topic read s7/op/cmd
+topic read s7/a/#
+topic read s7/b/#
+topic read s7/bench/b/resp
+
+user station_a
+topic write s7/a/part
+topic write s7/a/ack
+topic write s7/a/hb
+topic write s7/a/online
+topic read s7/a/cmd
+
+user station_b
+topic write s7/b/ack
+topic write s7/b/result
+topic write s7/b/hb
+topic write s7/b/online
+topic write s7/bench/b/resp
+topic read s7/b/job
+topic read s7/b/cmd
+topic read s7/bench/b/req
+
+user operator
+topic write s7/op/cmd
+topic read s7/gw/#
+topic read s7/op/ack
+
+user viewer
+topic read s7/gw/#

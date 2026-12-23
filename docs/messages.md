@@ -119,6 +119,7 @@ The gateway answers with an `ack` (5.3). `rejected` with reason `queue_full` is 
 {"v":1,"type":"ack","job_id":41,"status":"accepted","dup":true}
 ```
 `status` is `accepted` or `rejected`. `reason` (when rejected): `bad_json`, `bad_type`, `bad_field`, `out_of_range`, `no_rule` (job before any rule), `busy`, `bad_state`, `queue_full`, `unauthorized`.
+Operator interface only (section 9): `device_not_ready` (A or B not connected in time), `device_error` (a device did not answer), `device_rejected` (a device refused the command).
 `"dup":true` means "I have seen this id before; I did not do it again" (section 8).
 
 ### 5.4 Completion: `result` (jobs) and `done` (commands)
@@ -226,11 +227,21 @@ For the benchmark, publisher and subscriber both use the QoS under test (the del
 | `set_mode` | `mode`: `production` or `benchmark` | Req. I |
 | `start` | `target` 1..65535, `cycle_ms` 10..60000, `inspect_ms` 0..60000, `N` 1..65535, `K` 0..65535 | start a batch |
 | `pause`, `resume`, `stop` | - | state change |
-| `set_params` | any of `cycle_ms`, `inspect_ms`, `N`, `K` | change live |
 
 **Authentication and validation, two layers:**
 1. **Broker:** a client must log in with user + password, and the ACL only lets `operator` publish to `s7/op/cmd`. Wrong login: connection refused. Not allowed on a topic: the broker drops the publish. Both are recorded in the Mosquitto log.
 2. **Gateway:** every command must have the correct `token` (a shared secret kept in the git-ignored gateway config), a unique `cmd_id`, a known `action`, and all fields in range, and the action must be legal in the current state. A command that fails is **not executed**, an `ack` with `status":"rejected"` and `reason` (`unauthorized`, `bad_json`, `bad_field`, `out_of_range`, `bad_state`, ...) is published on `s7/op/ack`, and a line is written to the gateway log (time, reason, raw text cut to 200 bytes, never the token).
+**Answer (`s7/op/ack`)**, one per command, published after the gateway has carried the command out (for `start`: after A and B confirmed it):
+```
+{"v":1,"type":"ack","status":"accepted","state":"Running","cmd_id":501}
+{"v":1,"type":"ack","status":"rejected","reason":"unauthorized","detail":"missing or wrong token","state":"Idle","cmd_id":502}
+{"v":1,"type":"ack","status":"accepted","state":"Running","cmd_id":501,"dup":true}
+```
+A command that is not valid JSON has no readable `cmd_id`, so its ack has none. The same `cmd_id` again is answered again with `"dup":true` and is **not executed again** (the last 256 ids are remembered; a rejected command's id is remembered too, so a corrected command needs a new `cmd_id`). A wrong token is never remembered.
+Changing N, K or the times while a batch runs is **not** implemented: they are sent with `start`.
+
+**Operator web page (same checks, no token):** `POST /api/<action>` with a JSON body and `Content-Type: application/json`, actions `set_mode`, `start`, `pause`, `resume`, `stop`; `GET /api/status`; `GET /ws` (WebSocket, status every change and every 1 s, plus `part_result` and `fault` events). HTTP codes: 200 accepted, 400 bad_json/bad_type/bad_field/out_of_range, 409 bad_state, 415 wrong content type, 503 device_not_ready/device_error. The page has **no login**: anyone who can reach port 8080 can use it. The firewall rule limits that to the hotspot (`docs/operator_interface.md`).
+**Logs:** every operator command, accepted or rejected, from MQTT or HTTP, is one line in `results/logs/<time>_operator_cmds.jsonl` (time, source, who, action, cmd_id, status, reason, raw text cut to 200 characters with the token replaced by `***`). The broker's own refusals (wrong password, ACL) are in `mosquitto/mosquitto.log`.
 Limits to state honestly: MQTT here runs without TLS, so the password and token travel in clear text on our own hotspot; this is "basic" access control, not strong security.
 
 ### Gateway status (`s7/gw/status`, retained, published on every change and every 1 s)
