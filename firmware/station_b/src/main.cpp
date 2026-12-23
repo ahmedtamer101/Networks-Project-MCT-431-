@@ -1,13 +1,278 @@
+// station_b - Inspection station (ESP32 B).
+// Talks to the gateway over Wi-Fi, TCP port 5000, length-prefixed JSON (docs/messages.md 4, 5).
+// B is the ONLY place where the verdict is computed (Req. III):
+//     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
+// N and K are never stored in firmware; they arrive at run time in a `set_rule` command.
 #include <Arduino.h>
+#include <ArduinoJson.h>
+#include <ESPmDNS.h>
+#include <WiFi.h>
+#include <idtable.h>
+#include <lenframe.h>
+#include "secrets.h"
 
-static const char* STATION_NAME = "station_b";
+static const char* DEV = "station_b";
+static const uint16_t PORT_PROD = 5000;
+static const uint32_t HB_PERIOD_MS = 1000;
+
+WiFiServer server(PORT_PROD);
+WiFiClient client;
+static uint8_t rxBuf[512];
+s7::LenFrameDecoder decoder(rxBuf, sizeof(rxBuf));
+
+// ---- run-time settings (all come from the gateway) ----
+static bool ruleSet = false;
+static uint32_t ruleN = 1, ruleK = 0;
+static uint32_t inspectMs = 300;  // default until the gateway sends set_inspect_ms
+
+// ---- what we remember about ids already seen (duplicate prevention) ----
+struct CmdRec { const char* result = "applied"; };
+struct JobRec {
+  bool finished = false;
+  uint32_t partId = 0;
+  bool fail = false;
+  uint32_t N = 0, K = 0;
+};
+static s7::IdTable<CmdRec, 32> seenCmds;
+static s7::IdTable<JobRec, 32> seenJobs;
+
+// ---- the job being inspected right now ----
+static bool busy = false;
+static uint32_t curJob = 0, curPart = 0, curN = 1, curK = 0;
+static uint32_t curStart = 0;
+
+static uint32_t hbSeq = 0, lastHb = 0;
+
+static void logf(const char* fmt, ...) {
+  char line[200];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(line, sizeof(line), fmt, ap);
+  va_end(ap);
+  Serial.printf("[%lu] %s\n", (unsigned long)millis(), line);
+}
+
+// Serialize + frame + write. Returns true if the bytes were handed to the TCP socket.
+static bool sendDoc(JsonDocument& doc) {
+  if (!client || !client.connected()) return false;
+  char json[256];
+  size_t n = serializeJson(doc, json, sizeof(json));
+  uint8_t out[2 + 256];
+  size_t m = s7::lenframe_encode((const uint8_t*)json, n, out, sizeof(out));
+  if (m == 0) return false;
+  logf("TX %.*s", (int)n, json);
+  return client.write(out, m) == m;
+}
+
+static void sendAck(const char* idKey, uint32_t id, bool hasId, bool accepted,
+                    const char* reason, bool dup) {
+  JsonDocument d;
+  d["v"] = 1;
+  d["type"] = "ack";
+  if (hasId) d[idKey] = id;
+  d["status"] = accepted ? "accepted" : "rejected";
+  if (!accepted) d["reason"] = reason;
+  if (dup) d["dup"] = true;
+  sendDoc(d);
+}
+
+static void sendDone(uint32_t cmdId, const char* result) {
+  JsonDocument d;
+  d["v"] = 1;
+  d["type"] = "done";
+  d["cmd_id"] = cmdId;
+  d["result"] = result;
+  sendDoc(d);
+}
+
+static void sendResult(uint32_t jobId, const JobRec& r) {
+  JsonDocument d;
+  d["v"] = 1;
+  d["type"] = "result";
+  d["job_id"] = jobId;
+  d["part_id"] = r.partId;
+  d["verdict"] = r.fail ? "FAIL" : "PASS";
+  d["N"] = r.N;
+  d["K"] = r.K;
+  sendDoc(d);
+}
+
+static void sendHb() {
+  JsonDocument d;
+  d["v"] = 1;
+  d["type"] = "hb";
+  d["dev"] = DEV;
+  d["seq"] = hbSeq++;
+  d["up_ms"] = (uint32_t)millis();
+  d["state"] = busy ? "Running" : "Idle";
+  d["rule_set"] = ruleSet;
+  d["busy"] = busy;
+  sendDoc(d);
+}
+
+// Read a required unsigned-integer field. false = missing or not an integer.
+static bool getU32(JsonVariantConst v, uint32_t& out) {
+  if (!v.is<uint32_t>()) return false;
+  out = v.as<uint32_t>();
+  return true;
+}
+
+static void handleSetRule(JsonDocument& doc) {
+  uint32_t cmd, n, k;
+  if (!getU32(doc["cmd_id"], cmd)) return sendAck("cmd_id", 0, false, false, "bad_field", false);
+  if (!getU32(doc["N"], n) || !getU32(doc["K"], k)) return sendAck("cmd_id", cmd, true, false, "bad_field", false);
+  CmdRec* seen = seenCmds.find(cmd);
+  if (seen) {  // same id again: do NOT execute again, repeat the answers
+    sendAck("cmd_id", cmd, true, true, nullptr, true);
+    sendDone(cmd, seen->result);
+    return;
+  }
+  if (n < 1 || n > 65535 || k > 65535) return sendAck("cmd_id", cmd, true, false, "out_of_range", false);
+  seenCmds.add(cmd);
+  sendAck("cmd_id", cmd, true, true, nullptr, false);  // acceptance
+  ruleN = n; ruleK = k; ruleSet = true;                // applied live
+  logf("RULE applied N=%lu K=%lu", (unsigned long)n, (unsigned long)k);
+  sendDone(cmd, "applied");                            // completion
+}
+
+static void handleSetInspect(JsonDocument& doc) {
+  uint32_t cmd, ms;
+  if (!getU32(doc["cmd_id"], cmd)) return sendAck("cmd_id", 0, false, false, "bad_field", false);
+  if (!getU32(doc["ms"], ms)) return sendAck("cmd_id", cmd, true, false, "bad_field", false);
+  CmdRec* seen = seenCmds.find(cmd);
+  if (seen) {
+    sendAck("cmd_id", cmd, true, true, nullptr, true);
+    sendDone(cmd, seen->result);
+    return;
+  }
+  if (ms > 60000) return sendAck("cmd_id", cmd, true, false, "out_of_range", false);
+  seenCmds.add(cmd);
+  sendAck("cmd_id", cmd, true, true, nullptr, false);
+  inspectMs = ms;
+  logf("INSPECT time set to %lu ms", (unsigned long)ms);
+  sendDone(cmd, "applied");
+}
+
+static void handleJob(JsonDocument& doc) {
+  uint32_t job, part;
+  if (!getU32(doc["job_id"], job)) return sendAck("job_id", 0, false, false, "bad_field", false);
+  if (!getU32(doc["part_id"], part)) return sendAck("job_id", job, true, false, "bad_field", false);
+  JobRec* seen = seenJobs.find(job);
+  if (seen) {  // duplicate: never inspect twice. Repeat ack, and the result if we already have it.
+    sendAck("job_id", job, true, true, nullptr, true);
+    if (seen->finished) sendResult(job, *seen);
+    return;
+  }
+  if (part < 1) return sendAck("job_id", job, true, false, "out_of_range", false);
+  if (!ruleSet) return sendAck("job_id", job, true, false, "no_rule", false);
+  if (busy) return sendAck("job_id", job, true, false, "busy", false);
+  JobRec* rec = seenJobs.add(job);
+  rec->partId = part;
+  rec->N = ruleN;  // remember which rule this job will use
+  rec->K = ruleK;
+  busy = true;
+  curJob = job; curPart = part; curN = ruleN; curK = ruleK;
+  curStart = millis();
+  sendAck("job_id", job, true, true, nullptr, false);  // acceptance
+}
+
+static void handleMessage(const uint8_t* data, size_t n) {
+  logf("RX %.*s", (int)n, (const char*)data);
+  JsonDocument doc;
+  if (deserializeJson(doc, (const char*)data, n)) return sendAck("", 0, false, false, "bad_json", false);
+  if (!doc.is<JsonObject>() || doc["v"] != 1) return sendAck("", 0, false, false, "bad_field", false);
+  const char* type = doc["type"] | "";
+  if (!strcmp(type, "set_rule")) handleSetRule(doc);
+  else if (!strcmp(type, "set_inspect_ms")) handleSetInspect(doc);
+  else if (!strcmp(type, "job")) handleJob(doc);
+  else if (!strcmp(type, "ack") || !strcmp(type, "hb")) { /* nothing to do */ }
+  else sendAck("", 0, false, false, "bad_type", false);
+}
+
+// Called every loop: finish the job when the inspection time has passed.
+static void inspectionTick() {
+  if (!busy) return;
+  if (millis() - curStart < inspectMs) return;
+  JobRec* rec = seenJobs.find(curJob);
+  if (rec) {
+    // THE VERDICT (Req. III): reject when (part_id + K) mod N == 0.
+    rec->fail = (((uint64_t)curPart + curK) % curN) == 0;
+    rec->finished = true;
+    logf("VERDICT job=%lu part=%lu N=%lu K=%lu -> %s", (unsigned long)curJob, (unsigned long)curPart,
+         (unsigned long)curN, (unsigned long)curK, rec->fail ? "FAIL" : "PASS");
+    busy = false;
+    sendResult(curJob, *rec);  // completion
+  } else {
+    busy = false;
+  }
+}
+
+static void connectWifi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false);  // power save OFF: otherwise latency numbers are distorted
+  WiFi.setHostname("station-b");
+  WiFi.setAutoReconnect(true);
+  logf("Joining Wi-Fi '%s' ...", WIFI_SSID);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  uint32_t t0 = millis();
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    if (millis() - t0 > 20000) {
+      logf("Wi-Fi not connected (status %d). Check secrets.h, hotspot is ON and on 2.4 GHz. Retrying.", (int)WiFi.status());
+      WiFi.disconnect();
+      WiFi.begin(WIFI_SSID, WIFI_PASS);
+      t0 = millis();
+    }
+  }
+  WiFi.setSleep(false);
+  logf("Wi-Fi OK. IP=%s RSSI=%d dBm", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+}
 
 void setup() {
   Serial.begin(115200);
   delay(500);
+  logf("%s boot", DEV);
+  connectWifi();
+  if (MDNS.begin("station-b")) logf("mDNS name: station-b.local");
+  server.begin();
+  server.setNoDelay(true);
+  logf("TCP server listening on port %u", PORT_PROD);
 }
 
 void loop() {
-  Serial.printf("Hello from %s (uptime %lu ms)\n", STATION_NAME, millis());
-  delay(1000);
+  // A new connection from the gateway replaces the old one (the old one may be half-dead).
+  WiFiClient nc = server.accept();
+  if (nc) {
+    if (client) client.stop();
+    client = nc;
+    client.setNoDelay(true);  // TCP_NODELAY on
+    decoder = s7::LenFrameDecoder(rxBuf, sizeof(rxBuf));
+    lastHb = millis();
+    logf("Gateway connected from %s", client.remoteIP().toString().c_str());
+  }
+
+  if (client && !client.connected()) {
+    logf("Gateway disconnected");
+    client.stop();
+  }
+
+  if (client && client.connected()) {
+    int guard = 512;
+    while (client.available() && guard--) {
+      int r = decoder.feed((uint8_t)client.read());
+      if (r > 0) handleMessage(decoder.data(), (size_t)r);
+      else if (r < 0) {  // bad length: stream out of sync -> close, gateway reconnects
+        logf("Bad frame length: closing connection");
+        client.stop();
+        break;
+      }
+    }
+    if (client && millis() - lastHb >= HB_PERIOD_MS) {
+      lastHb = millis();
+      sendHb();
+    }
+  }
+
+  inspectionTick();
+  delay(1);
 }

@@ -33,3 +33,6 @@ venv/
 # --- OS / editor ---
 .DS_Store
 Thumbs.db
+
+# --- Gateway run-time state (id counters) ---
+gateway/state/
