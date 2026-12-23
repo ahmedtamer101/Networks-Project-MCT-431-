@@ -1,0 +1,7 @@
+{
+  "name": "s7proto",
+  "version": "0.1.0",
+  "description": "Shared protocol code: CRC-16, ATR record, SLIP, 2-byte length framing. Identical to gateway/s7proto (Python).",
+  "frameworks": "*",
+  "platforms": "*"
+}

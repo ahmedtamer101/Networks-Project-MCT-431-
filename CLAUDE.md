@@ -28,10 +28,16 @@ Network: the gateway PC provides the Wi-Fi (Windows mobile hotspot) so the team 
 - **ESP32 libraries:** `256dpi/arduino-mqtt` (MQTT), `emelianov/modbus-esp8266` (Modbus TCP server).
 - **Gateway:** Python 3.14 on Windows with `asyncio`, `pyserial`, `aiohttp` (HTTP + WebSocket), `paho-mqtt`, `pymodbus`. If a package has no 3.14 wheel, report it and do not silently switch Python versions.
 - **Broker:** Mosquitto with `password_file` and an ACL file, `allow_anonymous false`.
+  - Mosquitto 2.1.4 is already installed at `C:\Program Files\mosquitto` (not on PATH). Call it by full path, e.g. `& "C:\Program Files\mosquitto\mosquitto.exe"`, `mosquitto_passwd.exe`, `mosquitto_pub.exe`, `mosquitto_sub.exe`. Do not reinstall it.
 - **Integrity:** CRC-16/CCITT-FALSE: poly 0x1021, init 0xFFFF, no reflection, xorout 0x0000. Check value for ASCII `123456789` is `0x29B1`. Implement identically in C++ and Python and unit-test against that value.
 - **ESP32 Wi-Fi power save OFF** (`WiFi.setSleep(false)`), otherwise latency numbers are distorted.
 - **TCP_NODELAY on** for every TCP socket (ESP32 and gateway).
 - **One outstanding benchmark request at a time** (stop-and-wait). Next request is sent after the previous response or its deadline. The rate limiter paces sends; RTT is measured on the gateway with a monotonic clock (`time.perf_counter`).
+
+## Shared protocol code and tests
+- Message formats: `docs/messages.md` (ATR, SLIP, length framing, JSON messages, MQTT topics, Modbus registers).
+- C++: `firmware/lib/s7proto/` (both `platformio.ini` have `lib_extra_dirs = ../lib`). Python: `gateway/s7proto/`. Keep them byte-identical.
+- Tests (from the repo root): `python -I -m unittest discover -s gateway/tests -t gateway -v`. `test_cpp_parity.py` compiles the C++ with `g++` (installed) and compares its output with Python's. If you change either side, run the tests.
 
 ## Hardware (verified with esptool 4.11.0, 2026-12-24)
 | Board | Port | USB bridge | Chip | MAC |
