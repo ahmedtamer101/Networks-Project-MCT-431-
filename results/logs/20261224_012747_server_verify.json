@@ -1,0 +1,159 @@
+{
+ "log": "results/logs/20261224_012747_gateway.jsonl",
+ "all_ok": true,
+ "batches": [
+  {
+   "batch": 1,
+   "target": 20,
+   "cycle_ms": 500,
+   "inspect_ms": 300,
+   "N": 7,
+   "K": 3,
+   "job_ids": [
+    6118,
+    6137
+   ],
+   "accepted_PASS": 17,
+   "rejected_FAIL": 3,
+   "rejected_part_ids": [
+    4,
+    11,
+    18
+   ],
+   "duration_s": 10.36,
+   "pauses": [],
+   "checks": [
+    {
+     "check": "one result per job, none missing or extra",
+     "ok": true,
+     "detail": "20 results for 20 jobs; missing=[] extra=[]"
+    },
+    {
+     "check": "every verdict matches (part_id + K) mod N == 0",
+     "ok": true,
+     "detail": "mismatches: []"
+    },
+    {
+     "check": "B echoed the N and K the batch started with",
+     "ok": true,
+     "detail": "N=7 K=3; wrong echoes: 0"
+    },
+    {
+     "check": "final counts add up and equal the batch_complete event",
+     "ok": true,
+     "detail": "from results: accepted=17 rejected=3; event: {'target': 20, 'inspected': 20, 'accepted': 17, 'rejected': 3}"
+    },
+    {
+     "check": "each job: delivery, acceptance, completion once, no retry",
+     "ok": true,
+     "detail": "odd jobs: []"
+    },
+    {
+     "check": "no duplicate results from B",
+     "ok": true,
+     "detail": "0 repeated results"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "batch": 2,
+   "target": 200,
+   "cycle_ms": 500,
+   "inspect_ms": 300,
+   "N": 7,
+   "K": 3,
+   "job_ids": [
+    6138,
+    6337
+   ],
+   "accepted_PASS": 171,
+   "rejected_FAIL": 29,
+   "rejected_part_ids": [
+    4,
+    11,
+    18,
+    25,
+    32,
+    39,
+    46,
+    53,
+    60,
+    67,
+    74,
+    81,
+    88,
+    95,
+    102,
+    109,
+    116,
+    123,
+    130,
+    137,
+    144,
+    151,
+    158,
+    165,
+    172,
+    179,
+    186,
+    193,
+    200
+   ],
+   "duration_s": 118.37,
+   "pauses": [
+    [
+     311.68,
+     324.14
+    ],
+    [
+     334.19,
+     340.25
+    ]
+   ],
+   "checks": [
+    {
+     "check": "one result per job, none missing or extra",
+     "ok": true,
+     "detail": "200 results for 200 jobs; missing=[] extra=[]"
+    },
+    {
+     "check": "every verdict matches (part_id + K) mod N == 0",
+     "ok": true,
+     "detail": "mismatches: []"
+    },
+    {
+     "check": "B echoed the N and K the batch started with",
+     "ok": true,
+     "detail": "N=7 K=3; wrong echoes: 0"
+    },
+    {
+     "check": "final counts add up and equal the batch_complete event",
+     "ok": true,
+     "detail": "from results: accepted=171 rejected=29; event: {'target': 200, 'inspected': 200, 'accepted': 171, 'rejected': 29}"
+    },
+    {
+     "check": "each job: delivery, acceptance, completion once, no retry",
+     "ok": true,
+     "detail": "odd jobs: []"
+    },
+    {
+     "check": "no duplicate results from B",
+     "ok": true,
+     "detail": "0 repeated results"
+    },
+    {
+     "check": "pause 311.7s-324.1s (12.5 s): no job sent to B, no new part from A",
+     "ok": true,
+     "detail": "jobs sent: []; new parts: []"
+    },
+    {
+     "check": "pause 334.2s-340.2s (6.1 s): no job sent to B, no new part from A",
+     "ok": true,
+     "detail": "jobs sent: []; new parts: []"
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

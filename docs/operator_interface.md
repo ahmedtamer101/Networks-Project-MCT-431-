@@ -95,3 +95,19 @@ python -I -m unittest discover -s gateway/tests -t gateway -v
 With any MQTT client, server `192.168.137.1` port `1883`:
 - user `viewer` can only **read** `s7/gw/#` (status, events). Try: `mosquitto_sub -h 192.168.137.1 -u viewer -P <password from secrets.json> -t "s7/gw/#" -v`
 - user `operator` may publish to `s7/op/cmd` and read `s7/op/ack`. Command example: `{"v":1,"cmd_id":1,"token":"<token from secrets.json>","action":"pause"}`. Use a **new** `cmd_id` for every command.
+
+## Test record (2026-12-24, real boards, real broker, hotspot)
+Everything below ran once, with the page driven by hand. Files are in `results/logs/` with the prefix shown. The settings (cycle 500 ms, inspection 300 ms, N=7, K=3) were chosen by us; the examiner gives the real N and K at the demo.
+`python bench/verify_server_log.py results/logs/20261224_012747_gateway.jsonl` re-checks every verdict from B's own N and K echo, the counts, the three events per job, and the pauses (`20261224_012747_server_verify.json`).
+
+| Test | Result | Evidence |
+|---|---|---|
+| MQTT security, 20 steps | 20/20 passed. Broker refused a wrong password, a login with no password, a `viewer` publish to `s7/op/cmd`, an `operator` publish to `s7/b/job`. Gateway rejected and logged wrong token, no token, broken JSON, N out of range, wrong type, missing field, unknown action, `pause` while Idle, start in benchmark mode; a repeated `cmd_id` ran once. | `20261224_012756_mqtt_operator_test.json`, `20261224_012756_mosquitto_excerpt.log`, `20261224_012747_operator_cmds.jsonl` (rejected rows) |
+| Batch 1 from the page on the PC: 20 parts | 17 PASS, 3 FAIL. **FAIL = parts 4, 11, 18**, as the rule gives for N=7, K=3. 20 results, none missing, no retries, no duplicates. Took 10.4 s. | `20261224_012747_gateway.jsonl`, `..._server_verify.json` |
+| Batch 2: 200 parts, paused twice from the PC and the second laptop | 171 PASS, 29 FAIL (parts 4, 11, 18, ... every 7th, last is 200). Pause 1 lasted 12.5 s (PC), pause 2 lasted 6.1 s (second laptop, 192.168.137.216). During both: no job sent to B, no new part from A. Took 118.4 s, so about 18.6 s of it was pause. | same files; the laptop's address is in the `who` field of `..._operator_cmds.jsonl` |
+| Second laptop | Opened the page, WebSocket connected (2 clients), Pause and Resume accepted. | `..._server_console.txt`, `..._operator_cmds.jsonl` |
+
+What the page tests do **not** prove: nobody recorded the browser screen, so what the page looked like is not in the evidence; only what the gateway received and did is.
+
+### Known issue: junk bytes when the USB serial port is opened
+Both gateway starts today (and the committed pause test `20261224_011111_prod_pause.jsonl`) logged thousands of `serial junk` records within the first 0.57 s after COM6 opened: 6,151 copies of the 17 bytes `,"state":"Idle"}` and 49 copies of the first 32 bytes of A's heartbeat, 6,200 records in all, before any real heartbeat arrived. That is about 100 KB in half a second, which a 115200-baud line cannot carry (about 11 KB/s), so it is not data from A. A plain read of the same port (A sends one clean 81-byte heartbeat per second) showed no junk, and 8 later opens of the gateway's serial code showed none either. So it happens only sometimes. Likely cause (not proven): the Windows driver of the CP210x USB bridge returns stale buffer contents right after the port opens. Effect: none on results. Every piece failed the JSON check, was counted as junk and never trusted. Side effect: it makes the gateway log about 90% junk. Not fixed yet.
