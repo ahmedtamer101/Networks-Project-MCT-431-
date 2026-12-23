@@ -1,0 +1,39 @@
+{
+ "scenario": "wifi",
+ "ok": true,
+ "fault_reason": "job 4128 (part 46) not completed: B link down",
+ "stop_note": "A was already stopped (bad_state)",
+ "times": {
+  "t_interrupt": 27.491279,
+  "t_last_hb_before_fault": 27.021391,
+  "t_fault": 27.438838,
+  "t_restore": 44.525342,
+  "t_tcp_connected": 55.497916,
+  "t_first_hb_after_restore": 56.509208,
+  "t_both_healthy": 56.540165099999285,
+  "t_operator_stop": 56.57158729999355,
+  "t_first_result_recovery_batch": 57.238717
+ },
+ "measured": {
+  "detect_s": -0.052,
+  "detect_from_last_hb_s": 0.417,
+  "outage_s": 17.034,
+  "reconnect_s": 11.984,
+  "total_s": 29.018,
+  "back_in_production_s": 12.713
+ },
+ "recovery_batch": {
+  "target": 5,
+  "produced": 5,
+  "inspected": 5,
+  "accepted": 4,
+  "rejected": 1
+ },
+ "recovery_batch_ok": true,
+ "results_not_counted_job_ids": [],
+ "ignored_stale_or_duplicate_job_ids": [],
+ "settings": {
+  "cycle_ms": 500,
+  "inspect_ms": 300
+ }
+}

@@ -154,6 +154,9 @@ class Peer:
         finally:
             for d in (self.ack_w, self.done_w, self.sent_at, self.max_age):
                 d.pop(key, None)
+            for f in (ack_f, done_f):  # a link loss may have put an error on a future nobody awaited
+                if f is not None and f.done() and not f.cancelled():
+                    f.exception()     # (marks it as read; avoids "Future exception was never retrieved")
 
     def send_nowait(self, msg):
         """Fire-and-forget (used for the ack the gateway gives to A's parts)."""
@@ -180,6 +183,9 @@ class Gateway:
         self.batch_done = asyncio.Event()
         self.in_flight = None
         self.results = []
+        # +1 on every start and stop. A job that was sent in an older batch can never be counted
+        # (or cause a Fault) in a newer one: its answer is "stale" by definition.
+        self.batch_no = 0
 
     # ---- helpers ----
     def spawn(self, coro):
@@ -217,6 +223,9 @@ class Gateway:
             return
         self.fault_reason = reason
         self.log.say(f"FAULT: {reason}")
+        # Jobs that are not finished stay 'unfinished': never counted as accepted/rejected.
+        unfinished = ([self.in_flight] if self.in_flight is not None else []) + [j for j, _ in list(self.queue._queue)]
+        self.log.write("gw", "evt", event="fault", reason=reason, unfinished_job_ids=unfinished)
         self.set_state(FAULT)
         self.batch_done.set()
         self.spawn(self._stop_a())
@@ -298,22 +307,36 @@ class Gateway:
     # ---- dispatch to B ----
     async def dispatcher(self):
         while True:
-            if not self.active() or self.queue.empty():
+            # Only Running sends new jobs. Paused = the whole line holds: A makes no parts and B gets
+            # no new jobs (the one job already at B finishes and is counted). The queue keeps its parts.
+            if self.state != RUNNING or self.queue.empty():
                 await asyncio.sleep(0.005)
                 continue
             jid, pid = self.queue.get_nowait()
+            batch = self.batch_no
             self.in_flight = jid
             msg = {"v": 1, "type": "job", "job_id": jid, "part_id": pid}
             try:
                 _, res = await self.b.transact(msg, "job", jid, completion_timeout=self.inspect_ms / 1000 + self.cfg.completion_slack_s)
             except (Rejected, NoAck, NoCompletion, LinkDown) as e:
-                self.fault(f"job {jid} (part {pid}) not completed: {e}")  # stays 'unfinished', never counted
+                if batch == self.batch_no and self.active():
+                    self.fault(f"job {jid} (part {pid}) not completed: {e}")  # stays 'unfinished', never counted
+                else:
+                    self.log.say(f"job {jid}: {e} (its batch was already stopped/faulted: ignored)")
+                continue
+            finally:
+                self.in_flight = None
+            if batch != self.batch_no:
+                self.log.write("gw", "evt", event="old_batch_result_dropped", job_id=jid, msg=res)
+                self.log.say(f"result for job {jid} belongs to a stopped batch: NOT counted")
                 continue
             self.on_result(jid, pid, res)
 
     def on_result(self, jid, pid, res):
-        if self.state == FAULT:
-            return  # the batch already failed; do not count anything
+        if not self.active():  # Fault (or Idle): the batch already failed or ended; do not count anything
+            self.log.write("gw", "evt", event="result_not_counted", state=self.state, job_id=jid, msg=res)
+            self.log.say(f"result for job {jid} arrived in state {self.state}: NOT counted")
+            return
         verdict = res.get("verdict")
         if res.get("part_id") != pid or verdict not in ("PASS", "FAIL"):
             return self.fault(f"bad result for job {jid}: {str(res)[:100]}")
@@ -324,7 +347,6 @@ class Gateway:
             self.accepted += 1
         else:
             self.rejected += 1
-        self.in_flight = None
         self.results.append((jid, pid, verdict))
         self.log.say(f"part {pid} (job {jid}): {verdict}   [{self.inspected}/{self.target}]")
         if self.inspected == self.target:
@@ -351,11 +373,15 @@ class Gateway:
         if self.state != IDLE:
             raise Rejected(f"bad_state ({self.state})")
         await self.wait_healthy()
+        if self.a.hb_state not in (None, IDLE):  # e.g. A still in Fault from an earlier problem
+            self.log.say(f"A reports {self.a.hb_state}: sending stop first")
+            await self._stop_a()
         self.fault_reason = None
         self.batch_done.clear()
         self.results = []
         while not self.queue.empty():
             self.queue.get_nowait()
+        self.batch_no += 1
         base = self.ids.job_base(target)
         self.reset_batch(target, base)
         self.rule, self.inspect_ms = (N, K), inspect_ms
@@ -366,28 +392,64 @@ class Gateway:
         self.set_state(RUNNING)
         self.log.say(f"BATCH START target={target} cycle={cycle_ms}ms inspect={inspect_ms}ms N={N} K={K} "
                      f"job_ids {base + 1}..{base + target}")
-        await self._cmd(self.a, "start", target=target, job_base=base)
+        try:
+            await self._cmd(self.a, "start", target=target, job_base=base)
+        except (Rejected, NoAck, NoCompletion, LinkDown) as e:
+            self.fault(f"station A did not start the batch: {e}")  # never sit in Running with nothing running
+            raise
+
+    async def _a_cmd_tolerant(self, type_):
+        """pause/resume for A. 'bad_state' from A is fine when A has already made every part
+        (A is Idle then); any other failure is a Fault."""
+        if self.produced >= self.target:
+            self.log.say(f"A has made all {self.target} parts: {type_} applies to the gateway only")
+            return
+        try:
+            await self._cmd(self.a, type_)
+        except Rejected as e:
+            if "bad_state" not in str(e):
+                self.fault(f"station A rejected {type_}: {e}")
+                raise
+            self.log.say(f"A answered bad_state to {type_} (it is not producing): gateway only")
+        except (NoAck, NoCompletion, LinkDown) as e:
+            self.fault(f"station A did not confirm {type_}: {e}")
+            raise
 
     async def pause(self):
         if self.state != RUNNING:
             raise Rejected(f"bad_state ({self.state})")
-        await self._cmd(self.a, "pause")
-        self.set_state(PAUSED)
+        self.set_state(PAUSED)  # first: no new job goes to B from now on
+        await self._a_cmd_tolerant("pause")
 
     async def resume(self):
         if self.state != PAUSED:
             raise Rejected(f"bad_state ({self.state})")
-        await self._cmd(self.a, "resume")
-        self.set_state(RUNNING)
+        await self._a_cmd_tolerant("resume")
+        if self.state == PAUSED:  # (not if A failed and we went to Fault)
+            self.set_state(RUNNING)
 
-    async def stop(self):
+    async def stop(self) -> str:
+        """Operator stop. Also the ONLY way out of Fault (the operator acknowledges the fault).
+        Always ends in Idle, even if A cannot be reached; returns a note on what A said."""
         if self.state == IDLE:
             raise Rejected("bad_state (Idle)")
-        try:
-            await self._cmd(self.a, "stop")
-        finally:
-            while not self.queue.empty():
-                self.queue.get_nowait()
-            self.fault_reason = None
-            self.set_state(IDLE)
-            self.batch_done.set()
+        old, reason = self.state, self.fault_reason
+        self.batch_no += 1  # anything still out there now belongs to an old batch: never counted
+        while not self.queue.empty():
+            self.queue.get_nowait()
+        self.fault_reason = None
+        self.set_state(IDLE)
+        self.batch_done.set()
+        if not self.a.healthy():
+            note = "A not connected (a rebooted A starts in Idle)"
+        else:
+            try:
+                await self._cmd(self.a, "stop")
+                note = "A confirmed stop"
+            except Rejected as e:
+                note = f"A was already stopped ({e})"
+            except (NoAck, NoCompletion, LinkDown) as e:
+                note = f"A did not confirm stop ({e}); A stops by itself when its parts are refused"
+        self.log.write("gw", "evt", event="operator_stop", old_state=old, fault_reason=reason, note=note)
+        self.log.say(f"STOP from {old}: {note}")
+        return note

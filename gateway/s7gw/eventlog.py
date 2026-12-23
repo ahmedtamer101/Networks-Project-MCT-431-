@@ -2,6 +2,7 @@
 Times: t = seconds on the gateway's monotonic clock (perf_counter) since the log opened;
 wall = local clock, for humans only."""
 import json
+import threading
 import time
 from datetime import datetime
 
@@ -11,6 +12,7 @@ class EventLog:
         self.t0 = time.perf_counter()
         self.f = open(path, "w", encoding="utf-8", buffering=1) if path else None
         self.echo = echo
+        self.lock = threading.Lock()  # test helpers may write from their own threads
 
     def now(self) -> float:
         return time.perf_counter() - self.t0
@@ -18,8 +20,9 @@ class EventLog:
     def write(self, link: str, direction: str, **fields):
         rec = {"t": round(self.now(), 6), "wall": datetime.now().isoformat(timespec="milliseconds"),
                "link": link, "dir": direction, **fields}
-        if self.f:
-            self.f.write(json.dumps(rec, separators=(",", ":")) + "\n")
+        with self.lock:
+            if self.f:
+                self.f.write(json.dumps(rec, separators=(",", ":")) + "\n")
         return rec
 
     def say(self, text: str):

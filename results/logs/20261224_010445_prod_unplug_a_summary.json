@@ -1,0 +1,39 @@
+{
+ "scenario": "unplug_a",
+ "ok": true,
+ "fault_reason": "station A disconnected",
+ "stop_note": "A was already stopped (bad_state)",
+ "times": {
+  "t_interrupt": 51.600626,
+  "t_last_hb_before_fault": 50.969059,
+  "t_fault": 51.786486,
+  "t_restore": 78.168767,
+  "t_tcp_connected": null,
+  "t_first_hb_after_restore": 78.598106,
+  "t_both_healthy": 78.62870459999976,
+  "t_operator_stop": 78.66032039999845,
+  "t_first_result_recovery_batch": 79.299496
+ },
+ "measured": {
+  "detect_s": 0.186,
+  "detect_from_last_hb_s": 0.817,
+  "outage_s": 26.568,
+  "reconnect_s": 0.429,
+  "total_s": 26.997,
+  "back_in_production_s": 1.131
+ },
+ "recovery_batch": {
+  "target": 5,
+  "produced": 5,
+  "inspected": 5,
+  "accepted": 4,
+  "rejected": 1
+ },
+ "recovery_batch_ok": true,
+ "results_not_counted_job_ids": [],
+ "ignored_stale_or_duplicate_job_ids": [],
+ "settings": {
+  "cycle_ms": 500,
+  "inspect_ms": 300
+ }
+}

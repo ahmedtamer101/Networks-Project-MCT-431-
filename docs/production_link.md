@@ -30,12 +30,20 @@ python -m s7gw --serial COM6 --b-host station-b.local --target 20 --cycle-ms 500
 Test options: `--pause-at 5 --resume-after 3` (pause then resume), `--queue-cap 2` with `--cycle-ms 50 --inspect-ms 1000` (production faster than inspection: exercises the full queue).
 Every message goes to `results/logs/<time>_gateway.jsonl`. Check a run with `python bench/verify_run.py <that file>`.
 
-## Policies (documented, as the project requires)
-- **Full queue (Req. IV): block production.** The gateway queue holds 16 jobs. When it is full the gateway answers A's part with `rejected / queue_full`. A holds that same part (same `job_id`), waits 200 ms and asks again. No part is lost, none is counted as produced until accepted, and nothing is dropped.
-- **Safe state (Req. IX): Fault.** No heartbeat from A or B for 3 s, a link error, no ack after 4 sends (1 s each), no result within `inspect_ms + 5 s`, a device reboot, or a result using the wrong N/K => Fault. The job stays "unfinished" (never counted), the gateway tells A to stop, and the operator must issue stop to return to Idle.
-- **Stale data:** a result is only accepted if its `job_id` is currently outstanding and it arrives within the maximum age (10 s, or the completion deadline if longer). Anything else is logged and ignored.
-- **Duplicates:** A and B each remember the last 32 ids; the same id again is acknowledged with `"dup":true` and not executed again. The gateway keeps its own counters on disk (`gateway/state/ids.json`) so a restart never reuses an id.
-- **Verdict:** computed only on B. The gateway just counts the PASS/FAIL that B reports and checks that B echoes the N and K it was given.
+## Policies
+Full-queue policy (block production), the four states, the safe state (Fault), stale and duplicate handling, with measured recovery times: **`docs/policies.md`**.
+Short version: a full queue makes A hold its part and ask again (nothing lost). Any disconnection, missing ack/result, reboot or wrong result means Fault: nothing more is counted, and the operator's `stop` returns to Idle. The verdict is computed only on B.
+
+## Hardware tests (production mode)
+Run from the repo root with the gateway **not** running. B's USB must be plugged into this PC, so its debug text goes into the same log.
+| Command | What you do | What it checks |
+|---|---|---|
+| `python bench/prod_fault_test.py --scenario pause` | nothing | pause/resume: A makes no part, B gets no job, queue kept, batch completes |
+| `python bench/b_dup_stale_test.py` | nothing | duplicate and stale jobs/commands sent to B over TCP (9 checks) |
+| `python bench/prod_fault_test.py --scenario unplug_a` | after `>>> READY`: unplug A's USB, wait ~10 s, plug it back in | Fault, reconnect, operator stop, 5-part recovery batch, times |
+| `python bench/prod_fault_test.py --scenario unplug_b` | same with B's USB | same |
+| `python bench/prod_fault_test.py --scenario wifi` | after `>>> READY`: Mobile hotspot Off, wait ~10 s, On | same |
+Each run writes `results/logs/<time>_<name>.jsonl` and `..._summary.json`. Fault tests add a row to `results/production_recovery.csv`.
 
 ## Hardware test record (2026-12-24, real boards, hotspot Wi-Fi)
 Logs are in `results/logs/`. Rule values were chosen by us for testing; the examiner gives the real N, K at the demo.
@@ -44,4 +52,6 @@ Logs are in `results/logs/`. Rule values were chosen by us for testing; the exam
 | run1_normal | 20 parts, cycle 500 ms, inspect 300 ms, N=7 K=3, queue 16 | 17 PASS, 3 FAIL (parts 4, 11, 18), 0 resends, queue never full | `run1_normal_gateway.jsonl`, `station_b_runs1-2_serial.txt`; `bench/verify_run.py` = OK |
 | run2_queuefull | 12 parts, cycle 50 ms, inspect 1000 ms, N=5 K=1, queue 2 | 10 PASS, 2 FAIL (parts 4, 9); production blocked 38 times by `queue_full`, no part lost | `run2_queuefull_gateway.jsonl`; verify = OK |
 | A alone | `bench/a_serial_check.py` | 10 of 10 checks pass | `a_serial_check.jsonl` |
-Not yet tested on hardware: Fault on disconnect/unplug, pause/resume through the gateway, stale-result and duplicate-job injection on B.
+| pause | 20 parts, cycle 300 ms, inspect 600 ms, paused 5 s | 6/6 checks pass, twice | `20261224_010340_prod_pause*`, `20261224_011111_prod_pause*` |
+| dup/stale on B | 9 checks, 3 runs | 9/9 each run | `*_b_dup_stale*` |
+| unplug A / unplug B / hotspot off | long batch, interrupted by hand | Fault each time, recovery batch 5/5 each time; times in `docs/policies.md` section 4 | `*_prod_unplug_a*`, `*_prod_unplug_b*`, `*_prod_wifi*`, `results/production_recovery.csv` |

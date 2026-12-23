@@ -2,6 +2,7 @@
 Use it for station B (its serial port is only for debug text). Do NOT use it on station A while the
 gateway runs: A's port carries SLIP frames and only one program can open the port.
 Run:  python bench/serial_log.py COM5 results/logs/station_b_serial.txt 60   (seconds; 0 = until Ctrl+C)"""
+import re
 import sys
 import time
 from datetime import datetime
@@ -21,6 +22,7 @@ with open(out, "w", encoding="utf-8", buffering=1) as f:
         while end is None or time.time() < end:
             line = s.readline()
             if line:
-                f.write(f"{datetime.now().isoformat(timespec='milliseconds')} {line.decode('utf-8', 'replace').rstrip()}\n")
+                text = re.sub(r"Joining Wi-Fi '.*?'", "Joining Wi-Fi '<redacted>'", line.decode('utf-8', 'replace').rstrip())
+                f.write(f"{datetime.now().isoformat(timespec='milliseconds')} {text}\n")
     except KeyboardInterrupt:
         pass

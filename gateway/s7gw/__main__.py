@@ -47,8 +47,8 @@ async def main():
     log.write("gw", "evt", event="run_config", args=vars(a), cfg=cfg.__dict__)
     log.say(f"log file: {log_path}")
 
-    gw.a.link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down)
-    gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down)
+    gw.a.link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down, retry_s=cfg.serial_retry_s)
+    gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down, retry_s=cfg.tcp_retry_s)
     await gw.a.link.start()
     await gw.b.link.start()
     bg = [asyncio.create_task(gw.monitor()), asyncio.create_task(gw.dispatcher())]

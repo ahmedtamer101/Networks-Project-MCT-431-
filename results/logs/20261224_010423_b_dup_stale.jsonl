@@ -1,0 +1,157 @@
+{"t":0.043436,"wall":"2026-12-24T01:04:23.474","link":"gw","dir":"evt","event":"run_config","args":{"b_host":"station-b.local","b_port":5000,"b_serial":"COM5","N":7,"K":3},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5},"git":{"firmware_commit":"e7739ce","gateway_commit":"87a7a9c-dirty"}}
+{"t":0.043561,"wall":"2026-12-24T01:04:23.474","link":"gw","dir":"info","text":"log file: d:\\s7\\networks\\project\\results\\logs\\20261224_010423_b_dup_stale.jsonl"}
+{"t":0.047249,"wall":"2026-12-24T01:04:23.478","link":"b_serial","dir":"evt","event":"port_open","port":"COM5","first":true}
+{"t":2.979001,"wall":"2026-12-24T01:04:26.410","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":2.990165,"wall":"2026-12-24T01:04:26.421","link":"b_serial","dir":"rx","text":"[755759] Gateway connected from 192.168.137.1"}
+{"t":3.990677,"wall":"2026-12-24T01:04:27.421","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":68,"up_ms":756759,"state":"Idle","rule_set":true,"busy":false}}
+{"t":3.997753,"wall":"2026-12-24T01:04:27.429","link":"b_serial","dir":"rx","text":"[756760] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":68,\"up_ms\":756759,\"state\":\"Idle\",\"rule_set\":true,\"busy\":false}"}
+{"t":4.072807,"wall":"2026-12-24T01:04:27.504","link":"gw","dir":"info","text":"B connected (heartbeat OK)"}
+{"t":4.07399,"wall":"2026-12-24T01:04:27.505","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_rule","cmd_id":19,"N":7,"K":3}}
+{"t":4.074226,"wall":"2026-12-24T01:04:27.505","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":19,"attempt":1}
+{"t":4.083783,"wall":"2026-12-24T01:04:27.515","link":"b_serial","dir":"rx","text":"[756852] RX {\"v\":1,\"type\":\"set_rule\",\"cmd_id\":19,\"N\":7,\"K\":3}"}
+{"t":4.085888,"wall":"2026-12-24T01:04:27.517","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":19,"status":"accepted"}}
+{"t":4.085984,"wall":"2026-12-24T01:04:27.517","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":19,"dup":false}
+{"t":4.093861,"wall":"2026-12-24T01:04:27.525","link":"b_serial","dir":"rx","text":"[756853] TX {\"v\":1,\"type\":\"ack\",\"cmd_id\":19,\"status\":\"accepted\"}"}
+{"t":4.094187,"wall":"2026-12-24T01:04:27.525","link":"b_serial","dir":"rx","text":"[756856] RULE applied N=7 K=3"}
+{"t":4.097665,"wall":"2026-12-24T01:04:27.528","link":"b_serial","dir":"rx","text":"[756857] TX {\"v\":1,\"type\":\"done\",\"cmd_id\":19,\"result\":\"applied\"}"}
+{"t":4.099911,"wall":"2026-12-24T01:04:27.531","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":19,"result":"applied"}}
+{"t":4.099997,"wall":"2026-12-24T01:04:27.531","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":19}
+{"t":4.100044,"wall":"2026-12-24T01:04:27.531","link":"test","dir":"evt","event":"check","name":"1 set_rule accepted and applied","ok":true,"detail":"cmd_id=19 ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted'} done={'v': 1, 'type': 'done', 'cmd_id': 19, 'result': 'applied'}"}
+{"t":4.10008,"wall":"2026-12-24T01:04:27.531","link":"gw","dir":"info","text":"[PASS] 1 set_rule accepted and applied: cmd_id=19 ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted'} done={'v': 1, 'type': 'done', 'cmd_id': 19, 'result': 'applied'}"}
+{"t":4.100596,"wall":"2026-12-24T01:04:27.531","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_inspect_ms","cmd_id":20,"ms":500}}
+{"t":4.100764,"wall":"2026-12-24T01:04:27.532","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":20,"attempt":1}
+{"t":4.111242,"wall":"2026-12-24T01:04:27.542","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":20,"status":"accepted"}}
+{"t":4.111341,"wall":"2026-12-24T01:04:27.542","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":20,"dup":false}
+{"t":4.116268,"wall":"2026-12-24T01:04:27.547","link":"b_serial","dir":"rx","text":"[756879] RX {\"v\":1,\"type\":\"set_inspect_ms\",\"cmd_id\":20,\"ms\":500}"}
+{"t":4.121609,"wall":"2026-12-24T01:04:27.552","link":"b_serial","dir":"rx","text":"[756881] TX {\"v\":1,\"type\":\"ack\",\"cmd_id\":20,\"status\":\"accepted\"}"}
+{"t":4.122035,"wall":"2026-12-24T01:04:27.553","link":"b_serial","dir":"rx","text":"[756883] INSPECT time set to 500 ms"}
+{"t":4.12619,"wall":"2026-12-24T01:04:27.557","link":"b_serial","dir":"rx","text":"[756884] TX {\"v\":1,\"type\":\"done\",\"cmd_id\":20,\"result\":\"applied\"}"}
+{"t":4.126775,"wall":"2026-12-24T01:04:27.558","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":20,"result":"applied"}}
+{"t":4.12687,"wall":"2026-12-24T01:04:27.558","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":20}
+{"t":4.126928,"wall":"2026-12-24T01:04:27.558","link":"test","dir":"evt","event":"check","name":"1 set_inspect_ms 500 accepted and applied","ok":true,"detail":"ack={'v': 1, 'type': 'ack', 'cmd_id': 20, 'status': 'accepted'}"}
+{"t":4.12698,"wall":"2026-12-24T01:04:27.558","link":"gw","dir":"info","text":"[PASS] 1 set_inspect_ms 500 accepted and applied: ack={'v': 1, 'type': 'ack', 'cmd_id': 20, 'status': 'accepted'}"}
+{"t":4.127012,"wall":"2026-12-24T01:04:27.558","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":63,"part_id":1}}
+{"t":4.127127,"wall":"2026-12-24T01:04:27.558","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":63,"attempt":1}
+{"t":4.137697,"wall":"2026-12-24T01:04:27.568","link":"b_serial","dir":"rx","text":"[756905] RX {\"v\":1,\"type\":\"job\",\"job_id\":63,\"part_id\":1}"}
+{"t":4.138448,"wall":"2026-12-24T01:04:27.569","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":63,"status":"accepted"}}
+{"t":4.138527,"wall":"2026-12-24T01:04:27.569","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":63,"dup":false}
+{"t":4.143111,"wall":"2026-12-24T01:04:27.574","link":"b_serial","dir":"rx","text":"[756907] TX {\"v\":1,\"type\":\"ack\",\"job_id\":63,\"status\":\"accepted\"}"}
+{"t":4.639573,"wall":"2026-12-24T01:04:28.070","link":"b_serial","dir":"rx","text":"[757407] VERDICT job=63 part=1 N=7 K=3 -> PASS"}
+{"t":4.640267,"wall":"2026-12-24T01:04:28.071","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":63,"part_id":1,"verdict":"PASS","N":7,"K":3}}
+{"t":4.64039,"wall":"2026-12-24T01:04:28.071","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":63}
+{"t":4.640451,"wall":"2026-12-24T01:04:28.071","link":"test","dir":"evt","event":"check","name":"2 normal job: ack then result","ok":true,"detail":"job 63: {'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}"}
+{"t":4.640511,"wall":"2026-12-24T01:04:28.071","link":"gw","dir":"info","text":"[PASS] 2 normal job: ack then result: job 63: {'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}"}
+{"t":4.640545,"wall":"2026-12-24T01:04:28.071","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":63,"part_id":1}}
+{"t":4.645396,"wall":"2026-12-24T01:04:28.076","link":"b_serial","dir":"rx","text":"[757408] TX {\"v\":1,\"type\":\"result\",\"job_id\":63,\"part_id\":1,\"verdict\":\"PASS\",\"N\":7,\"K\":3}"}
+{"t":4.651468,"wall":"2026-12-24T01:04:28.082","link":"b_serial","dir":"rx","text":"[757419] RX {\"v\":1,\"type\":\"job\",\"job_id\":63,\"part_id\":1}"}
+{"t":4.655475,"wall":"2026-12-24T01:04:28.086","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":63,"status":"accepted","dup":true}}
+{"t":4.655567,"wall":"2026-12-24T01:04:28.086","link":"B","dir":"evt","event":"stale_or_duplicate_ack","msg":{"v":1,"type":"ack","job_id":63,"status":"accepted","dup":true}}
+{"t":4.655613,"wall":"2026-12-24T01:04:28.086","link":"gw","dir":"info","text":"B: ignored ack for ('job', 63) (not outstanding)"}
+{"t":4.661526,"wall":"2026-12-24T01:04:28.092","link":"b_serial","dir":"rx","text":"[757420] TX {\"v\":1,\"type\":\"ack\",\"job_id\":63,\"status\":\"accepted\",\"dup\":true}"}
+{"t":4.665555,"wall":"2026-12-24T01:04:28.096","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":63,"part_id":1,"verdict":"PASS","N":7,"K":3}}
+{"t":4.665725,"wall":"2026-12-24T01:04:28.096","link":"B","dir":"evt","event":"stale_or_duplicate_result","msg":{"v":1,"type":"result","job_id":63,"part_id":1,"verdict":"PASS","N":7,"K":3}}
+{"t":4.665812,"wall":"2026-12-24T01:04:28.097","link":"gw","dir":"info","text":"B: ignored result for ('job', 63) (not outstanding)"}
+{"t":4.665869,"wall":"2026-12-24T01:04:28.097","link":"b_serial","dir":"rx","text":"[757424] TX {\"v\":1,\"type\":\"result\",\"job_id\":63,\"part_id\":1,\"verdict\":\"PASS\",\"N\":7,\"K\":3}"}
+{"t":4.989885,"wall":"2026-12-24T01:04:28.421","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":69,"up_ms":757759,"state":"Idle","rule_set":true,"busy":false}}
+{"t":4.997675,"wall":"2026-12-24T01:04:28.428","link":"b_serial","dir":"rx","text":"[757760] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":69,\"up_ms\":757759,\"state\":\"Idle\",\"rule_set\":true,\"busy\":false}"}
+{"t":5.990837,"wall":"2026-12-24T01:04:29.422","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":70,"up_ms":758759,"state":"Idle","rule_set":true,"busy":false}}
+{"t":5.996601,"wall":"2026-12-24T01:04:29.427","link":"b_serial","dir":"rx","text":"[758760] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":70,\"up_ms\":758759,\"state\":\"Idle\",\"rule_set\":true,\"busy\":false}"}
+{"t":6.151784,"wall":"2026-12-24T01:04:29.583","link":"test","dir":"evt","event":"check","name":"3 finished job replayed: B answers dup, same result, no new inspection","ok":true,"detail":"acks=[{'v': 1, 'type': 'ack', 'job_id': 63, 'status': 'accepted', 'dup': True}] results=[{'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}] (came 0.025 s after the replay, inspect time is 0.5 s); B inspected job 63 1 time(s)"}
+{"t":6.151897,"wall":"2026-12-24T01:04:29.583","link":"gw","dir":"info","text":"[PASS] 3 finished job replayed: B answers dup, same result, no new inspection: acks=[{'v': 1, 'type': 'ack', 'job_id': 63, 'status': 'accepted', 'dup': True}] results=[{'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}] (came 0.025 s after the replay, inspect time is 0.5 s); B inspected job 63 1 time(s)"}
+{"t":6.151939,"wall":"2026-12-24T01:04:29.583","link":"test","dir":"evt","event":"check","name":"3 gateway ignores the replayed ack and result (nobody is waiting for them)","ok":true,"detail":"ignored acks=1 results=1"}
+{"t":6.151956,"wall":"2026-12-24T01:04:29.583","link":"gw","dir":"info","text":"[PASS] 3 gateway ignores the replayed ack and result (nobody is waiting for them): ignored acks=1 results=1"}
+{"t":6.152024,"wall":"2026-12-24T01:04:29.583","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":64,"part_id":2}}
+{"t":6.152181,"wall":"2026-12-24T01:04:29.583","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":64,"attempt":1}
+{"t":6.162122,"wall":"2026-12-24T01:04:29.593","link":"b_serial","dir":"rx","text":"[758930] RX {\"v\":1,\"type\":\"job\",\"job_id\":64,\"part_id\":2}"}
+{"t":6.165052,"wall":"2026-12-24T01:04:29.596","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":64,"status":"accepted"}}
+{"t":6.165103,"wall":"2026-12-24T01:04:29.596","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":64,"part_id":2}}
+{"t":6.165177,"wall":"2026-12-24T01:04:29.596","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":64,"part_id":2}}
+{"t":6.165245,"wall":"2026-12-24T01:04:29.596","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":64,"dup":false}
+{"t":6.167457,"wall":"2026-12-24T01:04:29.598","link":"b_serial","dir":"rx","text":"[758931] TX {\"v\":1,\"type\":\"ack\",\"job_id\":64,\"status\":\"accepted\"}"}
+{"t":6.177646,"wall":"2026-12-24T01:04:29.608","link":"b_serial","dir":"rx","text":"[758946] RX {\"v\":1,\"type\":\"job\",\"job_id\":64,\"part_id\":2}"}
+{"t":6.184469,"wall":"2026-12-24T01:04:29.615","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":64,"status":"accepted","dup":true}}
+{"t":6.184534,"wall":"2026-12-24T01:04:29.615","link":"B","dir":"evt","event":"stale_or_duplicate_ack","msg":{"v":1,"type":"ack","job_id":64,"status":"accepted","dup":true}}
+{"t":6.184586,"wall":"2026-12-24T01:04:29.615","link":"gw","dir":"info","text":"B: ignored ack for ('job', 64) (not outstanding)"}
+{"t":6.187967,"wall":"2026-12-24T01:04:29.619","link":"b_serial","dir":"rx","text":"[758948] TX {\"v\":1,\"type\":\"ack\",\"job_id\":64,\"status\":\"accepted\",\"dup\":true}"}
+{"t":6.193388,"wall":"2026-12-24T01:04:29.624","link":"b_serial","dir":"rx","text":"[758951] RX {\"v\":1,\"type\":\"job\",\"job_id\":64,\"part_id\":2}"}
+{"t":6.194366,"wall":"2026-12-24T01:04:29.625","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":64,"status":"accepted","dup":true}}
+{"t":6.194397,"wall":"2026-12-24T01:04:29.625","link":"B","dir":"evt","event":"stale_or_duplicate_ack","msg":{"v":1,"type":"ack","job_id":64,"status":"accepted","dup":true}}
+{"t":6.194422,"wall":"2026-12-24T01:04:29.625","link":"gw","dir":"info","text":"B: ignored ack for ('job', 64) (not outstanding)"}
+{"t":6.195126,"wall":"2026-12-24T01:04:29.626","link":"b_serial","dir":"rx","text":"[758952] TX {\"v\":1,\"type\":\"ack\",\"job_id\":64,\"status\":\"accepted\",\"dup\":true}"}
+{"t":6.66337,"wall":"2026-12-24T01:04:30.094","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":64,"part_id":2,"verdict":"PASS","N":7,"K":3}}
+{"t":6.66373,"wall":"2026-12-24T01:04:30.094","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":64}
+{"t":6.664774,"wall":"2026-12-24T01:04:30.096","link":"b_serial","dir":"rx","text":"[759432] VERDICT job=64 part=2 N=7 K=3 -> PASS"}
+{"t":6.670681,"wall":"2026-12-24T01:04:30.101","link":"b_serial","dir":"rx","text":"[759433] TX {\"v\":1,\"type\":\"result\",\"job_id\":64,\"part_id\":2,\"verdict\":\"PASS\",\"N\":7,\"K\":3}"}
+{"t":6.996189,"wall":"2026-12-24T01:04:30.427","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":71,"up_ms":759760,"state":"Idle","rule_set":true,"busy":false}}
+{"t":6.997767,"wall":"2026-12-24T01:04:30.429","link":"b_serial","dir":"rx","text":"[759761] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":71,\"up_ms\":759760,\"state\":\"Idle\",\"rule_set\":true,\"busy\":false}"}
+{"t":7.676738,"wall":"2026-12-24T01:04:31.108","link":"test","dir":"evt","event":"check","name":"4 job sent 3x during inspection: 1 accept + 2 dup acks, 1 result, 1 inspection","ok":true,"detail":"acks=[{'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted'}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}] results=1 B inspections=1"}
+{"t":7.676971,"wall":"2026-12-24T01:04:31.108","link":"gw","dir":"info","text":"[PASS] 4 job sent 3x during inspection: 1 accept + 2 dup acks, 1 result, 1 inspection: acks=[{'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted'}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}] results=1 B inspections=1"}
+{"t":7.677078,"wall":"2026-12-24T01:04:31.108","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_rule","cmd_id":19,"N":8,"K":4}}
+{"t":7.67727,"wall":"2026-12-24T01:04:31.108","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":19,"attempt":1}
+{"t":7.688822,"wall":"2026-12-24T01:04:31.120","link":"b_serial","dir":"rx","text":"[760456] RX {\"v\":1,\"type\":\"set_rule\",\"cmd_id\":19,\"N\":8,\"K\":4}"}
+{"t":7.691304,"wall":"2026-12-24T01:04:31.122","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":19,"status":"accepted","dup":true}}
+{"t":7.691397,"wall":"2026-12-24T01:04:31.122","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":19,"dup":true}
+{"t":7.698613,"wall":"2026-12-24T01:04:31.129","link":"b_serial","dir":"rx","text":"[760458] TX {\"v\":1,\"type\":\"ack\",\"cmd_id\":19,\"status\":\"accepted\",\"dup\":true}"}
+{"t":7.700296,"wall":"2026-12-24T01:04:31.131","link":"b_serial","dir":"rx","text":"[760461] TX {\"v\":1,\"type\":\"done\",\"cmd_id\":19,\"result\":\"applied\"}"}
+{"t":7.703342,"wall":"2026-12-24T01:04:31.134","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":19,"result":"applied"}}
+{"t":7.703413,"wall":"2026-12-24T01:04:31.134","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":19}
+{"t":7.70346,"wall":"2026-12-24T01:04:31.134","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":65,"part_id":3}}
+{"t":7.70355,"wall":"2026-12-24T01:04:31.134","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":65,"attempt":1}
+{"t":7.718513,"wall":"2026-12-24T01:04:31.149","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":65,"status":"accepted"}}
+{"t":7.718629,"wall":"2026-12-24T01:04:31.149","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":65,"dup":false}
+{"t":7.719566,"wall":"2026-12-24T01:04:31.150","link":"b_serial","dir":"rx","text":"[760487] RX {\"v\":1,\"type\":\"job\",\"job_id\":65,\"part_id\":3}"}
+{"t":7.724944,"wall":"2026-12-24T01:04:31.156","link":"b_serial","dir":"rx","text":"[760488] TX {\"v\":1,\"type\":\"ack\",\"job_id\":65,\"status\":\"accepted\"}"}
+{"t":7.995605,"wall":"2026-12-24T01:04:31.426","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":72,"up_ms":760761,"state":"Running","rule_set":true,"busy":true}}
+{"t":7.999417,"wall":"2026-12-24T01:04:31.430","link":"b_serial","dir":"rx","text":"[760762] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":72,\"up_ms\":760761,\"state\":\"Running\",\"rule_set\":true,\"busy\":true}"}
+{"t":8.221062,"wall":"2026-12-24T01:04:31.652","link":"b_serial","dir":"rx","text":"[760989] VERDICT job=65 part=3 N=7 K=3 -> PASS"}
+{"t":8.223959,"wall":"2026-12-24T01:04:31.655","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":65,"part_id":3,"verdict":"PASS","N":7,"K":3}}
+{"t":8.22403,"wall":"2026-12-24T01:04:31.655","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":65}
+{"t":8.224059,"wall":"2026-12-24T01:04:31.655","link":"test","dir":"evt","event":"check","name":"5 old cmd_id replayed with other N/K: dup, rule unchanged","ok":true,"detail":"replayed cmd_id=19 with N=8 K=4: ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted', 'dup': True}; next job used N=7 K=3"}
+{"t":8.224092,"wall":"2026-12-24T01:04:31.655","link":"gw","dir":"info","text":"[PASS] 5 old cmd_id replayed with other N/K: dup, rule unchanged: replayed cmd_id=19 with N=8 K=4: ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted', 'dup': True}; next job used N=7 K=3"}
+{"t":8.224465,"wall":"2026-12-24T01:04:31.655","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_inspect_ms","cmd_id":21,"ms":3000}}
+{"t":8.224577,"wall":"2026-12-24T01:04:31.655","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":21,"attempt":1}
+{"t":8.227224,"wall":"2026-12-24T01:04:31.658","link":"b_serial","dir":"rx","text":"[760990] TX {\"v\":1,\"type\":\"result\",\"job_id\":65,\"part_id\":3,\"verdict\":\"PASS\",\"N\":7,\"K\":3}"}
+{"t":8.23886,"wall":"2026-12-24T01:04:31.670","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":21,"status":"accepted"}}
+{"t":8.238934,"wall":"2026-12-24T01:04:31.670","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":21,"dup":false}
+{"t":8.239668,"wall":"2026-12-24T01:04:31.670","link":"b_serial","dir":"rx","text":"[761003] RX {\"v\":1,\"type\":\"set_inspect_ms\",\"cmd_id\":21,\"ms\":3000}"}
+{"t":8.24498,"wall":"2026-12-24T01:04:31.676","link":"b_serial","dir":"rx","text":"[761004] TX {\"v\":1,\"type\":\"ack\",\"cmd_id\":21,\"status\":\"accepted\"}"}
+{"t":8.245448,"wall":"2026-12-24T01:04:31.676","link":"b_serial","dir":"rx","text":"[761007] INSPECT time set to 3000 ms"}
+{"t":8.248646,"wall":"2026-12-24T01:04:31.679","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":21,"result":"applied"}}
+{"t":8.248701,"wall":"2026-12-24T01:04:31.679","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":21}
+{"t":8.248738,"wall":"2026-12-24T01:04:31.679","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":66,"part_id":4}}
+{"t":8.248871,"wall":"2026-12-24T01:04:31.680","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":66,"attempt":1}
+{"t":8.24973,"wall":"2026-12-24T01:04:31.680","link":"b_serial","dir":"rx","text":"[761008] TX {\"v\":1,\"type\":\"done\",\"cmd_id\":21,\"result\":\"applied\"}"}
+{"t":8.259301,"wall":"2026-12-24T01:04:31.690","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":66,"status":"accepted"}}
+{"t":8.259373,"wall":"2026-12-24T01:04:31.690","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":66,"dup":false}
+{"t":8.260115,"wall":"2026-12-24T01:04:31.691","link":"b_serial","dir":"rx","text":"[761028] RX {\"v\":1,\"type\":\"job\",\"job_id\":66,\"part_id\":4}"}
+{"t":8.265782,"wall":"2026-12-24T01:04:31.697","link":"b_serial","dir":"rx","text":"[761029] TX {\"v\":1,\"type\":\"ack\",\"job_id\":66,\"status\":\"accepted\"}"}
+{"t":8.995204,"wall":"2026-12-24T01:04:32.426","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":73,"up_ms":761762,"state":"Running","rule_set":true,"busy":true}}
+{"t":9.000477,"wall":"2026-12-24T01:04:32.431","link":"b_serial","dir":"rx","text":"[761763] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":73,\"up_ms\":761762,\"state\":\"Running\",\"rule_set\":true,\"busy\":true}"}
+{"t":9.996814,"wall":"2026-12-24T01:04:33.428","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":74,"up_ms":762762,"state":"Running","rule_set":true,"busy":true}}
+{"t":10.000139,"wall":"2026-12-24T01:04:33.431","link":"b_serial","dir":"rx","text":"[762763] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":74,\"up_ms\":762762,\"state\":\"Running\",\"rule_set\":true,\"busy\":true}"}
+{"t":10.997591,"wall":"2026-12-24T01:04:34.428","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":75,"up_ms":763762,"state":"Running","rule_set":true,"busy":true}}
+{"t":11.000016,"wall":"2026-12-24T01:04:34.431","link":"b_serial","dir":"rx","text":"[763763] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":75,\"up_ms\":763762,\"state\":\"Running\",\"rule_set\":true,\"busy\":true}"}
+{"t":11.261725,"wall":"2026-12-24T01:04:34.692","link":"b_serial","dir":"rx","text":"[764029] VERDICT job=66 part=4 N=7 K=3 -> FAIL"}
+{"t":11.263616,"wall":"2026-12-24T01:04:34.694","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":66,"part_id":4,"verdict":"FAIL","N":7,"K":3}}
+{"t":11.263705,"wall":"2026-12-24T01:04:34.694","link":"B","dir":"evt","event":"stale_or_duplicate_result","msg":{"v":1,"type":"result","job_id":66,"part_id":4,"verdict":"FAIL","N":7,"K":3}}
+{"t":11.263934,"wall":"2026-12-24T01:04:34.695","link":"gw","dir":"info","text":"B: ignored result for ('job', 66) (not outstanding)"}
+{"t":11.267713,"wall":"2026-12-24T01:04:34.698","link":"b_serial","dir":"rx","text":"[764030] TX {\"v\":1,\"type\":\"result\",\"job_id\":66,\"part_id\":4,\"verdict\":\"FAIL\",\"N\":7,\"K\":3}"}
+{"t":11.996888,"wall":"2026-12-24T01:04:35.428","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":76,"up_ms":764762,"state":"Idle","rule_set":true,"busy":false}}
+{"t":12.000513,"wall":"2026-12-24T01:04:35.431","link":"b_serial","dir":"rx","text":"[764763] TX {\"v\":1,\"type\":\"hb\",\"dev\":\"station_b\",\"seq\":76,\"up_ms\":764762,\"state\":\"Idle\",\"rule_set\":true,\"busy\":false}"}
+{"t":12.784131,"wall":"2026-12-24T01:04:36.215","link":"test","dir":"evt","event":"check","name":"6 late result after the deadline is stale: logged and ignored","ok":true,"detail":"gateway gave up at t=9.271; B's result came 1.993 s later; ignored=1"}
+{"t":12.784332,"wall":"2026-12-24T01:04:36.215","link":"gw","dir":"info","text":"[PASS] 6 late result after the deadline is stale: logged and ignored: gateway gave up at t=9.271; B's result came 1.993 s later; ignored=1"}
+{"t":12.785256,"wall":"2026-12-24T01:04:36.216","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_inspect_ms","cmd_id":22,"ms":300}}
+{"t":12.785533,"wall":"2026-12-24T01:04:36.216","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":22,"attempt":1}
+{"t":12.798243,"wall":"2026-12-24T01:04:36.229","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":22,"status":"accepted"}}
+{"t":12.798472,"wall":"2026-12-24T01:04:36.229","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":22,"dup":false}
+{"t":12.802299,"wall":"2026-12-24T01:04:36.233","link":"b_serial","dir":"rx","text":"[765565] RX {\"v\":1,\"type\":\"set_inspect_ms\",\"cmd_id\":22,\"ms\":300}"}
+{"t":12.807681,"wall":"2026-12-24T01:04:36.238","link":"b_serial","dir":"rx","text":"[765567] TX {\"v\":1,\"type\":\"ack\",\"cmd_id\":22,\"status\":\"accepted\"}"}
+{"t":12.808192,"wall":"2026-12-24T01:04:36.239","link":"b_serial","dir":"rx","text":"[765569] INSPECT time set to 300 ms"}
+{"t":12.812242,"wall":"2026-12-24T01:04:36.243","link":"b_serial","dir":"rx","text":"[765571] TX {\"v\":1,\"type\":\"done\",\"cmd_id\":22,\"result\":\"applied\"}"}
+{"t":12.815847,"wall":"2026-12-24T01:04:36.247","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":22,"result":"applied"}}
+{"t":12.81602,"wall":"2026-12-24T01:04:36.247","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":22}
+{"t":12.816204,"wall":"2026-12-24T01:04:36.247","link":"test","dir":"evt","event":"check","name":"no job inspected more than once (B serial log)","ok":true,"detail":"{63: 1, 64: 1, 65: 1, 66: 1}"}
+{"t":12.816259,"wall":"2026-12-24T01:04:36.247","link":"gw","dir":"info","text":"[PASS] no job inspected more than once (B serial log): {63: 1, 64: 1, 65: 1, 66: 1}"}
+{"t":12.816287,"wall":"2026-12-24T01:04:36.247","link":"test","dir":"evt","event":"summary","ok":true,"checks":[{"check":"1 set_rule accepted and applied","ok":true,"detail":"cmd_id=19 ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted'} done={'v': 1, 'type': 'done', 'cmd_id': 19, 'result': 'applied'}"},{"check":"1 set_inspect_ms 500 accepted and applied","ok":true,"detail":"ack={'v': 1, 'type': 'ack', 'cmd_id': 20, 'status': 'accepted'}"},{"check":"2 normal job: ack then result","ok":true,"detail":"job 63: {'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}"},{"check":"3 finished job replayed: B answers dup, same result, no new inspection","ok":true,"detail":"acks=[{'v': 1, 'type': 'ack', 'job_id': 63, 'status': 'accepted', 'dup': True}] results=[{'v': 1, 'type': 'result', 'job_id': 63, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}] (came 0.025 s after the replay, inspect time is 0.5 s); B inspected job 63 1 time(s)"},{"check":"3 gateway ignores the replayed ack and result (nobody is waiting for them)","ok":true,"detail":"ignored acks=1 results=1"},{"check":"4 job sent 3x during inspection: 1 accept + 2 dup acks, 1 result, 1 inspection","ok":true,"detail":"acks=[{'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted'}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}, {'v': 1, 'type': 'ack', 'job_id': 64, 'status': 'accepted', 'dup': True}] results=1 B inspections=1"},{"check":"5 old cmd_id replayed with other N/K: dup, rule unchanged","ok":true,"detail":"replayed cmd_id=19 with N=8 K=4: ack={'v': 1, 'type': 'ack', 'cmd_id': 19, 'status': 'accepted', 'dup': True}; next job used N=7 K=3"},{"check":"6 late result after the deadline is stale: logged and ignored","ok":true,"detail":"gateway gave up at t=9.271; B's result came 1.993 s later; ignored=1"},{"check":"no job inspected more than once (B serial log)","ok":true,"detail":"{63: 1, 64: 1, 65: 1, 66: 1}"}]}
+{"t":12.816894,"wall":"2026-12-24T01:04:36.248","link":"gw","dir":"info","text":"TEST OK: 9/9 checks passed"}
+{"t":12.81704,"wall":"2026-12-24T01:04:36.248","link":"tcp","dir":"evt","event":"disconnected"}

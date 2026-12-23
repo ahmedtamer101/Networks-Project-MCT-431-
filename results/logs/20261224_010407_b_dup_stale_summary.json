@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "check": "1 set_rule accepted and applied",
+   "ok": true,
+   "detail": "cmd_id=15 ack={'v': 1, 'type': 'ack', 'cmd_id': 15, 'status': 'accepted'} done={'v': 1, 'type': 'done', 'cmd_id': 15, 'result': 'applied'}"
+  },
+  {
+   "check": "1 set_inspect_ms 500 accepted and applied",
+   "ok": true,
+   "detail": "ack={'v': 1, 'type': 'ack', 'cmd_id': 16, 'status': 'accepted'}"
+  },
+  {
+   "check": "2 normal job: ack then result",
+   "ok": true,
+   "detail": "job 53: {'v': 1, 'type': 'result', 'job_id': 53, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}"
+  },
+  {
+   "check": "3 finished job replayed: B answers dup, same result, no new inspection",
+   "ok": true,
+   "detail": "acks=[{'v': 1, 'type': 'ack', 'job_id': 53, 'status': 'accepted', 'dup': True}] results=[{'v': 1, 'type': 'result', 'job_id': 53, 'part_id': 1, 'verdict': 'PASS', 'N': 7, 'K': 3}] (came 0.024 s after the replay, inspect time is 0.5 s); B inspected job 53 1 time(s)"
+  },
+  {
+   "check": "3 gateway ignores the replayed ack and result (nobody is waiting for them)",
+   "ok": true,
+   "detail": "ignored acks=1 results=1"
+  },
+  {
+   "check": "4 job sent 3x during inspection: 1 accept + 2 dup acks, 1 result, 1 inspection",
+   "ok": true,
+   "detail": "acks=[{'v': 1, 'type': 'ack', 'job_id': 54, 'status': 'accepted'}, {'v': 1, 'type': 'ack', 'job_id': 54, 'status': 'accepted', 'dup': True}, {'v': 1, 'type': 'ack', 'job_id': 54, 'status': 'accepted', 'dup': True}] results=1 B inspections=1"
+  },
+  {
+   "check": "5 old cmd_id replayed with other N/K: dup, rule unchanged",
+   "ok": true,
+   "detail": "replayed cmd_id=15 with N=8 K=4: ack={'v': 1, 'type': 'ack', 'cmd_id': 15, 'status': 'accepted', 'dup': True}; next job used N=7 K=3"
+  },
+  {
+   "check": "6 late result after the deadline is stale: logged and ignored",
+   "ok": true,
+   "detail": "gateway gave up at t=9.272; B's result came 1.995 s later; ignored=1"
+  },
+  {
+   "check": "no job inspected more than once (B serial log)",
+   "ok": true,
+   "detail": "{53: 1, 54: 1, 55: 1, 56: 1}"
+  }
+ ]
+}

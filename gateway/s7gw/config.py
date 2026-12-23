@@ -11,3 +11,5 @@ class Config:
     max_result_age_s: float = 10.0   # a result older than this is stale (raised if the deadline is longer)
     hb_timeout_s: float = 3.0        # no heartbeat for this long = device disconnected
     serial_baud: int = 115200
+    serial_retry_s: float = 0.25     # try to reopen a lost USB serial port this often
+    tcp_retry_s: float = 0.5         # wait between TCP reconnect attempts to B

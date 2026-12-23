@@ -28,8 +28,9 @@ def _parse(link, raw: bytes):
 class SerialLink:
     name = "serial"
 
-    def __init__(self, port, baud, log, on_message, on_down):
+    def __init__(self, port, baud, log, on_message, on_down, retry_s=0.25):
         self.port, self.baud, self.log = port, baud, log
+        self.retry_s = retry_s  # how often to try to reopen a lost port
         self.on_message, self.on_down = on_message, on_down
         self.decoder = SlipDecoder(max_len=512)
         self.junk = 0
@@ -77,7 +78,7 @@ class SerialLink:
                 except Exception:
                     pass
                 self._ser = None
-                time.sleep(1.0)
+                time.sleep(self.retry_s)
 
     def _on_bytes(self, data: bytes):
         for frame in self.decoder.feed(data):
@@ -106,8 +107,9 @@ class SerialLink:
 class TcpLink:
     name = "tcp"
 
-    def __init__(self, host, port, log, on_message, on_down, on_up=None):
+    def __init__(self, host, port, log, on_message, on_down, on_up=None, retry_s=0.5):
         self.host, self.port, self.log = host, port, log
+        self.retry_s = retry_s  # wait between reconnect attempts
         self.on_message, self.on_down, self.on_up = on_message, on_down, on_up
         self.junk = 0
         self.up = False
@@ -135,8 +137,8 @@ class TcpLink:
         while not self._stop:
             try:
                 r, w = await asyncio.wait_for(asyncio.open_connection(self.host, self.port), 3.0)
-            except (OSError, asyncio.TimeoutError) as e:
-                await asyncio.sleep(1.0)
+            except (OSError, asyncio.TimeoutError):
+                await asyncio.sleep(self.retry_s)
                 continue
             sock = w.get_extra_info("socket")
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)  # TCP_NODELAY on
@@ -166,7 +168,7 @@ class TcpLink:
                 w.close()
                 self.log.write("tcp", "evt", event="disconnected")
                 self.on_down()
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(self.retry_s)
 
     async def send(self, msg: dict):
         """Returns when the bytes are handed to the TCP socket and flushed (= 'delivery' on TCP)."""

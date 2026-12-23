@@ -1,0 +1,4 @@
+date,scenario,firmware_commit,gateway_commit,cycle_ms,inspect_ms,hb_timeout_s,serial_retry_s,tcp_retry_s,fault_reason,detect_s,detect_from_last_hb_s,outage_s_person,reconnect_s,total_s,back_in_production_s,recovery_batch_ok,log_file
+2026-12-24T01:06:06,unplug_a,e7739ce,87a7a9c-dirty,500,300,3.0,0.25,0.5,station A disconnected,0.186,0.817,26.568,0.429,26.997,1.131,True,results/logs/20261224_010445_prod_unplug_a.jsonl
+2026-12-24T01:08:12,unplug_b,e7739ce,87a7a9c-dirty,500,300,3.0,0.25,0.5,station B disconnected,2.438,3.233,29.232,4.832,34.063,5.506,True,results/logs/20261224_010624_prod_unplug_b.jsonl
+2026-12-24T01:10:15,wifi,e7739ce,87a7a9c-dirty,500,300,3.0,0.25,0.5,job 4128 (part 46) not completed: B link down,-0.052,0.417,17.034,11.984,29.018,12.713,True,results/logs/20261224_010917_prod_wifi.jsonl
