@@ -36,3 +36,12 @@ Every message goes to `results/logs/<time>_gateway.jsonl`. Check a run with `pyt
 - **Stale data:** a result is only accepted if its `job_id` is currently outstanding and it arrives within the maximum age (10 s, or the completion deadline if longer). Anything else is logged and ignored.
 - **Duplicates:** A and B each remember the last 32 ids; the same id again is acknowledged with `"dup":true` and not executed again. The gateway keeps its own counters on disk (`gateway/state/ids.json`) so a restart never reuses an id.
 - **Verdict:** computed only on B. The gateway just counts the PASS/FAIL that B reports and checks that B echoes the N and K it was given.
+
+## Hardware test record (2026-12-24, real boards, hotspot Wi-Fi)
+Logs are in `results/logs/`. Rule values were chosen by us for testing; the examiner gives the real N, K at the demo.
+| Run | Settings | Result | Evidence |
+|---|---|---|---|
+| run1_normal | 20 parts, cycle 500 ms, inspect 300 ms, N=7 K=3, queue 16 | 17 PASS, 3 FAIL (parts 4, 11, 18), 0 resends, queue never full | `run1_normal_gateway.jsonl`, `station_b_runs1-2_serial.txt`; `bench/verify_run.py` = OK |
+| run2_queuefull | 12 parts, cycle 50 ms, inspect 1000 ms, N=5 K=1, queue 2 | 10 PASS, 2 FAIL (parts 4, 9); production blocked 38 times by `queue_full`, no part lost | `run2_queuefull_gateway.jsonl`; verify = OK |
+| A alone | `bench/a_serial_check.py` | 10 of 10 checks pass | `a_serial_check.jsonl` |
+Not yet tested on hardware: Fault on disconnect/unplug, pause/resume through the gateway, stale-result and duplicate-job injection on B.

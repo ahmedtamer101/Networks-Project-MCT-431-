@@ -91,6 +91,7 @@ async def main():
             t.cancel()
         gw.a.link.stop()
         gw.b.link.stop()
+        await asyncio.gather(*bg, gw.b.link._task, return_exceptions=True)  # let tasks end before the log closes
         log.close()
     return code
 

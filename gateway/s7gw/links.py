@@ -62,14 +62,14 @@ class SerialLink:
                 if self._ser is None:
                     self._ser = self._open()
                     self.up = True
-                    self._loop.call_soon_threadsafe(self.log.write, "serial", "evt", event="port_open", port=self.port)
+                    self._loop.call_soon_threadsafe(lambda: self.log.write("serial", "evt", event="port_open", port=self.port))
                 data = self._ser.read(256)
                 if data:
                     self._loop.call_soon_threadsafe(self._on_bytes, data)
             except (serial.SerialException, OSError) as e:
                 if self.up:
                     self.up = False
-                    self._loop.call_soon_threadsafe(self.log.write, "serial", "evt", event="port_lost", err=str(e))
+                    self._loop.call_soon_threadsafe(lambda err=str(e): self.log.write("serial", "evt", event="port_lost", err=err))
                     self._loop.call_soon_threadsafe(self.on_down)
                 try:
                     if self._ser:
