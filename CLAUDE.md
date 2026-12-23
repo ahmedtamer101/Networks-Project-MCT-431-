@@ -33,6 +33,14 @@ Network: the gateway PC provides the Wi-Fi (Windows mobile hotspot) so the team 
 - **TCP_NODELAY on** for every TCP socket (ESP32 and gateway).
 - **One outstanding benchmark request at a time** (stop-and-wait). Next request is sent after the previous response or its deadline. The rate limiter paces sends; RTT is measured on the gateway with a monotonic clock (`time.perf_counter`).
 
+## Hardware (verified with esptool 4.11.0, 2026-12-24)
+| Board | Port | USB bridge | Chip | MAC |
+|---|---|---|---|---|
+| station_a | COM6 | CP210x (VID 10C4:PID EA60) | ESP32-D0WD-V3, rev v3.1, dual core 240 MHz, 40 MHz crystal | 30:76:f5:e6:97:20 |
+| station_b | COM5 | FTDI (VID 0403:PID 6001) | ESP32-D0WD-V3, rev v3.1, dual core 240 MHz, 40 MHz crystal | 38:18:2b:8b:b3:28 |
+
+Ports are set in each `platformio.ini` (`upload_port`, `monitor_port`). Windows can reassign COM numbers when re-plugged; re-check with `pio device list`. Both boards run a hello-world that prints `Hello from station_x` at 115200 baud (verified).
+
 ## Requirements (from the PDF)
 **System (I-XI)**
 - I. Production mode and Benchmarking mode, selectable from the operator PC.
