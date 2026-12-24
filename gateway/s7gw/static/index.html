@@ -4,184 +4,439 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Production &amp; Inspection - Operator</title>
+<!-- Self-contained: no fonts, scripts or styles from the internet (the hotspot has no internet). -->
 <style>
-  :root { --bg:#f4f5f7; --card:#fff; --ink:#1c2230; --mute:#5d6678; --line:#d9dde5; --accent:#1d5fd1;
-          --ok:#1a7f45; --warn:#9a6200; --bad:#b3261e; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.4 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:14px 20px; background:var(--ink); color:#fff; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-  header h1 { font-size:18px; margin:0; font-weight:600; }
-  #link { margin-left:auto; font-size:13px; }
-  main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:16px; grid-template-columns:1fr 1fr; }
-  @media (max-width:760px) { main { grid-template-columns:1fr; } }
-  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
-  section.wide { grid-column:1 / -1; }
-  h2 { margin:0 0 12px; font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
-  label { display:block; margin-bottom:10px; font-size:13px; color:var(--mute); }
-  select, input[type=text] { display:block; width:100%; margin-top:3px; padding:7px 8px; font-size:15px; border:1px solid var(--line); border-radius:5px; background:#fff; }
-  table.hist { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
-  table.hist th, table.hist td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--bg); }
-  table.hist th:first-child, table.hist td:first-child { text-align:left; }
+  :root {
+    --page:#e9edf2; --card:#fff; --ink:#111827; --mute:#4b5563; --line:#cfd6df; --soft:#f2f4f7;
+    --accent:#1d4fd1; --accent-soft:#e4ebfb;
+    --good:#0aac23; --good-ink:#006c10; --good-fill:#12833a; --good-soft:#e3f4e6;
+    --warn:#fbb315; --warn-ink:#7a4d00; --warn-soft:#fff4d6;
+    --bad:#dc3c3d; --bad-ink:#a61b1b; --bad-fill:#c62828; --bad-soft:#fde8e8;
+    --idle:#5b6472;
+    --r:10px;
+  }
+  * { box-sizing:border-box; }
+  html { font-size:clamp(15px, 0.6vw + 8px, 20px); }
+  body { margin:0; font:1rem/1.4 "Segoe UI", system-ui, sans-serif; background:var(--page); color:var(--ink); }
   .hidden { display:none !important; }
-  input[type=number] { display:block; width:100%; margin-top:3px; padding:7px 8px; font-size:15px; border:1px solid var(--line); border-radius:5px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
-  .modes { display:flex; gap:16px; margin-bottom:12px; }
-  .modes label { margin:0; color:var(--ink); font-size:15px; }
-  .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
-  button { padding:9px 16px; font-size:15px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ---------- header + banners ---------- */
+  header { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.6rem 1.2rem; background:var(--ink); color:#fff; }
+  header h1 { margin:0; font-size:1.25rem; font-weight:600; }
+  .hpill { padding:.15rem .7rem; border-radius:99px; font-size:.85rem; font-weight:600; border:1px solid rgba(255,255,255,.35); }
+  #modeview { background:rgba(255,255,255,.12); }
+  #link { margin-left:auto; }
+  #link.up { background:var(--good-fill); border-color:var(--good-fill); }
+  #link.down { background:var(--bad-fill); border-color:var(--bad-fill); }
+  .banner { padding:.55rem 1.2rem; font-weight:600; font-size:.95rem; }
+  #demo { background:var(--warn); color:#0b0b0b; }
+  #lost { background:var(--bad-fill); color:#fff; }
+  body.ws-down #dash { opacity:.55; filter:grayscale(.6); }
+
+  /* ---------- layout ---------- */
+  .layout { display:grid; grid-template-columns:minmax(18rem, 23rem) 1fr; gap:1rem; padding:1rem; max-width:1900px; margin:0 auto; align-items:start; }
+  #dash { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1rem; }
+  .span2 { grid-column:span 2; } .span3 { grid-column:span 3; } .span4 { grid-column:span 4; } .span6 { grid-column:1 / -1; }
+  body.mode-benchmark #hero, body.mode-benchmark .station { grid-column:span 2; }
+  body.mode-benchmark #prod-events { grid-column:1 / -1; }
+  @media (max-width:1400px) { #dash .span4, #dash .log-card { grid-column:1 / -1; } }
+  @media (max-width:1100px) { .layout { grid-template-columns:1fr; } }
+  @media (max-width:800px)  { #dash > * { grid-column:1 / -1 !important; } }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:1rem 1.1rem; min-width:0; }
+  h2 { margin:0 0 .7rem; font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); }
+  h3 { margin:1.1rem 0 .55rem; font-size:.95rem; font-weight:700; }
+  .card-head { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; margin-bottom:.7rem; }
+  .card-head h2 { margin:0; }
+  .note { font-size:.85rem; color:var(--mute); margin:.5rem 0 0; }
+
+  /* ---------- controls ---------- */
+  .seg { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg label { position:relative; display:block; margin:0; text-align:center; padding:.55rem .3rem; font-weight:600; cursor:pointer; color:var(--ink); background:var(--soft); }
+  .seg label + label { border-left:1px solid var(--line); }
+  .seg input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .seg label:has(input:checked) { background:var(--accent); color:#fff; }
+  .seg label:has(input:disabled) { cursor:not-allowed; }
+  .seg label:has(input:focus-visible) { outline:3px solid var(--accent); outline-offset:-3px; }
+  label.f { display:block; margin-bottom:.6rem; font-size:.85rem; color:var(--mute); font-weight:600; }
+  input[type=number], input[type=text], select {
+    display:block; width:100%; margin-top:.2rem; padding:.45rem .55rem; font:inherit; font-size:1rem; color:var(--ink);
+    border:1px solid #b9c2ce; border-radius:6px; background:#fff; }
+  input:disabled, select:disabled { background:var(--soft); color:var(--mute); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 .75rem; }
+  .rule { background:var(--accent-soft); border-radius:8px; padding:.55rem .7rem; font-size:.9rem; margin:.2rem 0 .7rem; }
+  .rule code { font:600 .95rem Consolas, monospace; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin-top:.4rem; }
+  .btns.one { grid-template-columns:1fr; }
+  button { min-height:2.9rem; padding:.5rem .9rem; font:inherit; font-weight:700; font-size:1rem; border-radius:8px; cursor:pointer;
+           border:2px solid var(--line); background:#fff; color:var(--ink); }
+  button:hover:not(:disabled) { filter:brightness(.95); }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  button.danger { color:var(--bad); border-color:var(--bad); }
-  button:disabled { opacity:.4; cursor:not-allowed; }
-  .state { display:inline-block; padding:4px 14px; border-radius:99px; font-weight:700; font-size:18px; border:2px solid; }
-  .s-Idle { color:var(--mute); } .s-Running { color:var(--ok); } .s-Paused { color:var(--warn); } .s-Fault { color:var(--bad); }
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; text-align:center; }
-  .stats div { background:var(--bg); border-radius:6px; padding:8px 4px; }
-  .stats b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
-  .stats span { font-size:12px; color:var(--mute); }
-  .bar { height:10px; background:var(--bg); border-radius:5px; overflow:hidden; border:1px solid var(--line); }
-  .bar i { display:block; height:100%; background:var(--accent); width:0; transition:width .2s; }
-  .row { display:flex; justify-content:space-between; margin:6px 0; font-size:14px; }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; background:var(--bad); }
-  .dot.up { background:var(--ok); }
-  #msg { margin-top:12px; padding:8px 10px; border-radius:6px; font-size:14px; display:none; }
-  #msg.ok { display:block; background:#e6f4ec; color:var(--ok); }
-  #msg.err { display:block; background:#fbe9e7; color:var(--bad); }
-  #fault { display:none; margin-top:10px; padding:8px 10px; background:#fbe9e7; color:var(--bad); border-radius:6px; font-size:14px; }
-  ul#events { list-style:none; margin:0; padding:0; max-height:200px; overflow:auto; font-size:14px; font-variant-numeric:tabular-nums; }
-  ul#events li { padding:3px 0; border-bottom:1px solid var(--bg); }
-  .PASS { color:var(--ok); font-weight:600; } .FAIL { color:var(--bad); font-weight:600; }
-  .note { font-size:13px; color:var(--mute); margin:8px 0 0; }
+  button.go { background:var(--good-fill); border-color:var(--good-fill); color:#fff; }
+  button.hold { border-color:var(--warn); background:var(--warn-soft); color:#0b0b0b; }
+  button.danger { border-color:var(--bad-fill); color:var(--bad-ink); background:var(--bad-soft); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .sub { border:1px solid var(--line); border-radius:8px; padding:.1rem .8rem .8rem; margin-top:.8rem; }
+  .sub h3 { margin-top:.7rem; }
+  #msg { margin-top:.8rem; padding:.55rem .7rem; border-radius:8px; font-size:.9rem; font-weight:600; display:none; }
+  #msg.ok { display:block; background:var(--good-soft); color:var(--good-ink); }
+  #msg.err { display:block; background:var(--bad-soft); color:var(--bad-ink); }
+  #msg.ok::before { content:"✓ "; } #msg.err::before { content:"✕ "; }
+
+  /* ---------- big state indicator ---------- */
+  .hero { color:#fff; border:0; display:flex; flex-direction:column; gap:.4rem; transition:background-color .3s; }
+  .hero h2 { color:inherit; opacity:.85; margin:0; }
+  .hero.s-Idle { background:var(--idle); } .hero.s-Running { background:var(--good-fill); }
+  .hero.s-Paused { background:var(--warn); color:#0b0b0b; } .hero.s-Fault { background:var(--bad-fill); }
+  .hero.s-Fault { animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 .5rem rgba(198,40,40,.3); } }
+  @media (prefers-reduced-motion:reduce) { .hero.s-Fault { animation:none; } }
+  .hero-state { display:flex; align-items:center; gap:.9rem; font-size:4.2rem; font-weight:800; line-height:1; letter-spacing:-.01em; }
+  #state-icon { font-size:.7em; width:1.1em; text-align:center; }
+  #state-sub { font-size:1.05rem; font-weight:600; }
+  #fault { display:none; background:rgba(0,0,0,.25); padding:.5rem .7rem; border-radius:8px; font-weight:600; }
+  .hbar { height:.7rem; border-radius:99px; background:rgba(255,255,255,.3); overflow:hidden; margin-top:auto; }
+  .hbar i { display:block; height:100%; width:0; background:#fff; border-radius:99px; transition:width .25s; }
+  .hero.s-Paused .hbar { background:rgba(0,0,0,.15); } .hero.s-Paused .hbar i { background:#0b0b0b; }
+  .hrow { display:flex; justify-content:space-between; font-size:.9rem; font-weight:600; margin-top:.3rem; }
+
+  /* ---------- counts ---------- */
+  .tiles { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:.6rem; }
+  .tile { background:var(--soft); border-radius:8px; padding:.55rem .7rem; display:flex; flex-direction:column; justify-content:space-between; }
+  .tile span { display:block; font-size:.8rem; font-weight:600; color:var(--mute); }
+  .tile b { display:block; font-size:2.6rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .tile.pass { background:var(--good-soft); } .tile.pass span { color:var(--good-ink); }
+  .tile.fail { background:var(--bad-soft); } .tile.fail span { color:var(--bad-ink); }
+  .ratio { display:flex; gap:2px; height:28px; margin-top:.8rem; }
+  .ratio div { border-radius:4px; color:#fff; font-size:.8rem; font-weight:700; line-height:28px; padding:0 .45rem; white-space:nowrap; overflow:hidden; min-width:0; }
+  .ratio .p { background:var(--good-fill); } .ratio .f { background:var(--bad-fill); } .ratio .e { background:var(--soft); color:var(--mute); flex:1; }
+  .legend { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.85rem; color:var(--mute); margin-top:.45rem; }
+  .legend i { display:inline-block; width:.85rem; height:.85rem; border-radius:3px; vertical-align:-.1rem; margin-right:.3rem; }
+
+  /* ---------- stations ---------- */
+  .pill { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .75rem; border-radius:99px; font-weight:700; font-size:.95rem; white-space:nowrap; }
+  .pill.up { background:var(--good-soft); color:var(--good-ink); }
+  .pill.stale { background:var(--bad-fill); color:#fff; }
+  .pill.off { background:var(--soft); color:var(--mute); }
+  .pill.unk { background:var(--soft); color:var(--mute); border:1px dashed var(--mute); }
+  .st-name { font-size:1.35rem; font-weight:700; margin:0; }
+  .st-role { color:var(--mute); font-size:.9rem; margin:.1rem 0 .6rem; }
+  dl.kv { display:grid; grid-template-columns:auto 1fr; gap:.25rem .8rem; margin:0; font-size:.95rem; }
+  dl.kv dt { color:var(--mute); } dl.kv dd { margin:0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+  .hb { height:8px; border-radius:99px; background:var(--soft); margin-top:.7rem; overflow:hidden; }
+  .hb i { display:block; height:100%; width:0; border-radius:99px; background:var(--good); transition:width .3s, background-color .3s; }
+  .hb i.mid { background:var(--warn); } .hb i.late { background:var(--bad); }
+
+  /* ---------- queue ---------- */
+  .qbig { font-size:2.6rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .qbig small { font-size:1.1rem; color:var(--mute); font-weight:600; }
+  .slots { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; height:1.6rem; margin:.5rem 0 .3rem; }
+  .slots i { border-radius:4px; background:var(--soft); border:1px solid var(--line); }
+  .slots i.on { background:var(--accent); border-color:var(--accent); }
+  .slots.full i.on { background:var(--bad-fill); border-color:var(--bad-fill); }
+  #queue-flag { font-weight:700; font-size:.9rem; }
+  #queue-flag.full { color:var(--bad-ink); }
+  .spark { width:100%; height:3.2rem; display:block; margin-top:.4rem; }
+
+  /* ---------- part map ---------- */
+  #partmap { display:grid; grid-template-columns:repeat(auto-fill, minmax(var(--cell, 3rem), 1fr)); gap:3px; margin-top:.2rem; }
+  #partmap div { aspect-ratio:1.35; display:flex; align-items:center; justify-content:center; border-radius:4px;
+                 font-size:var(--cellfont, .9rem); font-weight:700; font-variant-numeric:tabular-nums; }
+  .c-PASS { background:var(--good-soft); color:var(--good-ink); box-shadow:inset 0 0 0 2px var(--good); }
+  .c-FAIL { background:var(--bad-fill); color:#fff; }
+  .c-FAIL::after { content:"✕"; margin-left:.15em; font-size:.85em; }
+  .c-wait { background:var(--accent-soft); color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent); }
+  .c-seen { background:var(--soft); color:var(--mute); box-shadow:inset 0 0 0 1px var(--mute); }
+  .c-todo { background:#fff; color:#9aa3af; box-shadow:inset 0 0 0 1px var(--line); }
+  .lg-PASS { background:var(--good-soft); box-shadow:inset 0 0 0 2px var(--good); }
+  .lg-FAIL { background:var(--bad-fill); }
+  .lg-wait { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
+  .lg-todo { background:#fff; box-shadow:inset 0 0 0 1px #9aa3af; }
+  #rejected-list { font-size:.95rem; margin:.7rem 0 0; }
+  #rejected-list b { color:var(--bad-ink); }
+  #map-empty { color:var(--mute); padding:1.5rem 0; text-align:center; }
+
+  /* ---------- event log ---------- */
+  .log-card { display:flex; flex-direction:column; }
+  .chips { display:flex; gap:.4rem; align-items:center; }
+  .chips label { display:flex; align-items:center; gap:.3rem; font-size:.85rem; font-weight:600; color:var(--mute); cursor:pointer; }
+  .chips button { min-height:auto; padding:.15rem .6rem; font-size:.8rem; border-width:1px; }
+  ul#events { list-style:none; margin:0; padding:0; overflow:auto; height:22rem; font-size:.92rem; border-top:1px solid var(--line); }
+  ul#events li { display:grid; grid-template-columns:auto 4.6rem 1fr; gap:.5rem; padding:.3rem .2rem; border-bottom:1px solid var(--soft); align-items:baseline; }
+  ul#events li > span:last-child { overflow-wrap:anywhere; min-width:0; }
+  ul#events time { color:var(--mute); font-variant-numeric:tabular-nums; font-size:.85rem; }
+  .tag { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.05rem .35rem; border-radius:4px; background:var(--soft); color:var(--mute); text-align:center; }
+  li.bad { background:var(--bad-soft); } li.bad .tag { background:var(--bad-fill); color:#fff; }
+  li.warn .tag { background:var(--warn); color:#0b0b0b; }
+  li.good .tag { background:var(--good-soft); color:var(--good-ink); }
+  ul#events.no-results li.k-result { display:none; }
+  .PASS { color:var(--good-ink); font-weight:700; } .FAIL { color:var(--bad-ink); font-weight:700; }
+
+  /* ---------- benchmark ---------- */
+  .bstate { text-transform:capitalize; }
+  .bstate.running { background:var(--accent); color:#fff; } .bstate.stopping { background:var(--warn); color:#0b0b0b; }
+  .bstate.idle { background:var(--soft); color:var(--mute); }
+  #bl-run { font-size:1.15rem; font-weight:700; margin:.2rem 0; overflow-wrap:anywhere; }
+  .bar { height:.9rem; background:var(--soft); border-radius:99px; overflow:hidden; border:1px solid var(--line); }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .2s; }
+  #bl-tiles { margin-top:.8rem; }
+  #bl-tiles b { font-size:2rem; }
+  .tablewrap { overflow:auto; margin-top:.8rem; }
+  table.hist { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+  table.hist th { font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:var(--mute); font-weight:700; border-bottom:2px solid var(--line); }
+  table.hist th, table.hist td { text-align:right; padding:.35rem .55rem; white-space:nowrap; }
+  table.hist th { white-space:normal; vertical-align:bottom; }
+  table.hist th:first-child, table.hist td:first-child { text-align:left; }
+  table.hist td:first-child { white-space:normal; overflow-wrap:anywhere; min-width:11rem; }
+  table.hist tbody tr:nth-child(even) { background:var(--soft); }
+  table.hist td.err { color:var(--bad-ink); font-weight:700; }
+  #bl-empty { color:var(--mute); }
 </style>
 </head>
 <body>
 <header>
   <h1>Production &amp; Inspection Network</h1>
-  <span id="link">connecting...</span>
+  <span class="hpill" id="modeview">mode: -</span>
+  <span class="hpill" id="link">connecting...</span>
 </header>
-<main>
-  <section>
+<div class="banner hidden" id="demo">DEMO - FAKE DATA. This page is fed by bench/dashboard_demo.py, not by the real stations. Nothing shown here is a measurement.</div>
+<div class="banner hidden" id="lost">Connection to the gateway lost: the values below are OLD and are not updating. Retrying...</div>
+
+<div class="layout">
+  <!-- ================= controls ================= -->
+  <aside class="card" id="controls">
     <h2>Mode</h2>
-    <div class="modes">
+    <div class="seg" role="radiogroup" aria-label="Mode">
       <label><input type="radio" name="mode" value="production" checked> Production</label>
       <label><input type="radio" name="mode" value="benchmark"> Benchmarking</label>
     </div>
     <p class="note" id="modenote">Mode can only be changed while Idle (and while no benchmark runs).</p>
 
     <div id="prod-panel">
-    <h2 style="margin-top:18px">Batch settings</h2>
-    <div class="grid2">
-      <label>Batch size (parts)<input type="number" id="target" min="1" max="65535" value="20"></label>
-      <label>Production cycle time (ms)<input type="number" id="cycle_ms" min="10" max="60000" value="500"></label>
-      <label>Inspection time (ms)<input type="number" id="inspect_ms" min="0" max="60000" value="300"></label>
-      <span></span>
-      <label>N (reject rule)<input type="number" id="N" min="1" max="65535" placeholder="1 to 65535"></label>
-      <label>K (reject rule)<input type="number" id="K" min="0" max="65535" placeholder="0 to 65535"></label>
-    </div>
-    <p class="note">A part is rejected when (part_id + K) mod N = 0. Station B decides this.</p>
-    <div class="btns">
-      <button id="b-start" class="primary">Start</button>
-      <button id="b-pause">Pause</button>
-      <button id="b-resume">Resume</button>
-      <button id="b-stop" class="danger">Stop</button>
-    </div>
+      <h3>Batch settings</h3>
+      <div class="grid2">
+        <label class="f">Batch size (parts)<input type="number" id="target" min="1" max="65535" value="20"></label>
+        <label class="f">Cycle time (ms)<input type="number" id="cycle_ms" min="10" max="60000" value="500"></label>
+        <label class="f">Inspection time (ms)<input type="number" id="inspect_ms" min="0" max="60000" value="300"></label>
+        <span></span>
+        <label class="f">N (reject rule)<input type="number" id="N" min="1" max="65535" placeholder="1 to 65535"></label>
+        <label class="f">K (reject rule)<input type="number" id="K" min="0" max="65535" placeholder="0 to 65535"></label>
+      </div>
+      <div class="rule">Reject when <code>(part_id + K) mod N = 0</code>. Station B decides this.</div>
+      <div class="btns">
+        <button id="b-start" class="go">▶ Start</button>
+        <button id="b-pause" class="hold">❚❚ Pause</button>
+        <button id="b-resume" class="primary">▶ Resume</button>
+        <button id="b-stop" class="danger">■ Stop</button>
+      </div>
     </div>
 
     <div id="bench-panel" class="hidden">
-    <h2 style="margin-top:18px">Benchmark: one run</h2>
-    <div class="grid2">
-      <label>Protocol<select id="bp-protocol">
-        <option value="serial">USB serial (A, SLIP)</option><option value="tcp">TCP (B:5001)</option>
-        <option value="udp">UDP (B:5002)</option><option value="mqtt_qos0">MQTT QoS 0</option>
-        <option value="mqtt_qos1">MQTT QoS 1</option><option value="modbus">Modbus TCP (B:502)</option></select></label>
-      <label>Payload (bytes)<select id="bp-size"><option>16</option><option selected>64</option><option>128</option></select></label>
-      <label>Requested rate (msg/s)<input type="number" id="bp-rate" min="1" max="200" value="10"></label>
-      <label>Messages<input type="number" id="bp-count" min="1" max="10000" value="500"></label>
-      <label>Controlled fault<select id="bp-fault"><option value="none">none (normal run)</option>
-        <option value="omit">omit</option><option value="duplicate">duplicate</option>
-        <option value="corrupt">corrupt after CRC</option><option value="disconnect">disconnect + reconnect</option></select></label>
+      <div class="sub">
+        <h3>One run</h3>
+        <label class="f">Protocol<select id="bp-protocol">
+          <option value="serial">USB serial (A, SLIP)</option><option value="tcp">TCP (B:5001)</option>
+          <option value="udp">UDP (B:5002)</option><option value="mqtt_qos0">MQTT QoS 0</option>
+          <option value="mqtt_qos1">MQTT QoS 1</option><option value="modbus">Modbus TCP (B:502)</option></select></label>
+        <div class="grid2">
+          <label class="f">Payload (bytes)<select id="bp-size"><option>16</option><option selected>64</option><option>128</option></select></label>
+          <label class="f">Rate (msg/s)<input type="number" id="bp-rate" min="1" max="200" value="10"></label>
+          <label class="f">Messages<input type="number" id="bp-count" min="1" max="10000" value="500"></label>
+          <label class="f">Controlled fault<select id="bp-fault"><option value="none">none (normal)</option>
+            <option value="omit">omit</option><option value="duplicate">duplicate</option>
+            <option value="corrupt">corrupt after CRC</option><option value="disconnect">disconnect + reconnect</option></select></label>
+        </div>
+        <p class="note" id="bp-est"></p>
+        <div class="btns one"><button id="bb-run" class="primary">Run one</button></div>
+      </div>
+      <div class="sub">
+        <h3>Whole matrix (resumable)</h3>
+        <label class="f">Plan<select id="bm-preset">
+          <option value="normal">full matrix: 6 protocols x 3 sizes x 2 rates x 3 reps (108 runs x 500)</option>
+          <option value="fault">controlled faults: 6 protocols x 4 faults (24 runs x 500)</option>
+          <option value="smoke">smoke test: 6 protocols x 20 messages</option>
+          <option value="smoke_fault">smoke test of the faults: 24 runs x 20 messages</option></select></label>
+        <label class="f">Campaign name (folder)<input type="text" id="bm-campaign" value="matrix_main" maxlength="40"></label>
+        <p class="note">Start the same campaign name again to resume: finished runs are skipped. Results: results/bench/&lt;name&gt;/.</p>
+        <div class="btns"><button id="bb-matrix" class="primary">Start / resume</button><button id="bb-stop" class="danger">■ Stop benchmark</button></div>
+      </div>
     </div>
-    <div class="btns"><button id="bb-run" class="primary">Run one</button></div>
+    <div id="msg" role="status"></div>
+  </aside>
 
-    <h2 style="margin-top:18px">Benchmark: whole matrix (resumable)</h2>
-    <div class="grid2">
-      <label>Plan<select id="bm-preset">
-        <option value="normal">full matrix: 6 protocols x 3 sizes x 2 rates x 3 reps (108 runs x 500)</option>
-        <option value="fault">controlled faults: 6 protocols x 4 faults (24 runs x 500)</option>
-        <option value="smoke">smoke test: 6 protocols x 20 messages</option>
-        <option value="smoke_fault">smoke test of the faults: 24 runs x 20 messages</option></select></label>
-      <label>Campaign name (folder)<input type="text" id="bm-campaign" value="matrix_main" maxlength="40"></label>
-    </div>
-    <p class="note">Start the same campaign name again to resume: finished runs are skipped. Results: results/bench/&lt;name&gt;/.</p>
-    <div class="btns">
-      <button id="bb-matrix" class="primary">Start / resume</button>
-      <button id="bb-stop" class="danger">Stop benchmark</button>
-    </div>
-    </div>
-    <div id="msg"></div>
-  </section>
+  <!-- ================= live dashboard ================= -->
+  <main id="dash">
+    <section class="card hero s-Idle span3" id="hero" aria-live="polite">
+      <h2>Line state</h2>
+      <div class="hero-state"><span id="state-icon" aria-hidden="true">■</span><span id="state">Idle</span></div>
+      <div id="state-sub">-</div>
+      <div id="fault"></div>
+      <div class="prod-only">
+        <div class="hrow"><span>Batch progress (inspected)</span><span class="num" id="progress-t">0 / 0</span></div>
+        <div class="hbar"><i id="progress"></i></div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Live status</h2>
-    <span class="state s-Idle" id="state">Idle</span>
-    <span id="modeview" style="margin-left:10px;color:var(--mute)"></span>
-    <div id="fault"></div>
-    <div class="stats">
-      <div><b id="c-produced">0</b><span>produced</span></div>
-      <div><b id="c-inspected">0</b><span>inspected</span></div>
-      <div><b id="c-accepted">0</b><span>accepted (PASS)</span></div>
-      <div><b id="c-rejected">0</b><span>rejected (FAIL)</span></div>
-    </div>
-    <div class="row"><span>Batch progress</span><span id="progress-t">0 / 0</span></div>
-    <div class="bar"><i id="progress"></i></div>
-    <div class="row" style="margin-top:12px"><span>Inspection queue</span><span id="queue-t">0 / 16</span></div>
-    <div class="bar"><i id="queue"></i></div>
-    <div class="row" style="margin-top:14px"><span><span class="dot" id="a-dot"></span>Station A (production)</span><span id="a-t">-</span></div>
-    <div class="row"><span><span class="dot" id="b-dot"></span>Station B (inspection)</span><span id="b-t">-</span></div>
-  </section>
+    <section class="card span3 prod-only" id="counts">
+      <h2>Batch counts</h2>
+      <div class="tiles">
+        <div class="tile"><span>Produced</span><b id="c-produced">0</b></div>
+        <div class="tile"><span>Inspected</span><b id="c-inspected">0</b></div>
+        <div class="tile pass"><span>✓ Accepted (PASS)</span><b id="c-accepted">0</b></div>
+        <div class="tile fail"><span>✕ Rejected (FAIL)</span><b id="c-rejected">0</b></div>
+      </div>
+      <div class="ratio" id="ratio" role="img" aria-label="PASS and FAIL share"></div>
+      <div class="legend"><span><i class="lg-PASS"></i>PASS</span><span><i class="lg-FAIL"></i>FAIL</span><span id="rule-now"></span></div>
+    </section>
 
-  <section class="wide hidden" id="bench-live">
-    <h2>Benchmark</h2>
-    <div class="row"><span id="bl-state">idle</span><span id="bl-campaign"></span></div>
-    <div class="row"><span id="bl-run">-</span><span id="bl-counts"></span></div>
-    <div class="bar"><i id="bl-bar"></i></div>
-    <p class="note" id="bl-msg"></p>
-    <table class="hist"><thead><tr><th>finished run</th><th>ok / sent</th><th>missing</th><th>corrupted</th>
-      <th>dup</th><th>late</th><th>RTT median ms</th><th>RTT p95 ms</th><th>achieved msg/s</th><th>recovery s</th></tr></thead>
-      <tbody id="bl-hist"></tbody></table>
-  </section>
+    <section class="card span2 station" id="st-a">
+      <div class="card-head"><p class="st-name">Station A</p><span class="pill off" id="a-pill">-</span></div>
+      <div class="st-role">Production · USB serial (SLIP)</div>
+      <dl class="kv"><dt>Heartbeat</dt><dd id="a-t">-</dd><dt>Cycle time</dt><dd id="a-p1">-</dd><dt>Parts made</dt><dd id="a-p2">-</dd></dl>
+      <div class="hb" title="time since last heartbeat (stale after 3 s)"><i id="a-hb"></i></div>
+    </section>
 
-  <section class="wide" id="prod-events">
-    <h2>Recent results</h2>
-    <ul id="events"></ul>
-  </section>
-</main>
+    <section class="card span2 station" id="st-b">
+      <div class="card-head"><p class="st-name">Station B</p><span class="pill off" id="b-pill">-</span></div>
+      <div class="st-role">Inspection · Wi-Fi TCP (port 5000)</div>
+      <dl class="kv"><dt>Heartbeat</dt><dd id="b-t">-</dd><dt>Inspection time</dt><dd id="b-p1">-</dd><dt>Rule</dt><dd id="b-p2">-</dd></dl>
+      <div class="hb" title="time since last heartbeat (stale after 3 s)"><i id="b-hb"></i></div>
+    </section>
+
+    <section class="card span2 prod-only" id="queue-card">
+      <div class="card-head"><h2>Inspection queue</h2><span id="queue-flag"></span></div>
+      <div class="qbig"><span id="queue-d">0</span> <small>/ <span id="queue-c">16</span> parts</small></div>
+      <div class="slots" id="slots"></div>
+      <div class="note">When full: production is <b>blocked</b> (A holds the part and retries).</div>
+      <svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="queue level, last 2 minutes"></svg>
+      <div class="legend" style="margin-top:0"><span>queue level, last 2 min</span><span id="queue-t" class="num"></span></div>
+    </section>
+
+    <section class="card span4 prod-only" id="results-card">
+      <div class="card-head"><h2>Inspection results by part</h2><span class="note num" id="map-range" style="margin:0"></span></div>
+      <div id="map-empty">No batch yet. Set the batch and press Start.</div>
+      <div id="partmap" role="list" aria-label="one box per part"></div>
+      <div class="legend"><span><i class="lg-PASS"></i>PASS</span><span><i class="lg-FAIL"></i>FAIL ✕</span>
+        <span><i class="lg-wait"></i>made, waiting for inspection</span><span><i class="lg-todo"></i>not made yet</span>
+        <span class="hidden" id="lg-seen"><i class="c-seen"></i>inspected before this page was opened</span></div>
+      <p id="rejected-list"></p>
+      <p class="note hidden" id="map-gap"></p>
+    </section>
+
+    <section class="card span6 hidden" id="bench-live">
+      <div class="card-head"><h2>Benchmark</h2><span class="pill bstate idle" id="bl-state">idle</span></div>
+      <div class="legend" style="margin:0 0 .3rem"><span id="bl-campaign"></span></div>
+      <div id="bl-run">-</div>
+      <div class="bar"><i id="bl-bar"></i></div>
+      <div class="hrow" style="color:var(--mute)"><span id="bl-counts"></span><span id="bl-pct" class="num"></span></div>
+      <div class="tiles" id="bl-tiles">
+        <div class="tile pass"><span>✓ OK</span><b id="bl-ok">-</b></div>
+        <div class="tile fail"><span>Missing</span><b id="bl-missing">-</b></div>
+        <div class="tile fail"><span>Corrupted</span><b id="bl-corrupted">-</b></div>
+        <div class="tile"><span>Last RTT (ms)</span><b id="bl-rtt">-</b></div>
+      </div>
+      <p class="note" id="bl-msg"></p>
+      <h3>Finished runs (newest first)</h3>
+      <div class="tablewrap"><table class="hist"><thead><tr><th>run</th><th>ok / sent</th><th>missing</th><th>corrupted</th>
+        <th>dup</th><th>late</th><th>RTT median ms</th><th>RTT p95 ms</th><th>achieved msg/s</th><th>recovery s</th></tr></thead>
+        <tbody id="bl-hist"></tbody></table></div>
+      <p class="note" id="bl-empty">No finished run in this gateway session yet.</p>
+    </section>
+
+    <section class="card span2 log-card" id="prod-events">
+      <div class="card-head"><h2>Event log</h2>
+        <div class="chips"><label><input type="checkbox" id="show-results" checked> part results</label><button id="log-clear">Clear</button></div></div>
+      <ul id="events" aria-live="off"></ul>
+    </section>
+  </main>
+</div>
 
 <script>
+"use strict";
 const $ = id => document.getElementById(id);
-let last = null;
+const HB_TIMEOUT_MS = 3000;            // gateway Config.hb_timeout_s: no heartbeat for this long = disconnected
+const MAP_LIMIT = 400;                 // the part map shows at most this many parts (the newest ones)
+const STATE_ICON = { Idle: "■", Running: "▶", Paused: "❚❚", Fault: "⚠" };
+let last = null, prev = null, wsUp = false, everUp = false;
+let parts = new Map(), jobBase = null;  // this batch: part_id -> "PASS"/"FAIL" seen on this page
+const qHist = [];                       // [time ms, queue depth] for the sparkline
 
+/* ---------------- helpers ---------------- */
 function show(text, ok) { const m = $("msg"); m.textContent = text; m.className = ok ? "ok" : "err"; }
+function fmt(x) { return x === null || x === undefined ? "-" : x; }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function secs(ms) { return ms < 10000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms / 1000) + " s"; }
 
+/* ---------------- event log ---------------- */
+function logEvent(kind, text, tone, extra) {
+  const li = el("li", "k-" + kind + (tone ? " " + tone : ""));
+  li.append(el("time", "", new Date().toLocaleTimeString([], { hour12: false })), el("span", "tag", kind));
+  const body = el("span", "", text);
+  if (extra) body.append(extra);
+  li.append(body);
+  const ul = $("events"); ul.prepend(li);
+  while (ul.children.length > 300) ul.removeChild(ul.lastChild);
+}
+
+/* ---------------- status -> page ---------------- */
 function render(s) {
   last = s;
-  const st = $("state"); st.textContent = s.state; st.className = "state s-" + s.state;
+  document.body.classList.toggle("ws-down", !wsUp && everUp);
+  $("lost").classList.toggle("hidden", wsUp || !everUp);
+  $("demo").classList.toggle("hidden", !s.demo);
   $("modeview").textContent = "mode: " + s.mode;
-  $("c-produced").textContent = s.batch.produced; $("c-inspected").textContent = s.batch.inspected;
-  $("c-accepted").textContent = s.batch.accepted; $("c-rejected").textContent = s.batch.rejected;
-  const tg = s.batch.target;
-  $("progress-t").textContent = s.batch.inspected + " / " + tg;
-  $("progress").style.width = (tg ? 100 * s.batch.inspected / tg : 0) + "%";
-  $("queue-t").textContent = s.queue.depth + " / " + s.queue.capacity;
-  $("queue").style.width = (100 * s.queue.depth / s.queue.capacity) + "%";
-  for (const d of ["a", "b"]) {
-    const c = s[d];
-    $(d + "-dot").className = "dot" + (c.conn ? " up" : "");
-    $(d + "-t").textContent = c.conn ? "connected, last heartbeat " + c.hb_age_ms + " ms ago"
-                                     : (c.hb_age_ms === null ? "not connected" : "STALE: no heartbeat for " + c.hb_age_ms + " ms");
-  }
+
+  // big state indicator
+  const st = $("state"), hero = $("hero");
+  st.textContent = s.state; hero.className = "card hero span3 s-" + s.state;
+  $("state-icon").textContent = STATE_ICON[s.state] || "?";
+  const bt = s.batch, tg = bt.target;
+  let sub;
+  if (s.mode === "benchmark") sub = "Benchmarking mode" + (s.bench ? " · benchmark " + s.bench.state : "");
+  else if (s.state === "Running") sub = "Producing and inspecting";
+  else if (s.state === "Paused") sub = "Line held: A makes no parts, B gets no new jobs";
+  else if (s.state === "Fault") sub = "Safe state: nothing new is counted";
+  else if (tg && bt.inspected === tg) sub = "Batch complete: " + bt.accepted + " accepted, " + bt.rejected + " rejected (of " + tg + ")";
+  else if (tg) sub = "Batch stopped at " + bt.inspected + " / " + tg + " inspected";
+  else sub = "Ready. Set the batch and press Start.";
+  $("state-sub").textContent = sub;
   const f = $("fault");
   if (s.state === "Fault") { f.style.display = "block"; f.textContent = "Fault: " + (s.fault || "unknown") + ". Press Stop to acknowledge."; }
   else f.style.display = "none";
+  $("progress-t").textContent = bt.inspected + " / " + tg;
+  $("progress").style.width = (tg ? 100 * bt.inspected / tg : 0) + "%";
+
+  // counts + PASS/FAIL share
+  $("c-produced").textContent = bt.produced; $("c-inspected").textContent = bt.inspected;
+  $("c-accepted").textContent = bt.accepted; $("c-rejected").textContent = bt.rejected;
+  renderRatio(bt);
+  const p = s.params;
+  $("rule-now").textContent = p ? "rule of this batch: N = " + p.N + ", K = " + p.K : "";
+
+  // stations
+  const params = { a: p ? [p.cycle_ms + " ms", bt.produced + " / " + tg] : ["-", "-"],
+                   b: p ? [p.inspect_ms + " ms", "N = " + p.N + ", K = " + p.K] : ["-", "-"] };
+  for (const d of ["a", "b"]) {
+    const c = s[d], pill = $(d + "-pill"), hb = $(d + "-hb");
+    let cls, label, text;
+    if (!wsUp && everUp) { cls = "unk"; label = "? Unknown"; text = "no gateway link"; }
+    else if (c.conn) { cls = "up"; label = "✓ Connected"; text = c.hb_age_ms + " ms ago"; }
+    else if (c.hb_age_ms === null) { cls = "off"; label = "✕ Not connected"; text = "never / link down"; }
+    else { cls = "stale"; label = "⚠ STALE"; text = "none for " + secs(c.hb_age_ms); }
+    pill.className = "pill " + cls; pill.textContent = label;
+    $(d + "-t").textContent = text;
+    $(d + "-p1").textContent = params[d][0]; $(d + "-p2").textContent = params[d][1];
+    const age = c.hb_age_ms === null ? HB_TIMEOUT_MS : Math.min(c.hb_age_ms, HB_TIMEOUT_MS);
+    hb.style.width = (cls === "up" || cls === "stale" ? 100 * (1 - age / HB_TIMEOUT_MS) : 0) + "%";
+    hb.className = age > HB_TIMEOUT_MS * 0.66 ? "late" : age > HB_TIMEOUT_MS * 0.4 ? "mid" : "";
+  }
+
+  // queue
+  renderQueue(s.queue);
+
+  // buttons (same rules as before)
   const idle = s.state === "Idle";
   $("b-start").disabled = !idle || s.mode !== "production";
   $("b-pause").disabled = s.state !== "Running";
@@ -190,60 +445,192 @@ function render(s) {
   const bench = s.mode === "benchmark", b = s.bench, brun = !!(b && b.state !== "idle");
   document.querySelectorAll("input[name=mode]").forEach(r => { r.disabled = !idle || brun; r.checked = (r.value === s.mode); });
   document.querySelectorAll("#prod-panel input[type=number]").forEach(i => { i.disabled = !idle; });
+  document.body.classList.toggle("mode-benchmark", bench);
   $("prod-panel").classList.toggle("hidden", bench);
   $("bench-panel").classList.toggle("hidden", !bench);
   $("bench-live").classList.toggle("hidden", !bench);
-  $("prod-events").classList.toggle("hidden", bench);
+  document.querySelectorAll(".prod-only").forEach(e => e.classList.toggle("hidden", bench));
   if (bench) renderBench(b, idle);
+
+  if (prev) logChanges(prev, s);
+  prev = JSON.parse(JSON.stringify(s));
+  if (bt.produced < (prevBatch.produced || 0) || bt.target !== prevBatch.target) resetMap();
+  prevBatch = { produced: bt.produced, target: bt.target };
+  scheduleMap();
+}
+let prevBatch = {};
+
+function renderRatio(bt) {
+  const box = $("ratio"); box.replaceChildren();
+  const n = bt.accepted + bt.rejected;
+  if (!n) { box.append(el("div", "e", "no inspected parts yet")); box.setAttribute("aria-label", "no inspected parts yet"); return; }
+  const pp = Math.round(100 * bt.accepted / n), fp = 100 - pp;
+  for (const [cls, v, pct, name] of [["p", bt.accepted, pp, "PASS"], ["f", bt.rejected, fp, "FAIL"]]) {
+    if (!v) continue;
+    const d = el("div", cls, pct >= 8 ? name + " " + pct + "%" : "");
+    d.style.flex = String(v); d.title = name + ": " + v + " parts (" + pct + "%)";
+    box.append(d);
+  }
+  box.setAttribute("aria-label", "PASS " + bt.accepted + " (" + pp + "%), FAIL " + bt.rejected + " (" + fp + "%)");
 }
 
-function fmt(x) { return x === null || x === undefined ? "-" : x; }
+function renderQueue(q) {
+  $("queue-d").textContent = q.depth; $("queue-c").textContent = q.capacity;
+  const full = q.depth >= q.capacity, slots = $("slots");
+  if (slots.children.length !== q.capacity) { slots.replaceChildren(); for (let i = 0; i < q.capacity; i++) slots.append(el("i")); }
+  [...slots.children].forEach((e, i) => e.classList.toggle("on", i < q.depth));
+  slots.classList.toggle("full", full);
+  const flag = $("queue-flag");
+  flag.textContent = full ? "⚠ FULL: production blocked" : q.depth === 0 ? "empty" : "";
+  flag.className = full ? "full" : "";
+  const now = Date.now();
+  qHist.push([now, q.depth]);
+  while (qHist.length && qHist[0][0] < now - 120000) qHist.shift();
+  const svg = $("spark"), W = 300, H = 60, cap = Math.max(1, q.capacity);
+  const span = Math.min(120000, Math.max(20000, now - qHist[0][0]));   // grows to 2 min after the page opens
+  const x = t => W * (1 - (now - t) / span), y = d => H - 2 - (H - 4) * Math.min(d, cap) / cap;
+  let pts = "";
+  qHist.forEach(([t, d], i) => { if (i) pts += x(t).toFixed(1) + "," + y(qHist[i - 1][1]).toFixed(1) + " "; pts += x(t).toFixed(1) + "," + y(d).toFixed(1) + " "; });
+  pts += W + "," + y(q.depth).toFixed(1);
+  svg.innerHTML = '<line x1="0" x2="300" y1="' + y(cap) + '" y2="' + y(cap) + '" stroke="#dc3c3d" stroke-dasharray="4 3" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+    '<line x1="0" x2="300" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#c2c2c2" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+    '<polyline fill="none" stroke="#1d4fd1" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + pts + '"/>';
+  const peak = Math.max(...qHist.map(h => h[1]));
+  $("queue-t").textContent = "peak " + peak + " · red line = full (" + q.capacity + ")";
+}
 
+/* ---------------- what changed (for the event log) ---------------- */
+function logChanges(p, s) {
+  if (p.state !== s.state && s.state !== "Fault")   // Fault is logged by its own event (with the reason)
+    logEvent("state", p.state + " → " + s.state, s.state === "Running" ? "good" : s.state === "Paused" ? "warn" : "");
+  if (p.state !== "Idle" && s.state === "Idle" && s.batch.target && s.batch.inspected === s.batch.target)
+    logEvent("batch", "Batch complete: " + s.batch.inspected + " inspected, " + s.batch.accepted + " PASS, " + s.batch.rejected + " FAIL", "good");
+  if (p.mode !== s.mode) logEvent("mode", "Mode is now " + s.mode);
+  for (const d of ["a", "b"]) {
+    if (p[d].conn === s[d].conn) continue;
+    const name = "Station " + d.toUpperCase();
+    if (s[d].conn) logEvent("station", name + " connected (heartbeat OK)", "good");
+    else logEvent("station", name + (s[d].hb_age_ms === null ? " link down" : " STALE: heartbeat lost"), "bad");
+  }
+  const pf = p.queue.depth >= p.queue.capacity, sf = s.queue.depth >= s.queue.capacity;
+  if (!pf && sf) logEvent("queue", "Queue full (" + s.queue.depth + "/" + s.queue.capacity + "): production blocked", "warn");
+  if (pf && !sf) logEvent("queue", "Queue has room again (" + s.queue.depth + "/" + s.queue.capacity + ")");
+  const pb = p.bench, sb = s.bench;
+  if (pb && sb) {
+    if (pb.state !== sb.state) logEvent("bench", "Benchmark " + sb.state + (sb.campaign ? " (" + sb.campaign + ")" : ""), sb.state === "running" ? "good" : "");
+    const h = sb.history[0];
+    if (h && JSON.stringify(h) !== JSON.stringify(pb.history[0]))
+      logEvent("bench", "Run finished: " + h.key + ": " + h.ok + "/" + h.n + " ok, median " + fmt(h.rtt_median_ms) + " ms",
+               h.missing || h.corrupted ? "warn" : "");
+    if (sb.message && sb.message !== pb.message && sb.state === "idle") logEvent("bench", sb.message);
+  }
+}
+
+/* ---------------- part map (PASS/FAIL per part) ---------------- */
+function resetMap() { parts = new Map(); jobBase = null; scheduleMap(); }
+let mapQueued = false;
+function scheduleMap() { if (!mapQueued) { mapQueued = true; requestAnimationFrame(() => { mapQueued = false; renderMap(); }); } }
+
+function renderMap() {
+  const s = last; if (!s) return;
+  const bt = s.batch, tg = bt.target, box = $("partmap");
+  $("map-empty").classList.toggle("hidden", tg > 0);
+  if (!tg) { box.replaceChildren(); $("map-range").textContent = ""; $("rejected-list").textContent = ""; $("map-gap").classList.add("hidden"); return; }
+  let from = 1, to = tg;
+  if (tg > MAP_LIMIT) { to = Math.min(tg, Math.max(MAP_LIMIT, bt.produced + 20)); from = to - MAP_LIMIT + 1; }
+  const n = to - from + 1;
+  box.style.setProperty("--cell", n <= 30 ? "4.2rem" : n <= 80 ? "3rem" : n <= 200 ? "2.3rem" : "1.8rem");
+  box.style.setProperty("--cellfont", n <= 30 ? "1.15rem" : n <= 80 ? ".9rem" : n <= 200 ? ".75rem" : ".62rem");
+  const frag = document.createDocumentFragment();
+  for (let pid = from; pid <= to; pid++) {
+    const v = parts.get(pid);
+    // Parts are made in order (1, 2, 3...) and inspected in queue order, so a part with no result
+    // here is either inspected before this page was opened, waiting, or not made yet.
+    const cls = v || (pid <= bt.inspected ? "seen" : pid <= bt.produced ? "wait" : "todo");
+    const d = el("div", "c-" + cls, String(pid));
+    d.setAttribute("role", "listitem");
+    d.title = "part " + pid + ": " + ({ PASS: "PASS", FAIL: "FAIL (rejected)", seen: "inspected before this page was opened",
+                                        wait: "made, waiting for inspection", todo: "not made yet" })[cls];
+    frag.append(d);
+  }
+  box.replaceChildren(frag);
+  $("map-range").textContent = tg > MAP_LIMIT ? "parts " + from + "-" + to + " of " + tg : tg + " parts";
+  const fails = [...parts].filter(([, v]) => v === "FAIL").map(([k]) => k).sort((a, b) => a - b);
+  const rl = $("rejected-list"); rl.replaceChildren();
+  rl.append(el("b", "", "Rejected part ids: "), fails.length ? (fails.length > 60 ? "... " : "") + fails.slice(-60).join(", ") : "none yet");
+  const missing = bt.inspected - parts.size;
+  $("map-gap").classList.toggle("hidden", missing <= 0);
+  $("lg-seen").classList.toggle("hidden", missing <= 0);
+  $("map-gap").textContent = missing > 0 ? missing + " part(s) were inspected before this page was opened: they are in the counts (grey boxes) but not listed above." : "";
+}
+
+/* ---------------- benchmark ---------------- */
 function renderBench(b, idle) {
   document.querySelectorAll("#bench-panel input, #bench-panel select").forEach(i => { i.disabled = !b || b.state !== "idle"; });
   $("bb-run").disabled = $("bb-matrix").disabled = !b || b.state !== "idle" || !idle;
   $("bb-stop").disabled = !b || b.state !== "running";
-  if (!b) { $("bl-state").textContent = "benchmark not available (gateway started with --no-devices)"; return; }
-  $("bl-state").textContent = "benchmark: " + b.state;
-  $("bl-campaign").textContent = b.campaign ? "campaign " + b.campaign : "";
+  const bs = $("bl-state");
+  if (!b) { bs.textContent = "not available"; bs.className = "pill bstate idle";
+            $("bl-run").textContent = "benchmark not available (gateway started with --no-devices)"; return; }
+  bs.textContent = b.state; bs.className = "pill bstate " + b.state;
+  $("bl-campaign").textContent = b.campaign ? "campaign: " + b.campaign + "  ·  results/bench/" + b.campaign + "/" : "no campaign started yet";
   $("bl-msg").textContent = b.message || "";
   const p = b.progress;
   if (p) {
     const c = p.counts || {};
-    $("bl-run").textContent = "run " + p.index + " / " + p.total + ": " + p.key;
-    $("bl-counts").textContent = p.sent + " / " + p.count + " sent, ok " + fmt(c.ok) + ", missing " + fmt(c.missing) +
-      ", corrupted " + fmt(c.corrupted) + (p.last_rtt_ms !== null ? ", last RTT " + p.last_rtt_ms.toFixed(2) + " ms" : "");
+    $("bl-run").textContent = "Run " + p.index + " / " + p.total + ": " + p.key;
+    $("bl-counts").textContent = p.sent + " / " + p.count + " sent";
+    $("bl-pct").textContent = Math.round(100 * p.sent / p.count) + "%";
     $("bl-bar").style.width = (100 * p.sent / p.count) + "%";
-  }
-  const tb = $("bl-hist"); tb.innerHTML = "";
+    $("bl-ok").textContent = fmt(c.ok); $("bl-missing").textContent = fmt(c.missing); $("bl-corrupted").textContent = fmt(c.corrupted);
+    $("bl-rtt").textContent = p.last_rtt_ms !== null && p.last_rtt_ms !== undefined ? p.last_rtt_ms.toFixed(2) : "-";
+  } else $("bl-run").textContent = "No run yet";
+  const tb = $("bl-hist"); tb.replaceChildren();
   for (const h of b.history) {
-    const tr = document.createElement("tr");
-    for (const v of [h.key, h.ok + " / " + h.n, h.missing, h.corrupted, h.duplicate, h.late, h.rtt_median_ms,
-                     h.rtt_p95_ms, h.achieved_rate_msg_s, h.recovery_mean_s]) {
-      const td = document.createElement("td"); td.textContent = fmt(v); tr.append(td);
-    }
+    const tr = el("tr");
+    const cells = [[h.key], [h.ok + " / " + h.n, h.ok < h.n], [h.missing, h.missing > 0], [h.corrupted, h.corrupted > 0],
+                   [h.duplicate, h.duplicate > 0], [h.late, h.late > 0], [h.rtt_median_ms], [h.rtt_p95_ms],
+                   [h.achieved_rate_msg_s], [h.recovery_mean_s]];
+    for (const [v, bad] of cells) tr.append(el("td", bad ? "err" : "", fmt(v)));
     tb.append(tr);
   }
+  $("bl-empty").classList.toggle("hidden", b.history.length > 0);
 }
 
+function estimate() {
+  const r = num("bp-rate"), n = num("bp-count");
+  $("bp-est").textContent = r && n ? "Takes about " + Math.ceil(n / r) + " s at the requested rate." : "";
+}
+
+/* ---------------- events from the gateway ---------------- */
 function addEvent(e) {
-  const li = document.createElement("li");
   if (e.type === "part_result") {
-    li.append("part " + e.part_id + " (job " + e.job_id + "): ");
-    const v = document.createElement("span"); v.className = e.verdict; v.textContent = e.verdict; li.append(v);
-  } else { li.textContent = "FAULT: " + e.reason; li.className = "FAIL"; }
-  const ul = $("events"); ul.prepend(li);
-  while (ul.children.length > 100) ul.removeChild(ul.lastChild);
+    const base = e.job_id - e.part_id;
+    if (jobBase !== null && base !== jobBase) parts = new Map();   // a result from a new batch
+    jobBase = base;
+    parts.set(e.part_id, e.verdict);
+    scheduleMap();
+    const v = el("span", e.verdict, e.verdict);
+    logEvent("result", "Part " + e.part_id + " (job " + e.job_id + "): ", "", v);
+  } else if (e.type === "fault") {
+    logEvent("fault", "FAULT: " + e.reason, "bad");
+  }
 }
 
+/* ---------------- commands ---------------- */
 async function send(action, body) {
   try {
     const r = await fetch("/api/" + action, { method: "POST", headers: { "Content-Type": "application/json" },
                                               body: JSON.stringify(body || {}) });
     const j = await r.json();
-    if (j.status === "accepted") show(action + ": accepted" + (j.detail ? " (" + j.detail + ")" : ""), true);
-    else show(action + " rejected: " + j.reason + (j.detail ? " - " + j.detail : ""), false);
-  } catch (e) { show(action + ": could not reach the gateway", false); }
+    if (j.status === "accepted") {
+      const t = action + ": accepted" + (j.detail ? " (" + j.detail + ")" : "");
+      show(t, true); logEvent("command", t, "good");
+    } else {
+      const t = action + " rejected: " + j.reason + (j.detail ? " - " + j.detail : "");
+      show(t, false); logEvent("command", t, "bad");
+    }
+  } catch (e) { show(action + ": could not reach the gateway", false); logEvent("command", action + ": could not reach the gateway", "bad"); }
 }
 
 function num(id) { const v = $(id).value.trim(); return v === "" ? null : Number(v); }
@@ -251,7 +638,7 @@ function num(id) { const v = $(id).value.trim(); return v === "" ? null : Number
 $("b-start").onclick = () => {
   const body = { target: num("target"), cycle_ms: num("cycle_ms"), inspect_ms: num("inspect_ms"), N: num("N"), K: num("K") };
   if (body.N === null || body.K === null) { show("Type N and K first (they are not pre-set).", false); return; }
-  $("events").innerHTML = "";
+  resetMap();
   send("start", body);
 };
 $("b-pause").onclick = () => send("pause");
@@ -262,13 +649,23 @@ $("bb-run").onclick = () => send("bench_run", { protocol: $("bp-protocol").value
 $("bb-matrix").onclick = () => send("bench_matrix", { preset: $("bm-preset").value, campaign: $("bm-campaign").value.trim() });
 $("bb-stop").onclick = () => send("bench_stop");
 document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => send("set_mode", { mode: r.value }));
+$("show-results").onchange = e => $("events").classList.toggle("no-results", !e.target.checked);
+$("log-clear").onclick = () => $("events").replaceChildren();
+$("bp-rate").oninput = $("bp-count").oninput = estimate;
+estimate();
 
+/* ---------------- live link ---------------- */
 function connect() {
   const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
-  ws.onopen = () => { $("link").textContent = "live"; };
+  ws.onopen = () => { wsUp = true; everUp = true; $("link").textContent = "● live"; $("link").className = "hpill up";
+                      logEvent("gateway", "Connected to the gateway", "good"); };
   ws.onmessage = m => { const d = JSON.parse(m.data); if (d.type === "status") render(d); else addEvent(d); };
-  ws.onclose = () => { $("link").textContent = "connection lost, retrying..."; if (last) { last.a.conn = last.b.conn = false; render(last); }
-                       setTimeout(connect, 1000); };
+  ws.onclose = () => {
+    if (wsUp) logEvent("gateway", "Connection to the gateway lost, retrying", "bad");
+    wsUp = false; $("link").textContent = "connection lost, retrying..."; $("link").className = "hpill down";
+    if (last) { last.a.conn = last.b.conn = false; prev = null; render(last); }   // never show old data as live
+    setTimeout(connect, 1000);
+  };
 }
 connect();
 </script>

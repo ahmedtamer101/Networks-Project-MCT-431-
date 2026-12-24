@@ -69,6 +69,15 @@ If the ports changed, check `pio device list`. If `station-b.local` does not res
 
 Using the page: type batch size, cycle time, inspection time, **N and K** (left empty on purpose: the examiner gives them), press **Start**. Status updates by itself. In Fault the page shows the reason; **Stop** acknowledges it. Mode can only change while Idle and while no benchmark runs. In **Benchmarking** mode the batch form is replaced by the benchmark panel (one run, or a whole resumable matrix) and a live benchmark table; production Start is refused in that mode. See `docs/benchmark.md`.
 
+What the page shows (made to be readable on a projector, 1280x720 and up; it loads nothing from the internet):
+- **Line state**: a large Idle / Running / Paused / Fault block (grey / green / amber / red, each with its own symbol, so it does not rely on colour alone). It shows the fault reason and, at the end of a batch, the final accepted and rejected counts.
+- **Batch counts**: produced, inspected, accepted (PASS) and rejected (FAIL), plus a bar with the PASS/FAIL share.
+- **Station A and B cards**: Connected, STALE (no heartbeat for more than 3 s, with the age) or Not connected; also the cycle time, inspection time and N, K of the running batch.
+- **Inspection queue**: level against capacity, a "FULL: production blocked" flag (the full-queue policy), and the level over the last 2 minutes.
+- **Results by part**: one box per part. PASS is green; FAIL is red with an ✕; waiting parts are blue. Below it is the list of rejected part ids, which the examiner can compare with the N, K rule. Results that arrived before the page was opened are counted but shown grey.
+- **Event log**: part results, state changes, station connect/stale, queue full, the answer to each command the page sent (accepted or rejected, with the reason), benchmark runs finished. Results can be hidden with the "part results" box.
+- If the WebSocket to the gateway drops, a red banner says the values are old, the dashboard is greyed out and the stations show "Unknown" until it reconnects.
+
 ## Tests
 ### A. Security test (needs the broker and the gateway running; devices not needed)
 ```
@@ -90,6 +99,12 @@ Open the page on the laptop and press Pause/Resume there; the PC's browser follo
 ```
 python -I -m unittest discover -s gateway/tests -t gateway -v
 ```
+
+### E. The page with fake data (no boards, no COM ports, no broker)
+```
+python -I bench\dashboard_demo.py
+```
+Open `http://127.0.0.1:8090` (it listens on this PC only, on port 8090, so it never clashes with the real gateway on 8080). The page, its HTTP/WebSocket routes and the command checks are the real ones; the gateway behind them is a simulation. Verdicts and benchmark numbers are **random**: they are not measurements, are never written to a file, and the page shows a yellow "DEMO - FAKE DATA" banner the whole time. Do not use its screenshots as evidence. To try the fault displays, in a second window: `curl -X POST http://127.0.0.1:8090/demo/b_silent` (B stops its heartbeats, so a running batch goes to Fault), `.../demo/heal`, `.../demo/fault`.
 
 ## MQTT by hand (optional, second laptop)
 With any MQTT client, server `192.168.137.1` port `1883`:
