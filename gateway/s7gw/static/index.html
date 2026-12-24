@@ -556,9 +556,14 @@ function renderMap() {
   box.replaceChildren(frag);
   $("map-range").textContent = tg > MAP_LIMIT ? "parts " + from + "-" + to + " of " + tg : tg + " parts";
   const fails = [...parts].filter(([, v]) => v === "FAIL").map(([k]) => k).sort((a, b) => a - b);
-  const rl = $("rejected-list"); rl.replaceChildren();
-  rl.append(el("b", "", "Rejected part ids: "), fails.length ? (fails.length > 60 ? "... " : "") + fails.slice(-60).join(", ") : "none yet");
   const missing = bt.inspected - parts.size;
+  const rl = $("rejected-list"); rl.replaceChildren();
+  // Results from before the page was opened are not known one by one: never claim "none" then.
+  const unseen = missing > 0 ? (fails.length ? " (and possibly more before this page was opened)" : "") : "";
+  rl.append(el("b", "", "Rejected part ids: "),
+            fails.length ? (fails.length > 60 ? "... " : "") + fails.slice(-60).join(", ") + unseen
+                         : missing > 0 ? "not known here: this page was opened after those results (" + bt.rejected + " rejected in the counts)"
+                                       : "none yet");
   $("map-gap").classList.toggle("hidden", missing <= 0);
   $("lg-seen").classList.toggle("hidden", missing <= 0);
   $("map-gap").textContent = missing > 0 ? missing + " part(s) were inspected before this page was opened: they are in the counts (grey boxes) but not listed above." : "";
