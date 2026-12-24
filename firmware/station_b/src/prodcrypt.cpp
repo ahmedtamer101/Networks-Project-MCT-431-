@@ -8,14 +8,15 @@
 #if __has_include(<esp_random.h>)
 #include <esp_random.h>  // esp_random() moved here in newer ESP-IDF versions
 #endif
-#include "mbedtls/gcm.h"
+// PSA Crypto API: the public AES-GCM interface of mbedTLS 4 (mbedtls/gcm.h is private there).
+#include "psa/crypto.h"
 
 namespace prodcrypt {
 
 static const uint8_t MAGIC[4] = {'S', '7', 'E', '1'};
 static const uint8_t DIR_B = 'B', DIR_G = 'G';
 
-static mbedtls_gcm_context gcm;
+static psa_key_id_t keyId = 0;
 static bool keyOk = false;
 static uint8_t sidB[SID_LEN], sidG[SID_LEN];
 static bool peerKnown = false;
@@ -54,8 +55,14 @@ bool begin(const char* keyHex) {
     if (hi < 0 || lo < 0) return false;
     key[i] = (uint8_t)((hi << 4) | lo);
   }
-  mbedtls_gcm_init(&gcm);
-  keyOk = mbedtls_gcm_setkey(&gcm, MBEDTLS_CIPHER_ID_AES, key, 128) == 0;
+  if (psa_crypto_init() == PSA_SUCCESS) {
+    psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
+    psa_set_key_type(&attr, PSA_KEY_TYPE_AES);
+    psa_set_key_bits(&attr, 128);
+    psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_DECRYPT);
+    psa_set_key_algorithm(&attr, PSA_ALG_GCM);
+    keyOk = psa_import_key(&attr, key, sizeof(key), &keyId) == PSA_SUCCESS;
+  }
   memset(key, 0, sizeof(key));
   return keyOk;
 }
@@ -88,11 +95,10 @@ size_t seal(const uint8_t* pt, size_t n, uint8_t* out, size_t cap) {
   uint8_t aad[21];
   makeAad(aad, DIR_B, txSeq);
   uint8_t* nonce = out;
-  uint8_t* ct = out + NONCE_LEN;
-  uint8_t* tag = ct + n;
   randomBytes(nonce, NONCE_LEN);
-  if (mbedtls_gcm_crypt_and_tag(&gcm, MBEDTLS_GCM_ENCRYPT, n, nonce, NONCE_LEN, aad, sizeof(aad), pt, ct,
-                                TAG_LEN, tag) != 0)
+  size_t outLen = 0;  // PSA writes ciphertext followed by the 16-byte tag
+  if (psa_aead_encrypt(keyId, PSA_ALG_GCM, nonce, NONCE_LEN, aad, sizeof(aad), pt, n, out + NONCE_LEN,
+                       cap - NONCE_LEN, &outLen) != PSA_SUCCESS || outLen != n + TAG_LEN)
     return 0;
   txSeq++;
   return n + OVERHEAD;
@@ -105,9 +111,9 @@ int open(const uint8_t* in, size_t n, uint8_t* out, size_t cap) {
   uint8_t aad[21];
   makeAad(aad, DIR_G, rxSeq);  // only the NEXT expected frame from the gateway is accepted
   const uint8_t* nonce = in;
-  const uint8_t* ct = in + NONCE_LEN;
-  const uint8_t* tag = ct + m;
-  if (mbedtls_gcm_auth_decrypt(&gcm, m, nonce, NONCE_LEN, aad, sizeof(aad), tag, TAG_LEN, ct, out) != 0)
+  size_t outLen = 0;  // PSA input is ciphertext followed by the tag
+  if (psa_aead_decrypt(keyId, PSA_ALG_GCM, nonce, NONCE_LEN, aad, sizeof(aad), in + NONCE_LEN, n - NONCE_LEN,
+                       out, cap, &outLen) != PSA_SUCCESS || outLen != m)
     return -1;
   rxSeq++;
   return (int)m;
