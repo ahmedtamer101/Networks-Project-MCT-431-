@@ -1,0 +1,5239 @@
+{
+ "normal": {
+  "meta": {
+   "runs": 108,
+   "messages": 54000,
+   "ok": 54000,
+   "date_first": "2026-12-24T03:22:40",
+   "date_last": "2026-12-24T04:19:03",
+   "commits": [
+    "gateway 1722fba, A 75c16fa, B 75c16fa"
+   ],
+   "deadline_ms": [
+    "1000"
+   ],
+   "rssi_range_dbm": [
+    -25.0,
+    -16.0
+   ],
+   "send_late_p95_max_ms": 2.426,
+   "over_requested_rate": []
+  },
+  "per_protocol": {
+   "serial": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     6.325,
+     26.869
+    ],
+    "p95_range_ms": [
+     6.734,
+     27.871
+    ],
+    "std_range_ms": [
+     0.23,
+     0.999
+    ],
+    "jitter_range_ms": [
+     0.175,
+     0.443
+    ],
+    "max_ms": 41.663,
+    "pooled_median_ms": 15.751,
+    "pooled_p95_ms": 27.329,
+    "achieved_at_50": [
+     28.701,
+     49.815
+    ],
+    "achieved_at_10": [
+     10.0,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     3675.2,
+     3782.5
+    ],
+    "tx_per_msg": null,
+    "delivery_mean_range_ms": [
+     0.404,
+     22.237
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   },
+   "tcp": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     11.334,
+     12.033
+    ],
+    "p95_range_ms": [
+     20.963,
+     30.383
+    ],
+    "std_range_ms": [
+     4.267,
+     14.198
+    ],
+    "jitter_range_ms": [
+     4.185,
+     9.073
+    ],
+    "max_ms": 217.641,
+    "pooled_median_ms": 11.628,
+    "pooled_p95_ms": 22.738,
+    "achieved_at_50": [
+     47.046,
+     49.352
+    ],
+    "achieved_at_10": [
+     9.972,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     6023.8,
+     6223.3
+    ],
+    "tx_per_msg": null,
+    "delivery_mean_range_ms": [
+     0.213,
+     0.303
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   },
+   "udp": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     9.921,
+     11.583
+    ],
+    "p95_range_ms": [
+     19.163,
+     31.445
+    ],
+    "std_range_ms": [
+     4.121,
+     13.311
+    ],
+    "jitter_range_ms": [
+     3.847,
+     8.476
+    ],
+    "max_ms": 203.309,
+    "pooled_median_ms": 10.29,
+    "pooled_p95_ms": 21.192,
+    "achieved_at_50": [
+     45.278,
+     49.619
+    ],
+    "achieved_at_10": [
+     9.983,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     6312.1,
+     6354.3
+    ],
+    "tx_per_msg": null,
+    "delivery_mean_range_ms": [
+     0.196,
+     0.313
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   },
+   "mqtt_qos0": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     17.168,
+     19.341
+    ],
+    "p95_range_ms": [
+     28.68,
+     52.291
+    ],
+    "std_range_ms": [
+     5.214,
+     14.94
+    ],
+    "jitter_range_ms": [
+     5.347,
+     11.204
+    ],
+    "max_ms": 221.939,
+    "pooled_median_ms": 18.119,
+    "pooled_p95_ms": 31.486,
+    "achieved_at_50": [
+     42.601,
+     46.133
+    ],
+    "achieved_at_10": [
+     9.979,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     5800.7,
+     5876.1
+    ],
+    "tx_per_msg": null,
+    "delivery_mean_range_ms": [
+     0.273,
+     0.757
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   },
+   "mqtt_qos1": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     19.285,
+     20.797
+    ],
+    "p95_range_ms": [
+     27.702,
+     46.453
+    ],
+    "std_range_ms": [
+     4.645,
+     13.799
+    ],
+    "jitter_range_ms": [
+     4.53,
+     9.797
+    ],
+    "max_ms": 166.3,
+    "pooled_median_ms": 19.828,
+    "pooled_p95_ms": 29.879,
+    "achieved_at_50": [
+     44.197,
+     45.266
+    ],
+    "achieved_at_10": [
+     9.978,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     5732.3,
+     5747.0
+    ],
+    "tx_per_msg": null,
+    "delivery_mean_range_ms": [
+     0.968,
+     1.447
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   },
+   "modbus": {
+    "runs": 18,
+    "messages": 9000,
+    "ok": 9000,
+    "median_range_ms": [
+     25.094,
+     28.311
+    ],
+    "p95_range_ms": [
+     39.529,
+     72.344
+    ],
+    "std_range_ms": [
+     6.519,
+     15.983
+    ],
+    "jitter_range_ms": [
+     6.771,
+     13.34
+    ],
+    "max_ms": 178.489,
+    "pooled_median_ms": 27.133,
+    "pooled_p95_ms": 42.954,
+    "achieved_at_50": [
+     33.08,
+     35.752
+    ],
+    "achieved_at_10": [
+     9.98,
+     10.0
+    ],
+    "goodput_at_50_128": [
+     4235.2,
+     4345.1
+    ],
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "delivery_mean_range_ms": [
+     13.391,
+     17.388
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    }
+   }
+  },
+  "per_condition": {
+   "serial|16|10": {
+    "protocol": "serial",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 6.376,
+    "pooled_p95_ms": 6.822,
+    "pooled_mean_ms": 6.412,
+    "pooled_std_ms": 0.434,
+    "pooled_max_ms": 19.192,
+    "median_range_ms": [
+     6.325,
+     6.46
+    ],
+    "p95_range_ms": [
+     6.75,
+     6.847
+    ],
+    "std_range_ms": [
+     0.23,
+     0.621
+    ],
+    "jitter_range_ms": [
+     0.175,
+     0.276
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     160.3,
+     160.3,
+     160.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.464,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 1,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p16_r10_rep1",
+      "median": 6.357,
+      "p95": 6.776,
+      "std": 0.621,
+      "jitter": 0.276,
+      "achieved": 10.0,
+      "goodput": 160.3
+     },
+     {
+      "run_key": "normal_serial_p16_r10_rep2",
+      "median": 6.325,
+      "p95": 6.75,
+      "std": 0.23,
+      "jitter": 0.175,
+      "achieved": 10.0,
+      "goodput": 160.3
+     },
+     {
+      "run_key": "normal_serial_p16_r10_rep3",
+      "median": 6.46,
+      "p95": 6.847,
+      "std": 0.349,
+      "jitter": 0.247,
+      "achieved": 10.0,
+      "goodput": 160.3
+     }
+    ]
+   },
+   "serial|16|50": {
+    "protocol": "serial",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 6.419,
+    "pooled_p95_ms": 6.812,
+    "pooled_mean_ms": 6.458,
+    "pooled_std_ms": 0.542,
+    "pooled_max_ms": 19.3,
+    "median_range_ms": [
+     6.34,
+     6.497
+    ],
+    "p95_range_ms": [
+     6.734,
+     6.869
+    ],
+    "std_range_ms": [
+     0.444,
+     0.661
+    ],
+    "jitter_range_ms": [
+     0.233,
+     0.308
+    ],
+    "achieved_per_rep": [
+     49.815,
+     49.689,
+     49.532
+    ],
+    "goodput_per_rep": [
+     798.2,
+     796.1,
+     793.6
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.629,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 6,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p16_r50_rep1",
+      "median": 6.34,
+      "p95": 6.742,
+      "std": 0.444,
+      "jitter": 0.233,
+      "achieved": 49.815,
+      "goodput": 798.2
+     },
+     {
+      "run_key": "normal_serial_p16_r50_rep2",
+      "median": 6.497,
+      "p95": 6.869,
+      "std": 0.661,
+      "jitter": 0.308,
+      "achieved": 49.689,
+      "goodput": 796.1
+     },
+     {
+      "run_key": "normal_serial_p16_r50_rep3",
+      "median": 6.423,
+      "p95": 6.734,
+      "std": 0.493,
+      "jitter": 0.254,
+      "achieved": 49.532,
+      "goodput": 793.6
+     }
+    ]
+   },
+   "serial|64|10": {
+    "protocol": "serial",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 15.763,
+    "pooled_p95_ms": 16.314,
+    "pooled_mean_ms": 15.687,
+    "pooled_std_ms": 0.459,
+    "pooled_max_ms": 17.567,
+    "median_range_ms": [
+     15.712,
+     15.812
+    ],
+    "p95_range_ms": [
+     16.243,
+     16.39
+    ],
+    "std_range_ms": [
+     0.444,
+     0.468
+    ],
+    "jitter_range_ms": [
+     0.179,
+     0.224
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     641.1,
+     641.1,
+     641.1
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 9.592,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 100,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p64_r10_rep1",
+      "median": 15.712,
+      "p95": 16.243,
+      "std": 0.459,
+      "jitter": 0.179,
+      "achieved": 10.0,
+      "goodput": 641.1
+     },
+     {
+      "run_key": "normal_serial_p64_r10_rep2",
+      "median": 15.812,
+      "p95": 16.39,
+      "std": 0.468,
+      "jitter": 0.224,
+      "achieved": 10.0,
+      "goodput": 641.1
+     },
+     {
+      "run_key": "normal_serial_p64_r10_rep3",
+      "median": 15.777,
+      "p95": 16.278,
+      "std": 0.444,
+      "jitter": 0.204,
+      "achieved": 10.0,
+      "goodput": 641.1
+     }
+    ]
+   },
+   "serial|64|50": {
+    "protocol": "serial",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 15.742,
+    "pooled_p95_ms": 16.377,
+    "pooled_mean_ms": 15.719,
+    "pooled_std_ms": 0.593,
+    "pooled_max_ms": 22.411,
+    "median_range_ms": [
+     15.711,
+     15.783
+    ],
+    "p95_range_ms": [
+     16.364,
+     16.399
+    ],
+    "std_range_ms": [
+     0.579,
+     0.616
+    ],
+    "jitter_range_ms": [
+     0.249,
+     0.263
+    ],
+    "achieved_per_rep": [
+     39.347,
+     40.032,
+     42.293
+    ],
+    "goodput_per_rep": [
+     2520.2,
+     2564.1,
+     2708.7
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 12.512,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 188,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p64_r50_rep1",
+      "median": 15.783,
+      "p95": 16.399,
+      "std": 0.616,
+      "jitter": 0.263,
+      "achieved": 39.347,
+      "goodput": 2520.2
+     },
+     {
+      "run_key": "normal_serial_p64_r50_rep2",
+      "median": 15.75,
+      "p95": 16.364,
+      "std": 0.584,
+      "jitter": 0.262,
+      "achieved": 40.032,
+      "goodput": 2564.1
+     },
+     {
+      "run_key": "normal_serial_p64_r50_rep3",
+      "median": 15.711,
+      "p95": 16.394,
+      "std": 0.579,
+      "jitter": 0.249,
+      "achieved": 42.293,
+      "goodput": 2708.7
+     }
+    ]
+   },
+   "serial|128|10": {
+    "protocol": "serial",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 26.76,
+    "pooled_p95_ms": 27.741,
+    "pooled_mean_ms": 26.872,
+    "pooled_std_ms": 0.638,
+    "pooled_max_ms": 36.408,
+    "median_range_ms": [
+     26.662,
+     26.869
+    ],
+    "p95_range_ms": [
+     27.665,
+     27.871
+    ],
+    "std_range_ms": [
+     0.425,
+     0.902
+    ],
+    "jitter_range_ms": [
+     0.202,
+     0.443
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     1281.9,
+     1281.9,
+     1281.8
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 19.375,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 222,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p128_r10_rep1",
+      "median": 26.869,
+      "p95": 27.871,
+      "std": 0.902,
+      "jitter": 0.443,
+      "achieved": 10.0,
+      "goodput": 1281.9
+     },
+     {
+      "run_key": "normal_serial_p128_r10_rep2",
+      "median": 26.744,
+      "p95": 27.673,
+      "std": 0.425,
+      "jitter": 0.202,
+      "achieved": 10.0,
+      "goodput": 1281.9
+     },
+     {
+      "run_key": "normal_serial_p128_r10_rep3",
+      "median": 26.662,
+      "p95": 27.665,
+      "std": 0.443,
+      "jitter": 0.206,
+      "achieved": 10.0,
+      "goodput": 1281.8
+     }
+    ]
+   },
+   "serial|128|50": {
+    "protocol": "serial",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 26.697,
+    "pooled_p95_ms": 27.656,
+    "pooled_mean_ms": 26.812,
+    "pooled_std_ms": 0.703,
+    "pooled_max_ms": 41.663,
+    "median_range_ms": [
+     26.622,
+     26.796
+    ],
+    "p95_range_ms": [
+     27.638,
+     27.677
+    ],
+    "std_range_ms": [
+     0.478,
+     0.999
+    ],
+    "jitter_range_ms": [
+     0.229,
+     0.368
+    ],
+    "achieved_per_rep": [
+     28.701,
+     29.47,
+     29.539
+    ],
+    "goodput_per_rep": [
+     3675.2,
+     3773.6,
+     3782.5
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 21.493,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 290,
+    "per_run": [
+     {
+      "run_key": "normal_serial_p128_r50_rep1",
+      "median": 26.796,
+      "p95": 27.642,
+      "std": 0.999,
+      "jitter": 0.368,
+      "achieved": 28.701,
+      "goodput": 3675.2
+     },
+     {
+      "run_key": "normal_serial_p128_r50_rep2",
+      "median": 26.622,
+      "p95": 27.638,
+      "std": 0.478,
+      "jitter": 0.229,
+      "achieved": 29.47,
+      "goodput": 3773.6
+     },
+     {
+      "run_key": "normal_serial_p128_r50_rep3",
+      "median": 26.669,
+      "p95": 27.677,
+      "std": 0.489,
+      "jitter": 0.255,
+      "achieved": 29.539,
+      "goodput": 3782.5
+     }
+    ]
+   },
+   "tcp|16|10": {
+    "protocol": "tcp",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.361,
+    "pooled_p95_ms": 22.958,
+    "pooled_mean_ms": 13.316,
+    "pooled_std_ms": 9.154,
+    "pooled_max_ms": 217.641,
+    "median_range_ms": [
+     11.334,
+     11.402
+    ],
+    "p95_range_ms": [
+     20.963,
+     30.383
+    ],
+    "std_range_ms": [
+     4.538,
+     14.198
+    ],
+    "jitter_range_ms": [
+     4.185,
+     9.073
+    ],
+    "achieved_per_rep": [
+     9.972,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     159.8,
+     160.2,
+     160.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.256,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p16_r10_rep1",
+      "median": 11.402,
+      "p95": 30.383,
+      "std": 14.198,
+      "jitter": 9.073,
+      "achieved": 9.972,
+      "goodput": 159.8
+     },
+     {
+      "run_key": "normal_tcp_p16_r10_rep2",
+      "median": 11.394,
+      "p95": 22.113,
+      "std": 5.094,
+      "jitter": 4.967,
+      "achieved": 10.0,
+      "goodput": 160.2
+     },
+     {
+      "run_key": "normal_tcp_p16_r10_rep3",
+      "median": 11.334,
+      "p95": 20.963,
+      "std": 4.538,
+      "jitter": 4.185,
+      "achieved": 10.0,
+      "goodput": 160.3
+     }
+    ]
+   },
+   "tcp|16|50": {
+    "protocol": "tcp",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.646,
+    "pooled_p95_ms": 21.592,
+    "pooled_mean_ms": 12.802,
+    "pooled_std_ms": 4.712,
+    "pooled_max_ms": 63.147,
+    "median_range_ms": [
+     11.388,
+     12.033
+    ],
+    "p95_range_ms": [
+     21.532,
+     22.242
+    ],
+    "std_range_ms": [
+     4.267,
+     5.236
+    ],
+    "jitter_range_ms": [
+     4.383,
+     4.788
+    ],
+    "achieved_per_rep": [
+     48.727,
+     49.117,
+     49.352
+    ],
+    "goodput_per_rep": [
+     780.2,
+     786.2,
+     790.6
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.227,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p16_r50_rep1",
+      "median": 12.033,
+      "p95": 22.242,
+      "std": 5.236,
+      "jitter": 4.788,
+      "achieved": 48.727,
+      "goodput": 780.2
+     },
+     {
+      "run_key": "normal_tcp_p16_r50_rep2",
+      "median": 11.388,
+      "p95": 21.532,
+      "std": 4.569,
+      "jitter": 4.591,
+      "achieved": 49.117,
+      "goodput": 786.2
+     },
+     {
+      "run_key": "normal_tcp_p16_r50_rep3",
+      "median": 11.479,
+      "p95": 21.533,
+      "std": 4.267,
+      "jitter": 4.383,
+      "achieved": 49.352,
+      "goodput": 790.6
+     }
+    ]
+   },
+   "tcp|64|10": {
+    "protocol": "tcp",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.546,
+    "pooled_p95_ms": 22.334,
+    "pooled_mean_ms": 12.901,
+    "pooled_std_ms": 5.361,
+    "pooled_max_ms": 59.596,
+    "median_range_ms": [
+     11.406,
+     11.733
+    ],
+    "p95_range_ms": [
+     21.449,
+     22.831
+    ],
+    "std_range_ms": [
+     4.911,
+     5.921
+    ],
+    "jitter_range_ms": [
+     4.833,
+     5.174
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     641.2,
+     641.2,
+     641.2
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.257,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p64_r10_rep1",
+      "median": 11.406,
+      "p95": 22.749,
+      "std": 4.911,
+      "jitter": 4.938,
+      "achieved": 10.0,
+      "goodput": 641.2
+     },
+     {
+      "run_key": "normal_tcp_p64_r10_rep2",
+      "median": 11.733,
+      "p95": 22.831,
+      "std": 5.921,
+      "jitter": 5.174,
+      "achieved": 10.0,
+      "goodput": 641.2
+     },
+     {
+      "run_key": "normal_tcp_p64_r10_rep3",
+      "median": 11.526,
+      "p95": 21.449,
+      "std": 5.206,
+      "jitter": 4.833,
+      "achieved": 10.0,
+      "goodput": 641.2
+     }
+    ]
+   },
+   "tcp|64|50": {
+    "protocol": "tcp",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.767,
+    "pooled_p95_ms": 22.448,
+    "pooled_mean_ms": 13.034,
+    "pooled_std_ms": 4.853,
+    "pooled_max_ms": 40.896,
+    "median_range_ms": [
+     11.641,
+     11.942
+    ],
+    "p95_range_ms": [
+     21.421,
+     22.741
+    ],
+    "std_range_ms": [
+     4.772,
+     4.951
+    ],
+    "jitter_range_ms": [
+     4.968,
+     5.276
+    ],
+    "achieved_per_rep": [
+     48.887,
+     48.915,
+     48.874
+    ],
+    "goodput_per_rep": [
+     3131.5,
+     3132.7,
+     3130.8
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.232,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p64_r50_rep1",
+      "median": 11.911,
+      "p95": 22.317,
+      "std": 4.772,
+      "jitter": 4.968,
+      "achieved": 48.887,
+      "goodput": 3131.5
+     },
+     {
+      "run_key": "normal_tcp_p64_r50_rep2",
+      "median": 11.942,
+      "p95": 22.741,
+      "std": 4.844,
+      "jitter": 5.276,
+      "achieved": 48.915,
+      "goodput": 3132.7
+     },
+     {
+      "run_key": "normal_tcp_p64_r50_rep3",
+      "median": 11.641,
+      "p95": 21.421,
+      "std": 4.951,
+      "jitter": 5.061,
+      "achieved": 48.874,
+      "goodput": 3130.8
+     }
+    ]
+   },
+   "tcp|128|10": {
+    "protocol": "tcp",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.546,
+    "pooled_p95_ms": 23.622,
+    "pooled_mean_ms": 13.198,
+    "pooled_std_ms": 7.498,
+    "pooled_max_ms": 211.352,
+    "median_range_ms": [
+     11.389,
+     11.672
+    ],
+    "p95_range_ms": [
+     21.976,
+     24.048
+    ],
+    "std_range_ms": [
+     4.936,
+     10.529
+    ],
+    "jitter_range_ms": [
+     4.937,
+     6.276
+    ],
+    "achieved_per_rep": [
+     10.0,
+     9.978,
+     10.0
+    ],
+    "goodput_per_rep": [
+     1282.3,
+     1279.3,
+     1282.2
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.232,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p128_r10_rep1",
+      "median": 11.389,
+      "p95": 22.843,
+      "std": 4.936,
+      "jitter": 4.937,
+      "achieved": 10.0,
+      "goodput": 1282.3
+     },
+     {
+      "run_key": "normal_tcp_p128_r10_rep2",
+      "median": 11.672,
+      "p95": 24.048,
+      "std": 10.529,
+      "jitter": 6.276,
+      "achieved": 9.978,
+      "goodput": 1279.3
+     },
+     {
+      "run_key": "normal_tcp_p128_r10_rep3",
+      "median": 11.668,
+      "p95": 21.976,
+      "std": 5.772,
+      "jitter": 5.266,
+      "achieved": 10.0,
+      "goodput": 1282.2
+     }
+    ]
+   },
+   "tcp|128|50": {
+    "protocol": "tcp",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 11.819,
+    "pooled_p95_ms": 23.998,
+    "pooled_mean_ms": 13.552,
+    "pooled_std_ms": 6.504,
+    "pooled_max_ms": 100.304,
+    "median_range_ms": [
+     11.547,
+     11.973
+    ],
+    "p95_range_ms": [
+     23.11,
+     24.479
+    ],
+    "std_range_ms": [
+     5.139,
+     8.515
+    ],
+    "jitter_range_ms": [
+     5.223,
+     6.434
+    ],
+    "achieved_per_rep": [
+     48.603,
+     47.046,
+     48.613
+    ],
+    "goodput_per_rep": [
+     6219.4,
+     6023.8,
+     6223.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.222,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_tcp_p128_r50_rep1",
+      "median": 11.795,
+      "p95": 23.11,
+      "std": 5.291,
+      "jitter": 5.235,
+      "achieved": 48.603,
+      "goodput": 6219.4
+     },
+     {
+      "run_key": "normal_tcp_p128_r50_rep2",
+      "median": 11.547,
+      "p95": 24.479,
+      "std": 8.515,
+      "jitter": 6.434,
+      "achieved": 47.046,
+      "goodput": 6023.8
+     },
+     {
+      "run_key": "normal_tcp_p128_r50_rep3",
+      "median": 11.973,
+      "p95": 23.496,
+      "std": 5.139,
+      "jitter": 5.223,
+      "achieved": 48.613,
+      "goodput": 6223.3
+     }
+    ]
+   },
+   "udp|16|10": {
+    "protocol": "udp",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.538,
+    "pooled_p95_ms": 22.104,
+    "pooled_mean_ms": 12.258,
+    "pooled_std_ms": 7.706,
+    "pooled_max_ms": 187.257,
+    "median_range_ms": [
+     10.323,
+     11.045
+    ],
+    "p95_range_ms": [
+     19.785,
+     26.087
+    ],
+    "std_range_ms": [
+     4.366,
+     11.599
+    ],
+    "jitter_range_ms": [
+     3.847,
+     7.448
+    ],
+    "achieved_per_rep": [
+     9.983,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     160.0,
+     160.3,
+     160.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.235,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p16_r10_rep1",
+      "median": 11.045,
+      "p95": 26.087,
+      "std": 11.599,
+      "jitter": 7.448,
+      "achieved": 9.983,
+      "goodput": 160.0
+     },
+     {
+      "run_key": "normal_udp_p16_r10_rep2",
+      "median": 10.323,
+      "p95": 21.691,
+      "std": 4.679,
+      "jitter": 4.342,
+      "achieved": 10.0,
+      "goodput": 160.3
+     },
+     {
+      "run_key": "normal_udp_p16_r10_rep3",
+      "median": 10.39,
+      "p95": 19.785,
+      "std": 4.366,
+      "jitter": 3.847,
+      "achieved": 10.0,
+      "goodput": 160.3
+     }
+    ]
+   },
+   "udp|16|50": {
+    "protocol": "udp",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.131,
+    "pooled_p95_ms": 19.789,
+    "pooled_mean_ms": 11.384,
+    "pooled_std_ms": 4.573,
+    "pooled_max_ms": 44.693,
+    "median_range_ms": [
+     10.002,
+     10.312
+    ],
+    "p95_range_ms": [
+     19.625,
+     20.383
+    ],
+    "std_range_ms": [
+     4.514,
+     4.606
+    ],
+    "jitter_range_ms": [
+     4.551,
+     4.616
+    ],
+    "achieved_per_rep": [
+     49.357,
+     49.297,
+     49.325
+    ],
+    "goodput_per_rep": [
+     790.3,
+     789.5,
+     789.7
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.217,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p16_r50_rep1",
+      "median": 10.002,
+      "p95": 20.383,
+      "std": 4.514,
+      "jitter": 4.551,
+      "achieved": 49.357,
+      "goodput": 790.3
+     },
+     {
+      "run_key": "normal_udp_p16_r50_rep2",
+      "median": 10.149,
+      "p95": 19.693,
+      "std": 4.606,
+      "jitter": 4.6,
+      "achieved": 49.297,
+      "goodput": 789.5
+     },
+     {
+      "run_key": "normal_udp_p16_r50_rep3",
+      "median": 10.312,
+      "p95": 19.625,
+      "std": 4.605,
+      "jitter": 4.616,
+      "achieved": 49.325,
+      "goodput": 789.7
+     }
+    ]
+   },
+   "udp|64|10": {
+    "protocol": "udp",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.387,
+    "pooled_p95_ms": 20.34,
+    "pooled_mean_ms": 11.725,
+    "pooled_std_ms": 4.897,
+    "pooled_max_ms": 50.092,
+    "median_range_ms": [
+     10.299,
+     10.472
+    ],
+    "p95_range_ms": [
+     19.474,
+     21.51
+    ],
+    "std_range_ms": [
+     4.127,
+     5.802
+    ],
+    "jitter_range_ms": [
+     3.925,
+     4.85
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     641.2,
+     641.1,
+     641.0
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.256,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p64_r10_rep1",
+      "median": 10.299,
+      "p95": 19.474,
+      "std": 4.127,
+      "jitter": 3.925,
+      "achieved": 10.0,
+      "goodput": 641.2
+     },
+     {
+      "run_key": "normal_udp_p64_r10_rep2",
+      "median": 10.362,
+      "p95": 21.51,
+      "std": 5.802,
+      "jitter": 4.85,
+      "achieved": 10.0,
+      "goodput": 641.1
+     },
+     {
+      "run_key": "normal_udp_p64_r10_rep3",
+      "median": 10.472,
+      "p95": 19.862,
+      "std": 4.602,
+      "jitter": 4.134,
+      "achieved": 10.0,
+      "goodput": 641.0
+     }
+    ]
+   },
+   "udp|64|50": {
+    "protocol": "udp",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.005,
+    "pooled_p95_ms": 21.667,
+    "pooled_mean_ms": 11.986,
+    "pooled_std_ms": 8.539,
+    "pooled_max_ms": 203.309,
+    "median_range_ms": [
+     9.921,
+     10.117
+    ],
+    "p95_range_ms": [
+     19.99,
+     28.642
+    ],
+    "std_range_ms": [
+     4.408,
+     13.311
+    ],
+    "jitter_range_ms": [
+     4.218,
+     8.363
+    ],
+    "achieved_per_rep": [
+     49.314,
+     49.38,
+     45.278
+    ],
+    "goodput_per_rep": [
+     3159.9,
+     3163.0,
+     2901.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.216,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p64_r50_rep1",
+      "median": 10.117,
+      "p95": 21.075,
+      "std": 4.408,
+      "jitter": 4.466,
+      "achieved": 49.314,
+      "goodput": 3159.9
+     },
+     {
+      "run_key": "normal_udp_p64_r50_rep2",
+      "median": 10.078,
+      "p95": 19.99,
+      "std": 4.46,
+      "jitter": 4.218,
+      "achieved": 49.38,
+      "goodput": 3163.0
+     },
+     {
+      "run_key": "normal_udp_p64_r50_rep3",
+      "median": 9.921,
+      "p95": 28.642,
+      "std": 13.311,
+      "jitter": 8.363,
+      "achieved": 45.278,
+      "goodput": 2901.3
+     }
+    ]
+   },
+   "udp|128|10": {
+    "protocol": "udp",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.763,
+    "pooled_p95_ms": 23.873,
+    "pooled_mean_ms": 12.924,
+    "pooled_std_ms": 9.285,
+    "pooled_max_ms": 175.04,
+    "median_range_ms": [
+     10.348,
+     11.583
+    ],
+    "p95_range_ms": [
+     19.712,
+     31.445
+    ],
+    "std_range_ms": [
+     4.401,
+     12.413
+    ],
+    "jitter_range_ms": [
+     4.081,
+     8.476
+    ],
+    "achieved_per_rep": [
+     10.0,
+     9.985,
+     9.995
+    ],
+    "goodput_per_rep": [
+     1282.3,
+     1280.3,
+     1281.6
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.216,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p128_r10_rep1",
+      "median": 10.375,
+      "p95": 19.712,
+      "std": 4.401,
+      "jitter": 4.081,
+      "achieved": 10.0,
+      "goodput": 1282.3
+     },
+     {
+      "run_key": "normal_udp_p128_r10_rep2",
+      "median": 11.583,
+      "p95": 31.445,
+      "std": 12.413,
+      "jitter": 8.476,
+      "achieved": 9.985,
+      "goodput": 1280.3
+     },
+     {
+      "run_key": "normal_udp_p128_r10_rep3",
+      "median": 10.348,
+      "p95": 27.291,
+      "std": 8.975,
+      "jitter": 6.405,
+      "achieved": 9.995,
+      "goodput": 1281.6
+     }
+    ]
+   },
+   "udp|128|50": {
+    "protocol": "udp",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 10.067,
+    "pooled_p95_ms": 19.428,
+    "pooled_mean_ms": 11.132,
+    "pooled_std_ms": 4.212,
+    "pooled_max_ms": 44.896,
+    "median_range_ms": [
+     10.046,
+     10.096
+    ],
+    "p95_range_ms": [
+     19.163,
+     19.485
+    ],
+    "std_range_ms": [
+     4.121,
+     4.348
+    ],
+    "jitter_range_ms": [
+     4.025,
+     4.424
+    ],
+    "achieved_per_rep": [
+     49.298,
+     49.619,
+     49.538
+    ],
+    "goodput_per_rep": [
+     6312.1,
+     6354.3,
+     6340.4
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.221,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_udp_p128_r50_rep1",
+      "median": 10.096,
+      "p95": 19.249,
+      "std": 4.348,
+      "jitter": 4.186,
+      "achieved": 49.298,
+      "goodput": 6312.1
+     },
+     {
+      "run_key": "normal_udp_p128_r50_rep2",
+      "median": 10.081,
+      "p95": 19.163,
+      "std": 4.121,
+      "jitter": 4.424,
+      "achieved": 49.619,
+      "goodput": 6354.3
+     },
+     {
+      "run_key": "normal_udp_p128_r50_rep3",
+      "median": 10.046,
+      "p95": 19.485,
+      "std": 4.168,
+      "jitter": 4.025,
+      "achieved": 49.538,
+      "goodput": 6340.4
+     }
+    ]
+   },
+   "mqtt_qos0|16|10": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 18.335,
+    "pooled_p95_ms": 31.693,
+    "pooled_mean_ms": 20.05,
+    "pooled_std_ms": 8.168,
+    "pooled_max_ms": 203.397,
+    "median_range_ms": [
+     17.951,
+     18.59
+    ],
+    "p95_range_ms": [
+     29.856,
+     33.447
+    ],
+    "std_range_ms": [
+     5.687,
+     11.368
+    ],
+    "jitter_range_ms": [
+     5.693,
+     7.71
+    ],
+    "achieved_per_rep": [
+     9.979,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     160.0,
+     160.3,
+     160.3
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.628,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p16_r10_rep1",
+      "median": 17.951,
+      "p95": 33.447,
+      "std": 11.368,
+      "jitter": 7.71,
+      "achieved": 9.979,
+      "goodput": 160.0
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p16_r10_rep2",
+      "median": 18.435,
+      "p95": 31.693,
+      "std": 6.199,
+      "jitter": 6.353,
+      "achieved": 10.0,
+      "goodput": 160.3
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p16_r10_rep3",
+      "median": 18.59,
+      "p95": 29.856,
+      "std": 5.687,
+      "jitter": 5.693,
+      "achieved": 10.0,
+      "goodput": 160.3
+     }
+    ]
+   },
+   "mqtt_qos0|16|50": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 17.899,
+    "pooled_p95_ms": 29.461,
+    "pooled_mean_ms": 19.045,
+    "pooled_std_ms": 5.724,
+    "pooled_max_ms": 53.903,
+    "median_range_ms": [
+     17.576,
+     18.061
+    ],
+    "p95_range_ms": [
+     28.68,
+     30.009
+    ],
+    "std_range_ms": [
+     5.214,
+     6.085
+    ],
+    "jitter_range_ms": [
+     5.347,
+     6.446
+    ],
+    "achieved_per_rep": [
+     45.162,
+     45.659,
+     46.133
+    ],
+    "goodput_per_rep": [
+     722.9,
+     731.1,
+     738.5
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.406,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p16_r50_rep1",
+      "median": 17.995,
+      "p95": 30.009,
+      "std": 6.085,
+      "jitter": 6.446,
+      "achieved": 45.162,
+      "goodput": 722.9
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p16_r50_rep2",
+      "median": 17.576,
+      "p95": 29.943,
+      "std": 5.839,
+      "jitter": 6.17,
+      "achieved": 45.659,
+      "goodput": 731.1
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p16_r50_rep3",
+      "median": 18.061,
+      "p95": 28.68,
+      "std": 5.214,
+      "jitter": 5.347,
+      "achieved": 46.133,
+      "goodput": 738.5
+     }
+    ]
+   },
+   "mqtt_qos0|64|10": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 18.284,
+    "pooled_p95_ms": 31.785,
+    "pooled_mean_ms": 20.033,
+    "pooled_std_ms": 7.242,
+    "pooled_max_ms": 85.308,
+    "median_range_ms": [
+     18.009,
+     18.534
+    ],
+    "p95_range_ms": [
+     30.979,
+     35.004
+    ],
+    "std_range_ms": [
+     6.084,
+     8.302
+    ],
+    "jitter_range_ms": [
+     5.682,
+     7.298
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     640.9,
+     640.6,
+     641.1
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.521,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p64_r10_rep1",
+      "median": 18.009,
+      "p95": 30.979,
+      "std": 6.084,
+      "jitter": 5.682,
+      "achieved": 10.0,
+      "goodput": 640.9
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p64_r10_rep2",
+      "median": 18.534,
+      "p95": 35.004,
+      "std": 8.302,
+      "jitter": 7.298,
+      "achieved": 10.0,
+      "goodput": 640.6
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p64_r10_rep3",
+      "median": 18.369,
+      "p95": 31.743,
+      "std": 7.102,
+      "jitter": 6.618,
+      "achieved": 10.0,
+      "goodput": 641.1
+     }
+    ]
+   },
+   "mqtt_qos0|64|50": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 17.413,
+    "pooled_p95_ms": 32.554,
+    "pooled_mean_ms": 19.591,
+    "pooled_std_ms": 10.247,
+    "pooled_max_ms": 221.939,
+    "median_range_ms": [
+     17.168,
+     17.832
+    ],
+    "p95_range_ms": [
+     30.542,
+     34.83
+    ],
+    "std_range_ms": [
+     5.992,
+     13.414
+    ],
+    "jitter_range_ms": [
+     6.052,
+     9.212
+    ],
+    "achieved_per_rep": [
+     45.807,
+     42.601,
+     43.959
+    ],
+    "goodput_per_rep": [
+     2933.6,
+     2725.4,
+     2816.1
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.346,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p64_r50_rep1",
+      "median": 17.503,
+      "p95": 30.542,
+      "std": 5.992,
+      "jitter": 6.052,
+      "achieved": 45.807,
+      "goodput": 2933.6
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p64_r50_rep2",
+      "median": 17.832,
+      "p95": 34.83,
+      "std": 13.414,
+      "jitter": 9.212,
+      "achieved": 42.601,
+      "goodput": 2725.4
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p64_r50_rep3",
+      "median": 17.168,
+      "p95": 32.296,
+      "std": 9.898,
+      "jitter": 8.083,
+      "achieved": 43.959,
+      "goodput": 2816.1
+     }
+    ]
+   },
+   "mqtt_qos0|128|10": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 18.728,
+    "pooled_p95_ms": 34.1,
+    "pooled_mean_ms": 20.836,
+    "pooled_std_ms": 10.137,
+    "pooled_max_ms": 201.077,
+    "median_range_ms": [
+     18.402,
+     19.341
+    ],
+    "p95_range_ms": [
+     29.746,
+     52.291
+    ],
+    "std_range_ms": [
+     5.649,
+     14.94
+    ],
+    "jitter_range_ms": [
+     5.5,
+     11.204
+    ],
+    "achieved_per_rep": [
+     10.0,
+     9.98,
+     10.0
+    ],
+    "goodput_per_rep": [
+     1281.9,
+     1279.4,
+     1281.9
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.523,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p128_r10_rep1",
+      "median": 18.543,
+      "p95": 31.852,
+      "std": 6.768,
+      "jitter": 6.538,
+      "achieved": 10.0,
+      "goodput": 1281.9
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p128_r10_rep2",
+      "median": 19.341,
+      "p95": 52.291,
+      "std": 14.94,
+      "jitter": 11.204,
+      "achieved": 9.98,
+      "goodput": 1279.4
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p128_r10_rep3",
+      "median": 18.402,
+      "p95": 29.746,
+      "std": 5.649,
+      "jitter": 5.5,
+      "achieved": 10.0,
+      "goodput": 1281.9
+     }
+    ]
+   },
+   "mqtt_qos0|128|50": {
+    "protocol": "mqtt_qos0",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 17.91,
+    "pooled_p95_ms": 30.396,
+    "pooled_mean_ms": 19.07,
+    "pooled_std_ms": 5.857,
+    "pooled_max_ms": 55.233,
+    "median_range_ms": [
+     17.43,
+     18.243
+    ],
+    "p95_range_ms": [
+     29.45,
+     31.053
+    ],
+    "std_range_ms": [
+     5.511,
+     6.081
+    ],
+    "jitter_range_ms": [
+     5.775,
+     6.372
+    ],
+    "achieved_per_rep": [
+     45.668,
+     45.916,
+     45.278
+    ],
+    "goodput_per_rep": [
+     5848.4,
+     5876.1,
+     5800.7
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.372,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos0_p128_r50_rep1",
+      "median": 17.43,
+      "p95": 30.297,
+      "std": 6.081,
+      "jitter": 6.274,
+      "achieved": 45.668,
+      "goodput": 5848.4
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p128_r50_rep2",
+      "median": 18.04,
+      "p95": 29.45,
+      "std": 5.511,
+      "jitter": 5.775,
+      "achieved": 45.916,
+      "goodput": 5876.1
+     },
+     {
+      "run_key": "normal_mqtt_qos0_p128_r50_rep3",
+      "median": 18.243,
+      "p95": 31.053,
+      "std": 5.963,
+      "jitter": 6.372,
+      "achieved": 45.278,
+      "goodput": 5800.7
+     }
+    ]
+   },
+   "mqtt_qos1|16|10": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 20.132,
+    "pooled_p95_ms": 29.93,
+    "pooled_mean_ms": 20.876,
+    "pooled_std_ms": 4.924,
+    "pooled_max_ms": 55.674,
+    "median_range_ms": [
+     19.7,
+     20.389
+    ],
+    "p95_range_ms": [
+     29.247,
+     30.727
+    ],
+    "std_range_ms": [
+     4.772,
+     5.096
+    ],
+    "jitter_range_ms": [
+     4.661,
+     5.2
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     160.2,
+     160.2,
+     160.2
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 1.387,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p16_r10_rep1",
+      "median": 19.7,
+      "p95": 29.247,
+      "std": 4.772,
+      "jitter": 4.661,
+      "achieved": 10.0,
+      "goodput": 160.2
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p16_r10_rep2",
+      "median": 20.258,
+      "p95": 30.301,
+      "std": 4.887,
+      "jitter": 5.101,
+      "achieved": 10.0,
+      "goodput": 160.2
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p16_r10_rep3",
+      "median": 20.389,
+      "p95": 30.727,
+      "std": 5.096,
+      "jitter": 5.2,
+      "achieved": 10.0,
+      "goodput": 160.2
+     }
+    ]
+   },
+   "mqtt_qos1|16|50": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 19.74,
+    "pooled_p95_ms": 29.013,
+    "pooled_mean_ms": 20.657,
+    "pooled_std_ms": 5.083,
+    "pooled_max_ms": 60.736,
+    "median_range_ms": [
+     19.66,
+     19.833
+    ],
+    "p95_range_ms": [
+     27.702,
+     29.778
+    ],
+    "std_range_ms": [
+     4.645,
+     5.768
+    ],
+    "jitter_range_ms": [
+     4.642,
+     5.174
+    ],
+    "achieved_per_rep": [
+     45.266,
+     44.197,
+     44.891
+    ],
+    "goodput_per_rep": [
+     724.2,
+     706.8,
+     717.8
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.983,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p16_r50_rep1",
+      "median": 19.742,
+      "p95": 27.702,
+      "std": 4.645,
+      "jitter": 4.642,
+      "achieved": 45.266,
+      "goodput": 724.2
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p16_r50_rep2",
+      "median": 19.66,
+      "p95": 29.778,
+      "std": 5.768,
+      "jitter": 5.174,
+      "achieved": 44.197,
+      "goodput": 706.8
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p16_r50_rep3",
+      "median": 19.833,
+      "p95": 29.254,
+      "std": 4.76,
+      "jitter": 4.861,
+      "achieved": 44.891,
+      "goodput": 717.8
+     }
+    ]
+   },
+   "mqtt_qos1|64|10": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 19.912,
+    "pooled_p95_ms": 29.74,
+    "pooled_mean_ms": 20.98,
+    "pooled_std_ms": 5.943,
+    "pooled_max_ms": 77.27,
+    "median_range_ms": [
+     19.516,
+     20.188
+    ],
+    "p95_range_ms": [
+     28.116,
+     32.288
+    ],
+    "std_range_ms": [
+     4.715,
+     7.626
+    ],
+    "jitter_range_ms": [
+     4.683,
+     6.462
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     641.0,
+     641.1,
+     641.1
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 1.366,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p64_r10_rep1",
+      "median": 20.077,
+      "p95": 29.195,
+      "std": 4.999,
+      "jitter": 4.77,
+      "achieved": 10.0,
+      "goodput": 641.0
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p64_r10_rep2",
+      "median": 19.516,
+      "p95": 28.116,
+      "std": 4.715,
+      "jitter": 4.683,
+      "achieved": 10.0,
+      "goodput": 641.1
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p64_r10_rep3",
+      "median": 20.188,
+      "p95": 32.288,
+      "std": 7.626,
+      "jitter": 6.462,
+      "achieved": 10.0,
+      "goodput": 641.1
+     }
+    ]
+   },
+   "mqtt_qos1|64|50": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 19.683,
+    "pooled_p95_ms": 29.299,
+    "pooled_mean_ms": 20.57,
+    "pooled_std_ms": 4.971,
+    "pooled_max_ms": 59.77,
+    "median_range_ms": [
+     19.558,
+     19.73
+    ],
+    "p95_range_ms": [
+     28.9,
+     29.586
+    ],
+    "std_range_ms": [
+     4.677,
+     5.144
+    ],
+    "jitter_range_ms": [
+     4.53,
+     5.065
+    ],
+    "achieved_per_rep": [
+     44.664,
+     44.85,
+     45.014
+    ],
+    "goodput_per_rep": [
+     2859.0,
+     2871.3,
+     2881.0
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.986,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p64_r50_rep1",
+      "median": 19.73,
+      "p95": 29.586,
+      "std": 5.144,
+      "jitter": 5.065,
+      "achieved": 44.664,
+      "goodput": 2859.0
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p64_r50_rep2",
+      "median": 19.558,
+      "p95": 28.9,
+      "std": 5.086,
+      "jitter": 4.53,
+      "achieved": 44.85,
+      "goodput": 2871.3
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p64_r50_rep3",
+      "median": 19.723,
+      "p95": 29.243,
+      "std": 4.677,
+      "jitter": 4.981,
+      "achieved": 45.014,
+      "goodput": 2881.0
+     }
+    ]
+   },
+   "mqtt_qos1|128|10": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 20.134,
+    "pooled_p95_ms": 32.6,
+    "pooled_mean_ms": 21.838,
+    "pooled_std_ms": 9.066,
+    "pooled_max_ms": 166.299,
+    "median_range_ms": [
+     19.928,
+     20.797
+    ],
+    "p95_range_ms": [
+     28.727,
+     46.453
+    ],
+    "std_range_ms": [
+     4.655,
+     13.799
+    ],
+    "jitter_range_ms": [
+     4.816,
+     9.797
+    ],
+    "achieved_per_rep": [
+     10.0,
+     9.978,
+     10.0
+    ],
+    "goodput_per_rep": [
+     1282.0,
+     1279.3,
+     1282.1
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 1.388,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p128_r10_rep1",
+      "median": 20.025,
+      "p95": 28.727,
+      "std": 4.655,
+      "jitter": 4.816,
+      "achieved": 10.0,
+      "goodput": 1282.0
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p128_r10_rep2",
+      "median": 20.797,
+      "p95": 46.453,
+      "std": 13.799,
+      "jitter": 9.797,
+      "achieved": 9.978,
+      "goodput": 1279.3
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p128_r10_rep3",
+      "median": 19.928,
+      "p95": 30.713,
+      "std": 5.227,
+      "jitter": 5.232,
+      "achieved": 10.0,
+      "goodput": 1282.1
+     }
+    ]
+   },
+   "mqtt_qos1|128|50": {
+    "protocol": "mqtt_qos1",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 19.56,
+    "pooled_p95_ms": 29.263,
+    "pooled_mean_ms": 20.502,
+    "pooled_std_ms": 4.94,
+    "pooled_max_ms": 52.275,
+    "median_range_ms": [
+     19.285,
+     19.798
+    ],
+    "p95_range_ms": [
+     28.68,
+     30.682
+    ],
+    "std_range_ms": [
+     4.779,
+     5.031
+    ],
+    "jitter_range_ms": [
+     4.778,
+     5.133
+    ],
+    "achieved_per_rep": [
+     44.762,
+     44.897,
+     44.864
+    ],
+    "goodput_per_rep": [
+     5732.3,
+     5747.0,
+     5745.4
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 0.982,
+    "tx_per_msg": null,
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_mqtt_qos1_p128_r50_rep1",
+      "median": 19.544,
+      "p95": 30.682,
+      "std": 5.017,
+      "jitter": 5.087,
+      "achieved": 44.762,
+      "goodput": 5732.3
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p128_r50_rep2",
+      "median": 19.798,
+      "p95": 28.68,
+      "std": 4.779,
+      "jitter": 4.778,
+      "achieved": 44.897,
+      "goodput": 5747.0
+     },
+     {
+      "run_key": "normal_mqtt_qos1_p128_r50_rep3",
+      "median": 19.285,
+      "p95": 29.039,
+      "std": 5.031,
+      "jitter": 5.133,
+      "achieved": 44.864,
+      "goodput": 5745.4
+     }
+    ]
+   },
+   "modbus|16|10": {
+    "protocol": "modbus",
+    "payload_len": 16,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 25.879,
+    "pooled_p95_ms": 40.489,
+    "pooled_mean_ms": 27.422,
+    "pooled_std_ms": 7.072,
+    "pooled_max_ms": 73.517,
+    "median_range_ms": [
+     25.094,
+     26.644
+    ],
+    "p95_range_ms": [
+     39.529,
+     41.536
+    ],
+    "std_range_ms": [
+     6.519,
+     7.346
+    ],
+    "jitter_range_ms": [
+     6.771,
+     7.341
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     10.0
+    ],
+    "goodput_per_rep": [
+     160.3,
+     160.2,
+     160.2
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 13.758,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p16_r10_rep1",
+      "median": 25.094,
+      "p95": 39.529,
+      "std": 6.519,
+      "jitter": 6.771,
+      "achieved": 10.0,
+      "goodput": 160.3
+     },
+     {
+      "run_key": "normal_modbus_p16_r10_rep2",
+      "median": 25.863,
+      "p95": 41.043,
+      "std": 7.236,
+      "jitter": 7.204,
+      "achieved": 10.0,
+      "goodput": 160.2
+     },
+     {
+      "run_key": "normal_modbus_p16_r10_rep3",
+      "median": 26.644,
+      "p95": 41.536,
+      "std": 7.346,
+      "jitter": 7.341,
+      "achieved": 10.0,
+      "goodput": 160.2
+     }
+    ]
+   },
+   "modbus|16|50": {
+    "protocol": "modbus",
+    "payload_len": 16,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 26.476,
+    "pooled_p95_ms": 41.064,
+    "pooled_mean_ms": 28.047,
+    "pooled_std_ms": 7.427,
+    "pooled_max_ms": 86.15,
+    "median_range_ms": [
+     25.982,
+     26.912
+    ],
+    "p95_range_ms": [
+     40.665,
+     41.264
+    ],
+    "std_range_ms": [
+     7.289,
+     7.639
+    ],
+    "jitter_range_ms": [
+     7.338,
+     7.764
+    ],
+    "achieved_per_rep": [
+     35.752,
+     35.479,
+     34.698
+    ],
+    "goodput_per_rep": [
+     571.9,
+     567.9,
+     555.2
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 14.3,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p16_r50_rep1",
+      "median": 25.982,
+      "p95": 41.264,
+      "std": 7.289,
+      "jitter": 7.634,
+      "achieved": 35.752,
+      "goodput": 571.9
+     },
+     {
+      "run_key": "normal_modbus_p16_r50_rep2",
+      "median": 26.402,
+      "p95": 40.915,
+      "std": 7.333,
+      "jitter": 7.338,
+      "achieved": 35.479,
+      "goodput": 567.9
+     },
+     {
+      "run_key": "normal_modbus_p16_r50_rep3",
+      "median": 26.912,
+      "p95": 40.665,
+      "std": 7.639,
+      "jitter": 7.764,
+      "achieved": 34.698,
+      "goodput": 555.2
+     }
+    ]
+   },
+   "modbus|64|10": {
+    "protocol": "modbus",
+    "payload_len": 64,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 27.233,
+    "pooled_p95_ms": 46.345,
+    "pooled_mean_ms": 29.762,
+    "pooled_std_ms": 10.66,
+    "pooled_max_ms": 129.882,
+    "median_range_ms": [
+     26.884,
+     27.865
+    ],
+    "p95_range_ms": [
+     41.661,
+     67.596
+    ],
+    "std_range_ms": [
+     7.076,
+     15.118
+    ],
+    "jitter_range_ms": [
+     6.915,
+     13.34
+    ],
+    "achieved_per_rep": [
+     10.0,
+     10.0,
+     9.992
+    ],
+    "goodput_per_rep": [
+     641.0,
+     641.0,
+     640.5
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 15.399,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p64_r10_rep1",
+      "median": 26.884,
+      "p95": 41.727,
+      "std": 7.076,
+      "jitter": 7.386,
+      "achieved": 10.0,
+      "goodput": 641.0
+     },
+     {
+      "run_key": "normal_modbus_p64_r10_rep2",
+      "median": 26.976,
+      "p95": 41.661,
+      "std": 7.172,
+      "jitter": 6.915,
+      "achieved": 10.0,
+      "goodput": 641.0
+     },
+     {
+      "run_key": "normal_modbus_p64_r10_rep3",
+      "median": 27.865,
+      "p95": 67.596,
+      "std": 15.118,
+      "jitter": 13.34,
+      "achieved": 9.992,
+      "goodput": 640.5
+     }
+    ]
+   },
+   "modbus|64|50": {
+    "protocol": "modbus",
+    "payload_len": 64,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 27.017,
+    "pooled_p95_ms": 42.484,
+    "pooled_mean_ms": 28.467,
+    "pooled_std_ms": 7.086,
+    "pooled_max_ms": 68.266,
+    "median_range_ms": [
+     26.941,
+     27.237
+    ],
+    "p95_range_ms": [
+     42.204,
+     42.57
+    ],
+    "std_range_ms": [
+     6.904,
+     7.294
+    ],
+    "jitter_range_ms": [
+     7.235,
+     7.842
+    ],
+    "achieved_per_rep": [
+     35.216,
+     34.325,
+     34.673
+    ],
+    "goodput_per_rep": [
+     2254.1,
+     2196.6,
+     2216.7
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 14.748,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p64_r50_rep1",
+      "median": 26.948,
+      "p95": 42.204,
+      "std": 6.904,
+      "jitter": 7.235,
+      "achieved": 35.216,
+      "goodput": 2254.1
+     },
+     {
+      "run_key": "normal_modbus_p64_r50_rep2",
+      "median": 27.237,
+      "p95": 42.532,
+      "std": 7.294,
+      "jitter": 7.507,
+      "achieved": 34.325,
+      "goodput": 2196.6
+     },
+     {
+      "run_key": "normal_modbus_p64_r50_rep3",
+      "median": 26.941,
+      "p95": 42.57,
+      "std": 7.049,
+      "jitter": 7.842,
+      "achieved": 34.673,
+      "goodput": 2216.7
+     }
+    ]
+   },
+   "modbus|128|10": {
+    "protocol": "modbus",
+    "payload_len": 128,
+    "rate_req": 10,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 27.915,
+    "pooled_p95_ms": 46.284,
+    "pooled_mean_ms": 30.296,
+    "pooled_std_ms": 10.97,
+    "pooled_max_ms": 178.489,
+    "median_range_ms": [
+     27.187,
+     28.311
+    ],
+    "p95_range_ms": [
+     42.05,
+     72.344
+    ],
+    "std_range_ms": [
+     6.876,
+     15.983
+    ],
+    "jitter_range_ms": [
+     6.878,
+     12.934
+    ],
+    "achieved_per_rep": [
+     10.0,
+     9.98,
+     10.0
+    ],
+    "goodput_per_rep": [
+     1282.0,
+     1279.4,
+     1281.8
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 15.821,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p128_r10_rep1",
+      "median": 27.187,
+      "p95": 42.05,
+      "std": 7.117,
+      "jitter": 6.878,
+      "achieved": 10.0,
+      "goodput": 1282.0
+     },
+     {
+      "run_key": "normal_modbus_p128_r10_rep2",
+      "median": 27.995,
+      "p95": 72.344,
+      "std": 15.983,
+      "jitter": 12.934,
+      "achieved": 9.98,
+      "goodput": 1279.4
+     },
+     {
+      "run_key": "normal_modbus_p128_r10_rep3",
+      "median": 28.311,
+      "p95": 42.421,
+      "std": 6.876,
+      "jitter": 7.141,
+      "achieved": 10.0,
+      "goodput": 1281.8
+     }
+    ]
+   },
+   "modbus|128|50": {
+    "protocol": "modbus",
+    "payload_len": 128,
+    "rate_req": 50,
+    "reps": 3,
+    "n_requests": 1500,
+    "n_ok": 1500,
+    "pooled_median_ms": 27.898,
+    "pooled_p95_ms": 42.307,
+    "pooled_mean_ms": 29.46,
+    "pooled_std_ms": 7.257,
+    "pooled_max_ms": 89.914,
+    "median_range_ms": [
+     27.648,
+     28.255
+    ],
+    "p95_range_ms": [
+     41.205,
+     43.239
+    ],
+    "std_range_ms": [
+     6.637,
+     7.696
+    ],
+    "jitter_range_ms": [
+     6.782,
+     8.082
+    ],
+    "achieved_per_rep": [
+     33.08,
+     33.939,
+     33.476
+    ],
+    "goodput_per_rep": [
+     4235.2,
+     4345.1,
+     4286.4
+    ],
+    "success_pct_per_rep": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "delivery_mean_ms": 15.308,
+    "tx_per_msg": [
+     2.0,
+     2.0
+    ],
+    "errors": {
+     "n_missing": 0,
+     "n_corrupted": 0,
+     "n_duplicate": 0,
+     "n_out_of_order_or_late": 0,
+     "n_bad_frame": 0
+    },
+    "write_returned_after_answer": 0,
+    "per_run": [
+     {
+      "run_key": "normal_modbus_p128_r50_rep1",
+      "median": 28.255,
+      "p95": 43.239,
+      "std": 7.696,
+      "jitter": 8.069,
+      "achieved": 33.08,
+      "goodput": 4235.2
+     },
+     {
+      "run_key": "normal_modbus_p128_r50_rep2",
+      "median": 27.648,
+      "p95": 41.205,
+      "std": 6.637,
+      "jitter": 6.782,
+      "achieved": 33.939,
+      "goodput": 4345.1
+     },
+     {
+      "run_key": "normal_modbus_p128_r50_rep3",
+      "median": 27.933,
+      "p95": 41.711,
+      "std": 7.389,
+      "jitter": 8.082,
+      "achieved": 33.476,
+      "goodput": 4286.4
+     }
+    ]
+   }
+  }
+ },
+ "faults": {
+  "meta": {
+   "runs": 72,
+   "per_campaign": {
+    "faults": 24,
+    "faults_rep23": 48
+   },
+   "dates": [
+    "2026-12-24T04:19:08",
+    "2026-12-24T07:27:53"
+   ],
+   "commits": [
+    "gateway 1722fba, A 75c16fa, B 75c16fa",
+    "gateway 3cf0eac, A 75c16fa, B 75c16fa"
+   ],
+   "plan": "64 B payload, 10 msg/s, 500 messages per run, a fault at seq 25, 75, 125, ... (10 per run)",
+   "all_as_expected": true
+  },
+  "table": {
+   "serial|omit": {
+    "protocol": "serial",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     15.6,
+     15.75
+    ],
+    "achieved_range": [
+     8.47,
+     8.471
+    ]
+   },
+   "serial|duplicate": {
+    "protocol": "serial",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     15.702,
+     15.804
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "serial|corrupt": {
+    "protocol": "serial",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     15.685,
+     15.752
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "serial|disconnect": {
+    "protocol": "serial",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.3929,
+     0.4354,
+     0.4087,
+     0.4393,
+     0.3989,
+     0.3919,
+     0.3895,
+     0.3915,
+     0.3917,
+     0.3907,
+     0.4156,
+     0.3876,
+     0.3908,
+     0.393,
+     0.3882,
+     0.3915,
+     0.4385,
+     0.391,
+     0.4418,
+     0.4354,
+     0.3906,
+     0.3945,
+     0.3905,
+     0.4432,
+     0.3942,
+     0.3941,
+     0.4494,
+     0.3928,
+     0.394,
+     0.4056
+    ],
+    "recovery_median_s": 0.3935,
+    "recovery_mean_s": 0.4051,
+    "recovery_max_s": 0.4494,
+    "rtt_median_range_ms": [
+     15.695,
+     15.793
+    ],
+    "achieved_range": [
+     9.412,
+     9.427
+    ]
+   },
+   "tcp|omit": {
+    "protocol": "tcp",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     10.875,
+     11.96
+    ],
+    "achieved_range": [
+     8.469,
+     8.471
+    ]
+   },
+   "tcp|duplicate": {
+    "protocol": "tcp",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     11.14,
+     11.791
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "tcp|corrupt": {
+    "protocol": "tcp",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     10.708,
+     11.458
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "tcp|disconnect": {
+    "protocol": "tcp",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.0423,
+     0.0282,
+     0.0285,
+     0.0419,
+     0.0383,
+     0.0382,
+     0.0481,
+     0.0511,
+     0.0519,
+     0.0281,
+     0.043,
+     0.04,
+     0.0253,
+     0.0343,
+     0.0428,
+     0.0699,
+     0.0286,
+     0.0645,
+     0.035,
+     0.0363,
+     0.0321,
+     0.0293,
+     0.032,
+     0.0342,
+     0.0362,
+     0.0434,
+     0.0282,
+     0.0386,
+     0.0387,
+     0.034
+    ],
+    "recovery_median_s": 0.0372,
+    "recovery_mean_s": 0.0388,
+    "recovery_max_s": 0.0699,
+    "rtt_median_range_ms": [
+     10.968,
+     11.292
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "udp|omit": {
+    "protocol": "udp",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     9.88,
+     10.666
+    ],
+    "achieved_range": [
+     8.447,
+     8.471
+    ]
+   },
+   "udp|duplicate": {
+    "protocol": "udp",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     9.112,
+     10.5
+    ],
+    "achieved_range": [
+     9.984,
+     10.0
+    ]
+   },
+   "udp|corrupt": {
+    "protocol": "udp",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     9.567,
+     10.657
+    ],
+    "achieved_range": [
+     9.984,
+     10.0
+    ]
+   },
+   "udp|disconnect": {
+    "protocol": "udp",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.0109,
+     0.0133,
+     0.0084,
+     0.0141,
+     0.0135,
+     0.0093,
+     0.0183,
+     0.008,
+     0.0085,
+     0.0077,
+     0.0075,
+     0.0555,
+     0.011,
+     0.0093,
+     0.014,
+     0.0103,
+     0.007,
+     0.0183,
+     0.0111,
+     0.0071,
+     0.0079,
+     0.0114,
+     0.0071,
+     0.0099,
+     0.0074,
+     0.0144,
+     0.0186,
+     0.0122,
+     0.01,
+     0.0068
+    ],
+    "recovery_median_s": 0.0101,
+    "recovery_mean_s": 0.0123,
+    "recovery_max_s": 0.0555,
+    "rtt_median_range_ms": [
+     9.624,
+     10.383
+    ],
+    "achieved_range": [
+     9.971,
+     10.0
+    ]
+   },
+   "mqtt_qos0|omit": {
+    "protocol": "mqtt_qos0",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     17.433,
+     18.801
+    ],
+    "achieved_range": [
+     8.471,
+     8.471
+    ]
+   },
+   "mqtt_qos0|duplicate": {
+    "protocol": "mqtt_qos0",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     17.202,
+     18.487
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "mqtt_qos0|corrupt": {
+    "protocol": "mqtt_qos0",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     16.634,
+     18.992
+    ],
+    "achieved_range": [
+     9.977,
+     10.0
+    ]
+   },
+   "mqtt_qos0|disconnect": {
+    "protocol": "mqtt_qos0",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.0487,
+     0.0341,
+     0.0362,
+     0.0453,
+     0.0402,
+     0.0433,
+     0.0365,
+     0.0322,
+     0.052,
+     0.0362,
+     0.0585,
+     0.0489,
+     0.0644,
+     0.0504,
+     0.0476,
+     0.0513,
+     0.0545,
+     0.057,
+     0.0239,
+     0.0323,
+     0.0555,
+     0.0301,
+     0.0265,
+     0.0363,
+     0.0543,
+     0.0363,
+     0.0246,
+     0.0321,
+     0.0303,
+     0.0359
+    ],
+    "recovery_median_s": 0.0383,
+    "recovery_mean_s": 0.0418,
+    "recovery_max_s": 0.0644,
+    "rtt_median_range_ms": [
+     16.786,
+     19.003
+    ],
+    "achieved_range": [
+     9.98,
+     10.0
+    ]
+   },
+   "mqtt_qos1|omit": {
+    "protocol": "mqtt_qos1",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     18.78,
+     19.951
+    ],
+    "achieved_range": [
+     8.462,
+     8.471
+    ]
+   },
+   "mqtt_qos1|duplicate": {
+    "protocol": "mqtt_qos1",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 10,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     18.61,
+     20.201
+    ],
+    "achieved_range": [
+     9.993,
+     10.0
+    ]
+   },
+   "mqtt_qos1|corrupt": {
+    "protocol": "mqtt_qos1",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     18.583,
+     20.625
+    ],
+    "achieved_range": [
+     9.974,
+     10.0
+    ]
+   },
+   "mqtt_qos1|disconnect": {
+    "protocol": "mqtt_qos1",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.0317,
+     0.0459,
+     0.0444,
+     0.0464,
+     0.0394,
+     0.0341,
+     0.0363,
+     0.0534,
+     0.0331,
+     0.0366,
+     0.0366,
+     0.0449,
+     0.0574,
+     0.0592,
+     0.0653,
+     0.0734,
+     0.0592,
+     0.0577,
+     0.052,
+     0.0251,
+     0.0486,
+     0.0369,
+     0.0284,
+     0.0469,
+     0.0504,
+     0.0352,
+     0.0461,
+     0.0453,
+     0.0515,
+     0.0433
+    ],
+    "recovery_median_s": 0.0456,
+    "recovery_mean_s": 0.0455,
+    "recovery_max_s": 0.0734,
+    "rtt_median_range_ms": [
+     18.981,
+     19.358
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "modbus|omit": {
+    "protocol": "modbus",
+    "fault": "omit",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 10,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     24.576,
+     26.161
+    ],
+    "achieved_range": [
+     8.456,
+     8.472
+    ]
+   },
+   "modbus|duplicate": {
+    "protocol": "modbus",
+    "fault": "duplicate",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     25.886,
+     27.199
+    ],
+    "achieved_range": [
+     9.985,
+     10.0
+    ]
+   },
+   "modbus|corrupt": {
+    "protocol": "modbus",
+    "fault": "corrupt",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 490,
+      "n_missing": 0,
+      "n_corrupted": 10,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 0,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [],
+    "recovery_median_s": null,
+    "recovery_mean_s": null,
+    "recovery_max_s": null,
+    "rtt_median_range_ms": [
+     26.01,
+     26.053
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   },
+   "modbus|disconnect": {
+    "protocol": "modbus",
+    "fault": "disconnect",
+    "reps": [
+     1,
+     2,
+     3
+    ],
+    "campaigns": [
+     "faults",
+     "faults_rep23",
+     "faults_rep23"
+    ],
+    "per_rep": [
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     },
+     {
+      "injected": 10,
+      "n_ok": 500,
+      "n_missing": 0,
+      "n_corrupted": 0,
+      "n_duplicate": 0,
+      "n_out_of_order_or_late": 0,
+      "n_recoveries": 10,
+      "n_requests": 500
+     }
+    ],
+    "recoveries_s": [
+     0.0532,
+     0.0554,
+     0.0721,
+     0.0654,
+     0.0882,
+     0.0679,
+     0.0776,
+     0.0663,
+     0.0659,
+     0.0613,
+     0.0583,
+     0.0604,
+     0.0685,
+     0.0639,
+     0.065,
+     0.0632,
+     0.087,
+     0.068,
+     0.0545,
+     0.0515,
+     0.0642,
+     0.0658,
+     0.0706,
+     0.0778,
+     0.0552,
+     0.0795,
+     0.0533,
+     0.0532,
+     0.0557,
+     0.0709
+    ],
+    "recovery_median_s": 0.0652,
+    "recovery_mean_s": 0.0653,
+    "recovery_max_s": 0.0882,
+    "rtt_median_range_ms": [
+     25.037,
+     26.205
+    ],
+    "achieved_range": [
+     10.0,
+     10.0
+    ]
+   }
+  }
+ },
+ "serial_write_delay": {
+  "16": {
+   "messages": 1500,
+   "write_returned_20ms_after_answer": 6,
+   "send_periods": 1497,
+   "periods_over_40ms": 6,
+   "slow_period_median_ms": 51.231
+  },
+  "64": {
+   "messages": 1500,
+   "write_returned_20ms_after_answer": 188,
+   "send_periods": 1497,
+   "periods_over_40ms": 188,
+   "slow_period_median_ms": 57.008
+  },
+  "128": {
+   "messages": 1500,
+   "write_returned_20ms_after_answer": 290,
+   "send_periods": 1497,
+   "periods_over_40ms": 292,
+   "slow_period_median_ms": 62.606
+  }
+ },
+ "evidence": {
+  "checks": {
+   "20261224_010340_prod_pause_summary.json": {
+    "ok": true,
+    "passed": 6,
+    "total": 6,
+    "scenario": "pause",
+    "fault_reason": null,
+    "recovery_batch_ok": null
+   },
+   "20261224_010407_b_dup_stale_summary.json": {
+    "ok": true,
+    "passed": 9,
+    "total": 9,
+    "scenario": "b_dup_stale",
+    "fault_reason": null,
+    "recovery_batch_ok": null
+   },
+   "20261224_010423_b_dup_stale_summary.json": {
+    "ok": true,
+    "passed": 9,
+    "total": 9,
+    "scenario": "b_dup_stale",
+    "fault_reason": null,
+    "recovery_batch_ok": null
+   },
+   "20261224_010445_prod_unplug_a_summary.json": {
+    "ok": true,
+    "passed": 0,
+    "total": 0,
+    "scenario": "unplug_a",
+    "fault_reason": "station A disconnected",
+    "recovery_batch_ok": true
+   },
+   "20261224_010624_prod_unplug_b_summary.json": {
+    "ok": true,
+    "passed": 0,
+    "total": 0,
+    "scenario": "unplug_b",
+    "fault_reason": "station B disconnected",
+    "recovery_batch_ok": true
+   },
+   "20261224_010917_prod_wifi_summary.json": {
+    "ok": true,
+    "passed": 0,
+    "total": 0,
+    "scenario": "wifi",
+    "fault_reason": "job 4128 (part 46) not completed: B link down",
+    "recovery_batch_ok": true
+   },
+   "20261224_011111_prod_pause_summary.json": {
+    "ok": true,
+    "passed": 6,
+    "total": 6,
+    "scenario": "pause",
+    "fault_reason": null,
+    "recovery_batch_ok": null
+   },
+   "20261224_011135_b_dup_stale_summary.json": {
+    "ok": true,
+    "passed": 9,
+    "total": 9,
+    "scenario": "b_dup_stale",
+    "fault_reason": null,
+    "recovery_batch_ok": null
+   }
+  },
+  "run1_normal_gateway.jsonl": {
+   "batch_complete": [
+    {
+     "t": 14.440795,
+     "wall": "2026-12-24T00:53:08.169",
+     "link": "gw",
+     "dir": "evt",
+     "event": "batch_complete",
+     "target": 20,
+     "produced": 20,
+     "inspected": 20,
+     "accepted": 17,
+     "rejected": 3
+    }
+   ],
+   "queue_full_events": 0,
+   "faults": 0
+  },
+  "run2_queuefull_gateway.jsonl": {
+   "batch_complete": [
+    {
+     "t": 16.439292,
+     "wall": "2026-12-24T00:53:29.799",
+     "link": "gw",
+     "dir": "evt",
+     "event": "batch_complete",
+     "target": 12,
+     "produced": 12,
+     "inspected": 12,
+     "accepted": 10,
+     "rejected": 2
+    }
+   ],
+   "queue_full_events": 38,
+   "faults": 0
+  },
+  "mqtt_operator_test": {
+   "passed": 20,
+   "total": 20,
+   "steps": [
+    [
+     "L1 wrong password",
+     true
+    ],
+    [
+     "L1 no login (anonymous)",
+     true
+    ],
+    [
+     "L1 operator login",
+     true
+    ],
+    [
+     "L1 viewer login",
+     true
+    ],
+    [
+     "L1 viewer may not publish a command (ACL)",
+     true
+    ],
+    [
+     "L1 operator may not publish to s7/b/job (ACL)",
+     true
+    ],
+    [
+     "L2 wrong token",
+     true
+    ],
+    [
+     "L2 no token",
+     true
+    ],
+    [
+     "L2 not JSON",
+     true
+    ],
+    [
+     "L2 N out of range",
+     true
+    ],
+    [
+     "L2 K wrong type",
+     true
+    ],
+    [
+     "L2 field missing",
+     true
+    ],
+    [
+     "L2 unknown action",
+     true
+    ],
+    [
+     "L2 pause while Idle",
+     true
+    ],
+    [
+     "L2 set_mode production",
+     true
+    ],
+    [
+     "L2 same cmd_id again",
+     true
+    ],
+    [
+     "L2 set_mode benchmark (placeholder)",
+     true
+    ],
+    [
+     "L2 start in benchmark mode",
+     true
+    ],
+    [
+     "L2 set_mode back to production",
+     true
+    ],
+    [
+     "status is published and retained",
+     true
+    ]
+   ]
+  },
+  "server_verify": {
+   "all_ok": true,
+   "batches": [
+    {
+     "batch": 1,
+     "target": 20,
+     "N": 7,
+     "K": 3,
+     "accepted_PASS": 17,
+     "rejected_FAIL": 3,
+     "duration_s": 10.36
+    },
+    {
+     "batch": 2,
+     "target": 200,
+     "N": 7,
+     "K": 3,
+     "accepted_PASS": 171,
+     "rejected_FAIL": 29,
+     "duration_s": 118.37
+    }
+   ]
+  },
+  "20261224_012747_operator_cmds.jsonl": {
+   "mqtt|rejected|unauthorized": 2,
+   "mqtt|rejected|bad_json": 1,
+   "mqtt|rejected|out_of_range": 1,
+   "mqtt|rejected|bad_field": 2,
+   "mqtt|rejected|bad_type": 1,
+   "mqtt|rejected|bad_state": 2,
+   "mqtt|accepted|": 4,
+   "http|accepted|": 6
+  },
+  "20261224_061806_operator_cmds.jsonl": {
+   "mqtt|rejected|unauthorized": 1,
+   "mqtt|rejected|bad_json": 1,
+   "http|accepted|": 1
+  }
+ },
+ "modbus_tx_per_request": {
+  "2": 9000
+ },
+ "production_recovery": [
+  {
+   "date": "2026-12-24T01:06:06",
+   "scenario": "unplug_a",
+   "firmware_commit": "e7739ce",
+   "gateway_commit": "87a7a9c-dirty",
+   "cycle_ms": "500",
+   "inspect_ms": "300",
+   "hb_timeout_s": "3.0",
+   "serial_retry_s": "0.25",
+   "tcp_retry_s": "0.5",
+   "fault_reason": "station A disconnected",
+   "detect_s": "0.186",
+   "detect_from_last_hb_s": "0.817",
+   "outage_s_person": "26.568",
+   "reconnect_s": "0.429",
+   "total_s": "26.997",
+   "back_in_production_s": "1.131",
+   "recovery_batch_ok": "True",
+   "log_file": "results/logs/20261224_010445_prod_unplug_a.jsonl"
+  },
+  {
+   "date": "2026-12-24T01:08:12",
+   "scenario": "unplug_b",
+   "firmware_commit": "e7739ce",
+   "gateway_commit": "87a7a9c-dirty",
+   "cycle_ms": "500",
+   "inspect_ms": "300",
+   "hb_timeout_s": "3.0",
+   "serial_retry_s": "0.25",
+   "tcp_retry_s": "0.5",
+   "fault_reason": "station B disconnected",
+   "detect_s": "2.438",
+   "detect_from_last_hb_s": "3.233",
+   "outage_s_person": "29.232",
+   "reconnect_s": "4.832",
+   "total_s": "34.063",
+   "back_in_production_s": "5.506",
+   "recovery_batch_ok": "True",
+   "log_file": "results/logs/20261224_010624_prod_unplug_b.jsonl"
+  },
+  {
+   "date": "2026-12-24T01:10:15",
+   "scenario": "wifi",
+   "firmware_commit": "e7739ce",
+   "gateway_commit": "87a7a9c-dirty",
+   "cycle_ms": "500",
+   "inspect_ms": "300",
+   "hb_timeout_s": "3.0",
+   "serial_retry_s": "0.25",
+   "tcp_retry_s": "0.5",
+   "fault_reason": "job 4128 (part 46) not completed: B link down",
+   "detect_s": "-0.052",
+   "detect_from_last_hb_s": "0.417",
+   "outage_s_person": "17.034",
+   "reconnect_s": "11.984",
+   "total_s": "29.018",
+   "back_in_production_s": "12.713",
+   "recovery_batch_ok": "True",
+   "log_file": "results/logs/20261224_010917_prod_wifi.jsonl"
+  }
+ ]
+}
