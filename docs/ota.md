@@ -20,7 +20,7 @@ Files: `firmware/station_b/src/ota.cpp` / `ota.h`, `firmware/station_b/platformi
 | Password guessing | A wrong password is logged on B's serial port (`OTA: REJECTED, wrong password`) and the OTA task then ignores invitations for 5 s. |
 | Normal commands | `pio run` and `pio run -t upload` still build and flash over **USB (COM5)**. OTA is used only with `-e ota`. |
 
-Nothing above has been measured yet. The firmware commit changes, so B's heartbeat `fw` value will be different from the one in the benchmark CSVs; those CSVs were taken with the earlier firmware and stay valid for it.
+The table above is the design; it was not separately measured (the OTA task's CPU use was not timed). The test record at the end shows a normal batch passing on the OTA firmware. The firmware commit changes, so B's heartbeat `fw` value will be different from the one in the benchmark CSVs; those CSVs were taken with the earlier firmware and stay valid for it.
 
 ## Honest limits
 - The password protects *who may start* an update. The image itself travels as plain TCP on our own hotspot, and it is not signed. This is basic access control, like the MQTT login.
@@ -90,10 +90,14 @@ Expected: batch complete, 20 parts inspected. By the rule `(part_id + 3) mod 7 =
 **8. Optional, update during a batch:** start a long batch, run step 6 while it runs. Expected: gateway goes to Fault when B closes the link, unfinished jobs are not counted, `stop` returns to Idle, and a new batch works after B reboots.
 
 ## Test record
-Not run yet. Fill in from real runs only.
-| Step | Date | Firmware | Result | Evidence |
+Real boards, hotspot Wi-Fi, 2026-12-24. B's serial log for steps 4 to 6: `results/logs/20261224_074149_ota_b_serial.txt` (times are PC time).
+| Step | Time | Firmware | Result | Evidence |
 |---|---|---|---|---|
-| 3 build (flash %) | | | | |
-| 5 wrong password | | | | |
-| 6 wireless update (app0 -> app1) | | | | |
-| 7 production batch | | | | |
+| 3 build | 07:39 | `0448d83` | Both envs SUCCESS. Flash 80.1 % (1,049,796 of 1,310,720 bytes), RAM 17.8 % | build output |
+| 4 USB flash + boot | 07:41 | `0448d83` | Flashed on COM5 (MAC 38:18:2b:8b:b3:28). Boot: `OTA: on, UDP port 3232, password required, running from app0` | serial log 07:41:53-55 |
+| 5 wrong password | 07:42 | `0448d83` | espota: `Authentication Failed`, exit code 1. B: `OTA: REJECTED, wrong password` twice (espota retries once with its older MD5 scheme; the retry was answered only after B's 5 s pause). No reboot | serial log 07:42:20, 07:42:26 |
+| 6 wireless update | 07:42-07:43 | `0448d83` | espota: authenticated, 100 %, result `OK`, PlatformIO `SUCCESS` (24.7 s in all). B: `update started` 07:42:41.7, `received and checked, rebooting` 07:42:59.8, new boot 07:43:01.0, **`running from app1`** | serial log 07:42:41-07:43:02 |
+| 7 production batch | 07:43 | B `0448d83`, A `75c16fa` | 20 parts, cycle 500 ms, inspect 300 ms, N=7 K=3: complete, 17 PASS, 3 FAIL (parts 4, 11, 18), 0 resends, queue never full. `bench/verify_run.py`: `VERIFY: OK` | `results/logs/20261224_074328_gateway.jsonl` |
+| 8 update during a batch | | | Not run (optional) | |
+
+Not checked here: the benchmark protocols were not re-run on this firmware; `bench.cpp` is unchanged. The `OTA: closing the production link` line did not appear in step 6 because the gateway was not connected at the time. During the batch the broker was not running, so B's MQTT benchmark responder kept retrying in the background, as in earlier firmware.
