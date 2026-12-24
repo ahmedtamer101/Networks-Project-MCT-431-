@@ -1,0 +1,63 @@
+# serial log of COM5 @115200, started 2026-12-24T05:29:46
+2026-12-24T05:29:47.046 [11752074] BENCH mqtt: connected to 192.168.137.1:1883 as station_b
+2026-12-24T05:30:00.277 [11765307] Gateway connected from 192.168.137.1
+2026-12-24T05:30:01.287 [11766308] TX {"v":1,"type":"hb","dev":"station_b","seq":4838,"up_ms":11766306,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:30:01.485 [11766513] BENCH tcp: gateway connected from 192.168.137.1
+2026-12-24T05:30:02.287 [11767308] TX {"v":1,"type":"hb","dev":"station_b","seq":4839,"up_ms":11767307,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:30:03.288 [11768308] TX {"v":1,"type":"hb","dev":"station_b","seq":4840,"up_ms":11768307,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:04.269 [11769292] BENCH counts tcp=11200 udp=11100 mqtt=22200 modbus=11107 nak=65 modbus_dup_ignored=13 modbus_rejected=0 mqtt_queue_full=0
+2026-12-24T05:30:09.366 [11774395] BENCH mqtt: disconnected (lastError 0, returnCode 0)
+2026-12-24T05:30:12.379 [11777402] BENCH mqtt: cannot connect to 192.168.137.1:1883 (lastError -3, returnCode 0). Is the broker running? Retrying.
+2026-12-24T05:30:16.866 [11781895] Gateway connected from 192.168.137.1
+2026-12-24T05:30:17.874 [11782895] TX {"v":1,"type":"hb","dev":"station_b","seq":4841,"up_ms":11782894,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:18.874 [11783896] TX {"v":1,"type":"hb","dev":"station_b","seq":4842,"up_ms":11783894,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:19.875 [11784896] TX {"v":1,"type":"hb","dev":"station_b","seq":4843,"up_ms":11784895,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:20.875 [11785896] TX {"v":1,"type":"hb","dev":"station_b","seq":4844,"up_ms":11785895,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:30:21.875 [11786897] TX {"v":1,"type":"hb","dev":"station_b","seq":4845,"up_ms":11786895,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:30:21.938 [11786967] Gateway connected from 192.168.137.1
+2026-12-24T05:30:22.946 [11787967] TX {"v":1,"type":"hb","dev":"station_b","seq":4846,"up_ms":11787966,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}
+2026-12-24T05:30:23.946 [11788967] TX {"v":1,"type":"hb","dev":"station_b","seq":4847,"up_ms":11788966,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:30:24.403 [11789431] BENCH tcp: gateway connected from 192.168.137.1
+2026-12-24T05:30:24.946 [11789968] TX {"v":1,"type":"hb","dev":"station_b","seq":4848,"up_ms":11789966,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:30:25.947 [11790968] TX {"v":1,"type":"hb","dev":"station_b","seq":4849,"up_ms":11790967,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:26.947 [11791968] TX {"v":1,"type":"hb","dev":"station_b","seq":4850,"up_ms":11791967,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:30:27.421 [11792442] BENCH counts tcp=11202 udp=11100 mqtt=22200 modbus=11107 nak=65 modbus_dup_ignored=13 modbus_rejected=0 mqtt_queue_full=0
+2026-12-24T05:30:27.949 [11792970] TX {"v":1,"type":"hb","dev":"station_b","seq":4851,"up_ms":11792969,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:28.950 [11793970] TX {"v":1,"type":"hb","dev":"station_b","seq":4852,"up_ms":11793969,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:29.949 [11794970] TX {"v":1,"type":"hb","dev":"station_b","seq":4853,"up_ms":11794969,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:30.950 [11795972] TX {"v":1,"type":"hb","dev":"station_b","seq":4854,"up_ms":11795970,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:31.952 [11796972] TX {"v":1,"type":"hb","dev":"station_b","seq":4855,"up_ms":11796971,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:32.951 [11797972] TX {"v":1,"type":"hb","dev":"station_b","seq":4856,"up_ms":11797971,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:30:33.457 [11798480] BENCH counts tcp=11208 udp=11100 mqtt=22200 modbus=11107 nak=65 modbus_dup_ignored=13 modbus_rejected=0 mqtt_queue_full=0
+2026-12-24T05:30:33.952 [11798974] TX {"v":1,"type":"hb","dev":"station_b","seq":4857,"up_ms":11798972,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:34.953 [11799974] TX {"v":1,"type":"hb","dev":"station_b","seq":4858,"up_ms":11799973,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:30:35.953 [11800974] TX {"v":1,"type":"hb","dev":"station_b","seq":4859,"up_ms":11800973,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:36.954 [11801976] TX {"v":1,"type":"hb","dev":"station_b","seq":4860,"up_ms":11801974,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}
+2026-12-24T05:30:37.955 [11802976] TX {"v":1,"type":"hb","dev":"station_b","seq":4861,"up_ms":11802975,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:38.955 [11803976] TX {"v":1,"type":"hb","dev":"station_b","seq":4862,"up_ms":11803975,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:39.497 [11804520] BENCH counts tcp=11215 udp=11100 mqtt=22200 modbus=11107 nak=65 modbus_dup_ignored=13 modbus_rejected=0 mqtt_queue_full=0
+2026-12-24T05:30:39.956 [11804978] TX {"v":1,"type":"hb","dev":"station_b","seq":4863,"up_ms":11804976,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:40.957 [11805978] TX {"v":1,"type":"hb","dev":"station_b","seq":4864,"up_ms":11805977,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:30:41.957 [11806978] TX {"v":1,"type":"hb","dev":"station_b","seq":4865,"up_ms":11806977,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:30:45.536 [11810559] BENCH counts tcp=11220 udp=11100 mqtt=22200 modbus=11107 nak=65 modbus_dup_ignored=13 modbus_rejected=0 mqtt_queue_full=0
+2026-12-24T05:31:00.005 [11825034] Gateway connected from 192.168.137.1
+2026-12-24T05:31:01.014 [11826036] TX {"v":1,"type":"hb","dev":"station_b","seq":4866,"up_ms":11826034,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:02.015 [11827036] TX {"v":1,"type":"hb","dev":"station_b","seq":4867,"up_ms":11827035,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:03.015 [11828036] TX {"v":1,"type":"hb","dev":"station_b","seq":4868,"up_ms":11828035,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:04.015 [11829037] TX {"v":1,"type":"hb","dev":"station_b","seq":4869,"up_ms":11829035,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}
+2026-12-24T05:31:05.016 [11830038] TX {"v":1,"type":"hb","dev":"station_b","seq":4870,"up_ms":11830036,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:31:06.017 [11831038] TX {"v":1,"type":"hb","dev":"station_b","seq":4871,"up_ms":11831037,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:07.017 [11832039] TX {"v":1,"type":"hb","dev":"station_b","seq":4872,"up_ms":11832037,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:31:08.017 [11833038] TX {"v":1,"type":"hb","dev":"station_b","seq":4873,"up_ms":11833037,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:31:09.017 [11834038] TX {"v":1,"type":"hb","dev":"station_b","seq":4874,"up_ms":11834037,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}
+2026-12-24T05:31:10.017 [11835039] TX {"v":1,"type":"hb","dev":"station_b","seq":4875,"up_ms":11835037,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:31:11.018 [11836039] TX {"v":1,"type":"hb","dev":"station_b","seq":4876,"up_ms":11836038,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:12.018 [11837039] TX {"v":1,"type":"hb","dev":"station_b","seq":4877,"up_ms":11837038,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:31:13.018 [11838040] TX {"v":1,"type":"hb","dev":"station_b","seq":4878,"up_ms":11838038,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:31:14.019 [11839040] TX {"v":1,"type":"hb","dev":"station_b","seq":4879,"up_ms":11839039,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}
+2026-12-24T05:31:15.019 [11840040] TX {"v":1,"type":"hb","dev":"station_b","seq":4880,"up_ms":11840039,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}
+2026-12-24T05:31:16.020 [11841042] TX {"v":1,"type":"hb","dev":"station_b","seq":4881,"up_ms":11841040,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:17.020 [11842041] TX {"v":1,"type":"hb","dev":"station_b","seq":4882,"up_ms":11842040,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}
+2026-12-24T05:31:18.020 [11843041] TX {"v":1,"type":"hb","dev":"station_b","seq":4883,"up_ms":11843040,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:31:19.020 [11844042] TX {"v":1,"type":"hb","dev":"station_b","seq":4884,"up_ms":11844040,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}
+2026-12-24T05:31:20.021 [11845042] TX {"v":1,"type":"hb","dev":"station_b","seq":4885,"up_ms":11845041,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}

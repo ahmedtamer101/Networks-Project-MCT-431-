@@ -1,0 +1,55 @@
+{"t":0.000209,"wall":"2026-12-24T05:23:27.897","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_052327_bench_cap_tcp2.jsonl"}
+{"t":0.165678,"wall":"2026-12-24T05:23:28.063","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.891498,"wall":"2026-12-24T05:23:28.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11434,"up_ms":11435132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.891694,"wall":"2026-12-24T05:23:29.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11435,"up_ms":11436132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.891935,"wall":"2026-12-24T05:23:30.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11436,"up_ms":11437132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.763782,"wall":"2026-12-24T05:23:31.661","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.891609,"wall":"2026-12-24T05:23:31.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11437,"up_ms":11438132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.787313,"wall":"2026-12-24T05:23:32.684","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4777,"up_ms":11377699,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":4.841982,"wall":"2026-12-24T05:23:32.739","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -32 dBm"}
+{"t":4.891451,"wall":"2026-12-24T05:23:32.788","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11438,"up_ms":11439132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.903526,"wall":"2026-12-24T05:23:32.801","link":"gw","dir":"info","text":"BENCH campaign 'cap_tcp2': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_tcp2"}
+{"t":4.919734,"wall":"2026-12-24T05:23:32.817","link":"bench","dir":"evt","event":"run_start","run_key":"normal_tcp_p64_r10_rep1","test_id":203,"campaign":"cap_tcp2"}
+{"t":4.919837,"wall":"2026-12-24T05:23:32.817","link":"gw","dir":"info","text":"BENCH run 1/1 normal_tcp_p64_r10_rep1 (test_id 203) ..."}
+{"t":5.787605,"wall":"2026-12-24T05:23:33.685","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4778,"up_ms":11378699,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-33}}
+{"t":5.891903,"wall":"2026-12-24T05:23:33.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11439,"up_ms":11440132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.786684,"wall":"2026-12-24T05:23:34.684","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4779,"up_ms":11379699,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":6.891857,"wall":"2026-12-24T05:23:34.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11440,"up_ms":11441132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.790067,"wall":"2026-12-24T05:23:35.687","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4780,"up_ms":11380700,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":7.892511,"wall":"2026-12-24T05:23:35.790","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11441,"up_ms":11442132,"state":"Idle","fw":"75c16fa"}}
+{"t":8.80116,"wall":"2026-12-24T05:23:36.698","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4781,"up_ms":11381701,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":8.89158,"wall":"2026-12-24T05:23:36.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11442,"up_ms":11443132,"state":"Idle","fw":"75c16fa"}}
+{"t":9.789452,"wall":"2026-12-24T05:23:37.686","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4782,"up_ms":11382701,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":9.892221,"wall":"2026-12-24T05:23:37.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11443,"up_ms":11444132,"state":"Idle","fw":"75c16fa"}}
+{"t":10.792129,"wall":"2026-12-24T05:23:38.689","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4783,"up_ms":11383702,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":10.892194,"wall":"2026-12-24T05:23:38.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11444,"up_ms":11445132,"state":"Idle","fw":"75c16fa"}}
+{"t":11.790563,"wall":"2026-12-24T05:23:39.688","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4784,"up_ms":11384702,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":11.89233,"wall":"2026-12-24T05:23:39.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11445,"up_ms":11446132,"state":"Idle","fw":"75c16fa"}}
+{"t":12.792033,"wall":"2026-12-24T05:23:40.689","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4785,"up_ms":11385702,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":12.891707,"wall":"2026-12-24T05:23:40.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11446,"up_ms":11447132,"state":"Idle","fw":"75c16fa"}}
+{"t":13.792536,"wall":"2026-12-24T05:23:41.690","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4786,"up_ms":11386703,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":13.89175,"wall":"2026-12-24T05:23:41.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11447,"up_ms":11448132,"state":"Idle","fw":"75c16fa"}}
+{"t":14.789971,"wall":"2026-12-24T05:23:42.687","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4787,"up_ms":11387703,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":14.891759,"wall":"2026-12-24T05:23:42.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11448,"up_ms":11449132,"state":"Idle","fw":"75c16fa"}}
+{"t":15.792991,"wall":"2026-12-24T05:23:43.690","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4788,"up_ms":11388704,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":15.891614,"wall":"2026-12-24T05:23:43.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11449,"up_ms":11450132,"state":"Idle","fw":"75c16fa"}}
+{"t":16.795012,"wall":"2026-12-24T05:23:44.692","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4789,"up_ms":11389704,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-31}}
+{"t":16.892306,"wall":"2026-12-24T05:23:44.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11450,"up_ms":11451132,"state":"Idle","fw":"75c16fa"}}
+{"t":17.792488,"wall":"2026-12-24T05:23:45.689","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4790,"up_ms":11390704,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":17.892711,"wall":"2026-12-24T05:23:45.790","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11451,"up_ms":11452132,"state":"Idle","fw":"75c16fa"}}
+{"t":18.794924,"wall":"2026-12-24T05:23:46.692","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4791,"up_ms":11391705,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-33}}
+{"t":18.892933,"wall":"2026-12-24T05:23:46.790","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11452,"up_ms":11453132,"state":"Idle","fw":"75c16fa"}}
+{"t":19.797436,"wall":"2026-12-24T05:23:47.694","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4792,"up_ms":11392706,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":19.892603,"wall":"2026-12-24T05:23:47.790","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11453,"up_ms":11454132,"state":"Idle","fw":"75c16fa"}}
+{"t":20.793996,"wall":"2026-12-24T05:23:48.691","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4793,"up_ms":11393706,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-33}}
+{"t":20.891963,"wall":"2026-12-24T05:23:48.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11454,"up_ms":11455132,"state":"Idle","fw":"75c16fa"}}
+{"t":21.796378,"wall":"2026-12-24T05:23:49.693","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4794,"up_ms":11394707,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-32}}
+{"t":21.892088,"wall":"2026-12-24T05:23:49.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11455,"up_ms":11456132,"state":"Idle","fw":"75c16fa"}}
+{"t":22.795578,"wall":"2026-12-24T05:23:50.693","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4795,"up_ms":11395707,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-34}}
+{"t":22.89228,"wall":"2026-12-24T05:23:50.789","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11456,"up_ms":11457132,"state":"Idle","fw":"75c16fa"}}
+{"t":23.794143,"wall":"2026-12-24T05:23:51.691","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4796,"up_ms":11396707,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-33}}
+{"t":23.892733,"wall":"2026-12-24T05:23:51.790","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":11457,"up_ms":11458132,"state":"Idle","fw":"75c16fa"}}
+{"t":24.014119,"wall":"2026-12-24T05:23:51.911","link":"bench","dir":"evt","event":"run_done","run_key":"normal_tcp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_tcp2\\runs\\normal_tcp_p64_r10_rep1.csv","n_ok":2,"n_missing":18,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":70.835,"achieved_rate_msg_s":1.102}
+{"t":24.018378,"wall":"2026-12-24T05:23:51.915","link":"gw","dir":"info","text":"BENCH done normal_tcp_p64_r10_rep1: ok 2/20, missing 18, corrupted 0, dup 0, late 16, RTT median 70.835 ms p95 82.403 ms, achieved 1.102 msg/s"}
+{"t":24.223151,"wall":"2026-12-24T05:23:52.120","link":"gw","dir":"info","text":"campaign 'cap_tcp2': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_tcp2\\summary.csv"}
+{"t":24.223403,"wall":"2026-12-24T05:23:52.120","link":"tcp","dir":"evt","event":"disconnected"}

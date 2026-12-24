@@ -8,7 +8,8 @@ Written for: the one developer of this project (beginner). Wireshark captures ar
    - MQTT: gateway to broker is on the same PC (loopback). To see it use the interface **Npcap Loopback Adapter**. Broker to B is on the hotspot interface.
 3. Find B's IP: `ping station-b.local` (or look at B's USB debug text). Write it down as `B_IP`.
 4. Turn on **View > Time Display Format > Seconds Since Beginning of Capture**.
-5. Gateway server must be stopped. Run the commands from the `gateway` folder (`cd gateway`), as in `docs/benchmark.md` section 2.
+5. **The Mosquitto broker must be running for every capture, even TCP, UDP and Modbus ones** (known limitation: with the broker stopped, B's TCP/UDP/Modbus answers stall for about 3 s, see `docs/benchmark.md` section 8). Start it from the repo root: `& "C:\Program Files\mosquitto\mosquitto.exe" -c mosquitto/mosquitto.conf -v`.
+6. Gateway server must be stopped. Run the commands from the `gateway` folder (`cd gateway`), as in `docs/benchmark.md` section 2.
 
 ## Rules for every capture
 - Short: use a small run (`--count 20` to `--count 50`), not 500 messages. Use a new campaign name (for example `cap_tcp`). These runs are only for evidence; do not mix them into the `main` campaign.

@@ -134,6 +134,13 @@ A single junk piece right after opening is normal: if A is in the middle of a he
 - Hotspot round trips vary by themselves (a 20-packet ping to B on 2026-12-24: 4 to 20 ms, average 8 ms; not part of any CSV). Repetitions and the interleaved order are there for this reason.
 - The ESP32 MQTT library waits for the broker's PUBACK inside a QoS 1 publish, so B is blocked until the broker has acknowledged its answer. The broker forwards the answer to the gateway at the same time, so this does not lengthen the measured RTT; it only means B could not take the next request sooner (with stop-and-wait it never has to).
 - Recovery times for the `disconnect` fault are reconnects started by the gateway itself, not real outages.
+- **Known limitation: with the broker stopped, station B's TCP, UDP and Modbus responders stall (measured 2026-12-24, firmware `75c16fa`).** B runs all four benchmark responders in one task (`benchTask` in `firmware/station_b/src/bench.cpp`). When the broker is not running, B tries to reconnect to MQTT every 3 s, and each `mqtt.connect()` blocks for about 3 s, because the gateway PC does not answer the SYN to port 1883 at all (no refusal; a Wireshark capture on the hotspot shows the SYN and its retransmission 3 s later with no reply). While it waits, the other responders wait too. Evidence:
+  - Same 20-message TCP run (64 B, 10 msg/s): broker running `cap_tcp_brokerup` 20/20 ok, median 12.45 ms, 10.0 msg/s; broker stopped `cap_tcp_brokerdown` 3/20 ok, 15 late, 1.1 msg/s. The four earlier runs `cap_tcp` to `cap_tcp4` (3, 2, 3 and 3 of 20 ok) were made with the broker stopped too.
+  - B's debug log of the test: `results/logs/20261224_053000_station_b_broker_down.txt` (`BENCH mqtt: disconnected`, then `cannot connect ... lastError -3`).
+  - **The production link on port 5000 is not stalled** (it runs in `loop()`, a different task): with the broker stopped, 20 heartbeats in 20 s, largest gap 1.011 s (`bench/hb_probe.py`). Production jobs were not run during this test.
+  - If Modbus TCP is chosen for production, note that the Modbus server shares the stalled task.
+  - **Earlier results are not affected:** `main` has 500/500 ok in all 108 runs (largest RTT 222 ms) and `faults` has a largest RTT of 202 ms; a 3 s stall would show as misses and RTTs near the 1000 ms deadline. The broker was running for all of them.
+  - **Rule: start the broker before every benchmark or capture and keep it running.** The firmware was not changed. A possible fix (not done): run the MQTT connect/loop in its own task.
 
 ## 9. Test record: smoke tests on the real boards (2026-12-24)
 Firmware on both boards and gateway code: commit `75c16fa` (reported in the heartbeats, recorded in every CSV). Hotspot Wi-Fi, B about -21 to -29 dBm. Broker with `set_tcp_nodelay true`. Command line (`python -m s7gw.bench`), except the last row. These are **20-message smoke tests** to prove the chain works; they are too short to compare protocols (use the full matrix for that).
@@ -161,4 +168,9 @@ Missing, corrupted, duplicate, late: 0 in every run. Pacing error (send - schedu
 Note: in that run the pacing error was larger (p95 2.972 ms, maximum 4.497 ms) than from the command line (p95 at most 0.297 ms), because the server process has more busy threads (web page, MQTT status). **Run the full matrix from the command line.**
 
 Station B's debug output during these tests: `results/logs/20261224_021404_station_b_serial_smoke.txt` (its `BENCH counts` lines match the requests above; see the open issue in section 7 about the repeated lines at 02:14:10-02:14:12).
-Not done yet: the full matrix (`--preset normal`, 108 runs) and the full fault campaign (`--preset fault`, 24 runs).
+**The full matrix and the full fault campaign were run (2026-12-24, commit `540e1bf`).** Both were run from the command line with firmware `75c16fa` on both boards, gateway `1722fba`, hotspot Wi-Fi:
+- `--preset normal`, campaign `main`: 108/108 runs finished, 500/500 answers ok in every run, `n_duplicate` = 0 in all 18 serial runs. Data: `results/bench/main/`.
+- `--preset fault`, campaign `faults`: 24/24 runs finished, tallies as expected. Data: `results/bench/faults/`.
+The raw CSVs are saved unchanged. Not done yet: analysis, comparison plots, the protocol choice, and the Wireshark captures (`docs/wireshark_captures.md`).
+
+**Bad evidence runs (broker stopped, see the limitation in section 8; real data, not for comparison):** `results/bench/cap_tcp`, `cap_tcp2`, `cap_tcp3`, `cap_tcp4` (3, 2, 3, 3 of 20 ok) and `cap_tcp_brokerdown` (3 of 20). `cap_tcp_brokerup` (20/20) is the same test with the broker running. Their folders and logs in `results/logs/` are kept unchanged.

@@ -1,0 +1,69 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_tcp_p64_r10_rep1
+# campaign: cap_tcp3
+# protocol: tcp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 204
+# date_start: 2026-12-24T05:26:21
+# date_end: 2026-12-24T05:26:41
+# gw_commit: 540e1bf
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -29
+# b_rssi_dbm_end: -26
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5001}
+# achieved_rate_msg_s: 1.082
+# n_requests: 20
+# n_ok: 3
+# success_pct: 15
+# rtt_median_ms: 481.408
+# rtt_p95_ms: 925.232
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020111,0.2403,0.501519,481.4075,ok,none,,,,
+1,0.501739,0.501805,0.1592,,,missing,none,,,,late answer after 3024.9 ms
+2,1.501998,1.502051,0.1455,,,missing,none,,,,late answer after 2032.8 ms
+3,2.503338,2.503395,0.1297,,,missing,none,,,,late answer after 1031.5 ms
+4,3.50445,3.504482,0.0917,,,missing,none,,,,late answer after 3026.2 ms
+1,,,,3.526681,,late,,,,,3024.9 ms after send
+2,,,,3.534899,,late,,,,,2032.8 ms after send
+3,,,,3.534899,,late,,,,,1031.5 ms after send
+5,4.504832,4.504901,0.203,,,missing,none,,,,late answer after 2034.0 ms
+6,5.50577,5.50584,0.1975,,,missing,none,,,,late answer after 1033.8 ms
+7,6.505928,6.506024,0.2623,,,missing,none,,,,late answer after 3063.0 ms
+4,,,,6.530717,,late,,,,,3026.2 ms after send
+5,,,,6.538933,,late,,,,,2034.0 ms after send
+6,,,,6.539654,,late,,,,,1033.8 ms after send
+8,7.506505,7.506604,0.2635,,,missing,none,,,,late answer after 2063.0 ms
+9,8.506745,8.506772,0.0942,,,missing,none,,,,late answer after 1062.8 ms
+10,9.506992,9.507088,0.2481,9.569599,62.5114,ok,none,,,,
+7,,,,9.568989,,late,,,,,3063.0 ms after send
+8,,,,9.569599,,late,,,,,2063.0 ms after send
+9,,,,9.569599,,late,,,,,1062.8 ms after send
+11,9.606992,9.607179,0.2322,,,missing,none,,,,late answer after 2975.2 ms
+12,10.607449,10.607572,0.3795,,,missing,none,,,,late answer after 1975.7 ms
+13,11.608647,11.608757,0.2915,12.583303,974.5459,ok,none,,,,
+11,,,,12.582375,,late,,,,,2975.2 ms after send
+12,,,,12.583303,,late,,,,,1975.7 ms after send
+14,12.583607,12.583692,0.1831,,,missing,none,,,,late answer after 3020.2 ms
+15,13.584201,13.584306,0.2897,,,missing,none,,,,late answer after 2021.9 ms
+16,14.584491,14.584586,0.2354,,,missing,none,,,,late answer after 1021.6 ms
+17,15.585245,15.58531,0.1486,,,missing,none,,,,late answer after 3034.8 ms
+14,,,,15.603858,,late,,,,,3020.2 ms after send
+15,,,,15.606211,,late,,,,,2021.9 ms after send
+16,,,,15.606211,,late,,,,,1021.6 ms after send
+18,16.586316,16.586439,0.2881,,,missing,none,,,,late answer after 2033.7 ms
+19,17.586747,17.586877,0.2784,,,missing,none,,,,late answer after 1033.2 ms
+17,,,,18.62009,,late,,,,,3034.8 ms after send
+18,,,,18.62009,,late,,,,,2033.7 ms after send
+19,,,,18.62009,,late,,,,,1033.2 ms after send
