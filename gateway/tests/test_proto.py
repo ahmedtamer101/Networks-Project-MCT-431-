@@ -3,7 +3,7 @@ import struct
 import unittest
 
 from s7proto import (AtrStatus, LenFrameDecoder, SlipDecoder, atr_check, atr_encode,
-                     atr_nak_decode, atr_nak_encode, crc16_ccitt, lenframe_encode,
+                     atr_nak_decode, atr_nak_encode, atr_respond, crc16_ccitt, lenframe_encode,
                      make_payload, slip_encode)
 
 
@@ -89,6 +89,15 @@ class AtrTests(unittest.TestCase):
         bad = bytearray(n)
         bad[3] ^= 1
         self.assertIsNone(atr_nak_decode(bytes(bad)))
+
+    def test_respond_echo_or_nak(self):
+        good = atr_encode(3, 77, 64)
+        self.assertEqual(atr_respond(good), good)              # good record: echoed unchanged
+        bad = bytearray(good)
+        bad[20] ^= 0x01                                         # corrupted after the CRC
+        i = atr_nak_decode(atr_respond(bytes(bad)))
+        self.assertEqual((i.status, i.test_id, i.seq), (AtrStatus.BAD_CRC, 3, 77))
+        self.assertEqual(atr_nak_decode(atr_respond(b"\x01")).status, AtrStatus.TOO_SHORT)
 
 
 class SlipTests(unittest.TestCase):

@@ -102,7 +102,7 @@ Skip anything else from M1.
 ## Folder layout
 - `firmware/station_a/`, `firmware/station_b/`: PlatformIO projects. WiFi/MQTT credentials in a git-ignored `include/secrets.h` (commit `secrets.example.h`).
 - `gateway/`: Python gateway (asyncio).
-- `bench/`: benchmark harness, fault injection, analysis scripts.
+- `bench/`: test scripts, fault tests, analysis scripts. The benchmark harness itself (six transports, runner, fault injection, resumable campaigns) is `gateway/s7gw/bench/`, because the gateway runs it; see `docs/benchmark.md`.
 - `results/`: raw CSVs and captures from real runs only.
 - `docs/`: project PDF, diagrams, message specs, MQTT topics, Modbus register map, justification.
 - Mosquitto config in `mosquitto/` (`mosquitto.conf`, `acl` committed; password file git-ignored).

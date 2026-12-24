@@ -3,7 +3,8 @@
 Run from the gateway/ folder:
   python -m s7gw.server --serial COM6 --b-host station-b.local
 Then open http://localhost:8080 (or http://192.168.137.1:8080 from another laptop on the hotspot).
-Batch settings (size, N, K, cycle time, inspection time) are typed on the page or sent over MQTT."""
+Batch settings (size, N, K, cycle time, inspection time) are typed on the page or sent over MQTT.
+In Benchmarking mode the page also starts benchmark runs (docs/benchmark.md)."""
 import argparse
 import asyncio
 import json
@@ -14,6 +15,8 @@ from datetime import datetime
 from aiohttp import web
 
 from . import secrets_file
+from .bench.campaign import BenchEnv
+from .bench.manager import BenchManager
 from .config import Config
 from .core import Gateway
 from .eventlog import EventLog
@@ -38,6 +41,7 @@ def parse_args():
     p.add_argument("--no-mqtt", action="store_true", help="web page only")
     p.add_argument("--no-devices", action="store_true", help="do not open A/B links (page and MQTT checks only)")
     p.add_argument("--log-dir", default=None, help="default results/logs")
+    p.add_argument("--modbus-poll-ms", type=float, default=10.0, help="benchmark: Modbus poll interval")
     return p.parse_args()
 
 
@@ -47,6 +51,8 @@ def status_key(st: dict) -> str:
     s.pop("ts_ms", None)
     for d in ("a", "b"):
         s[d].pop("hb_age_ms", None)
+    if s.get("bench"):
+        s["bench"].pop("progress", None)   # changes every message: sent with the 1 s update instead
     return json.dumps(s, sort_keys=True)
 
 
@@ -85,13 +91,23 @@ async def main():
     log.say(f"operator command log (accepted + rejected): {cmdlog.f.name}")
 
     secrets = secrets_file.load(a.secrets)
-    op = Operator(gw, log, cmdlog, token=secrets["token"] if secrets else None)
+    bench_mqtt = None
+    if secrets:
+        m = secrets["mqtt"]
+        bench_mqtt = {"host": a.mqtt_host or m.get("host", "127.0.0.1"), "port": a.mqtt_port or m["port"],
+                      "user": "gateway", "password": m["users"]["gateway"]}
+    bench = None
+    if not a.no_devices:
+        serial_link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down, retry_s=cfg.serial_retry_s)
+        env = BenchEnv(root, log, serial_link, a.b_host, bench_mqtt, gw.a, gw.b, a.modbus_poll_ms)
+        bench = BenchManager(env, log)
+    op = Operator(gw, log, cmdlog, token=secrets["token"] if secrets else None, bench=bench)
     if secrets is None:
         log.say("no gateway/secrets.json: MQTT commands are OFF (run: python mosquitto/make_users.py)")
 
     bg = []
     if not a.no_devices:
-        gw.a.link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down, retry_s=cfg.serial_retry_s)
+        gw.a.link = serial_link
         gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down, retry_s=cfg.tcp_retry_s)
         await gw.a.link.start()
         await gw.b.link.start()
@@ -113,6 +129,9 @@ async def main():
     try:
         await asyncio.Event().wait()           # run until Ctrl+C
     finally:
+        if bench and bench.running:
+            bench.stop()
+            await asyncio.gather(bench.task, return_exceptions=True)
         for t in bg:
             t.cancel()
         if mqtt:

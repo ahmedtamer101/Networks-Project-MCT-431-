@@ -3,13 +3,19 @@
 // B is the ONLY place where the verdict is computed (Req. III):
 //     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
 // N and K are never stored in firmware; they arrive at run time in a `set_rule` command.
+// The benchmark responders (TCP 5001, UDP 5002, MQTT, Modbus 502) are in bench.cpp, in their own task.
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <ESPmDNS.h>
 #include <WiFi.h>
 #include <idtable.h>
 #include <lenframe.h>
+#include "bench.h"
 #include "secrets.h"
+
+#ifndef FW_COMMIT
+#define FW_COMMIT "unknown"
+#endif
 
 static const char* DEV = "station_b";
 static const uint16_t PORT_PROD = 5000;
@@ -43,13 +49,21 @@ static uint32_t curStart = 0;
 
 static uint32_t hbSeq = 0, lastHb = 0;
 
-static void logf(const char* fmt, ...) {
+// Copies for the Modbus status registers (read by the benchmark task)
+volatile bool prodRuleSet = false;
+volatile bool prodBusy = false;
+
+// Debug text on B's USB port. Two tasks print, so one line at a time (mutex).
+static SemaphoreHandle_t logMutex = nullptr;
+void logf(const char* fmt, ...) {
   char line[200];
   va_list ap;
   va_start(ap, fmt);
   vsnprintf(line, sizeof(line), fmt, ap);
   va_end(ap);
+  if (logMutex) xSemaphoreTake(logMutex, portMAX_DELAY);
   Serial.printf("[%lu] %s\n", (unsigned long)millis(), line);
+  if (logMutex) xSemaphoreGive(logMutex);
 }
 
 // Serialize + frame + write. Returns true if the bytes were handed to the TCP socket.
@@ -107,6 +121,8 @@ static void sendHb() {
   d["state"] = busy ? "Running" : "Idle";
   d["rule_set"] = ruleSet;
   d["busy"] = busy;
+  d["fw"] = FW_COMMIT;       // firmware git commit, recorded with every benchmark run
+  d["rssi"] = WiFi.RSSI();   // Wi-Fi signal (dBm), recorded with every benchmark run
   sendDoc(d);
 }
 
@@ -212,7 +228,7 @@ static void connectWifi() {
   WiFi.setSleep(false);  // power save OFF: otherwise latency numbers are distorted
   WiFi.setHostname("station-b");
   WiFi.setAutoReconnect(true);
-  logf("Joining Wi-Fi '%s' ...", WIFI_SSID);
+  logf("Joining Wi-Fi (network name from secrets.h, not printed) ...");
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   uint32_t t0 = millis();
   while (WiFi.status() != WL_CONNECTED) {
@@ -229,14 +245,16 @@ static void connectWifi() {
 }
 
 void setup() {
+  logMutex = xSemaphoreCreateMutex();
   Serial.begin(115200);
   delay(500);
-  logf("%s boot", DEV);
+  logf("%s boot, firmware %s", DEV, FW_COMMIT);
   connectWifi();
   if (MDNS.begin("station-b")) logf("mDNS name: station-b.local");
   server.begin();
   server.setNoDelay(true);
   logf("TCP server listening on port %u", PORT_PROD);
+  benchStart();
 }
 
 void loop() {
@@ -274,5 +292,7 @@ void loop() {
   }
 
   inspectionTick();
+  prodRuleSet = ruleSet;
+  prodBusy = busy;
   delay(1);
 }

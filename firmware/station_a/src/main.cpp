@@ -3,10 +3,17 @@
 // IMPORTANT: this port carries ONLY SLIP frames once running. No debug text is printed here
 // (it would look like corrupted frames). The gateway's log is the record of what A said.
 // The "manufacturing" is trivial on purpose (Req. XI): a timer makes a virtual part every cycle_ms.
+// Benchmark: a SLIP frame that does not start with '{' is an ATR record (docs/messages.md 2). A answers
+// it at once: the same bytes back if the record is good, a 9-byte NAK if not. Nothing else changes.
 #include <Arduino.h>
 #include <ArduinoJson.h>
+#include <atr.h>
 #include <idtable.h>
 #include <slip.h>
+
+#ifndef FW_COMMIT
+#define FW_COMMIT "unknown"
+#endif
 
 static const char* DEV = "station_a";
 static const uint32_t HB_PERIOD_MS = 1000;
@@ -78,7 +85,17 @@ static void sendHb() {
   d["seq"] = hbSeq++;
   d["up_ms"] = (uint32_t)millis();
   d["state"] = STATE_NAME[state];
+  d["fw"] = FW_COMMIT;  // firmware git commit, recorded with every benchmark run
   sendDoc(d);
+}
+
+// Benchmark responder: echo a good ATR, NAK a bad one. Never looks at production state.
+static void handleAtr(const uint8_t* data, size_t n) {
+  uint8_t resp[s7::ATR_MAX_FRAME];
+  size_t m = s7::atr_respond(data, n, resp, sizeof(resp));  // a good record fits; a bad one gets a 9-byte NAK
+  uint8_t out[2 + 2 * s7::ATR_MAX_FRAME];
+  size_t k = s7::slip_encode(resp, m, out, sizeof(out));
+  if (k) Serial.write(out, k);
 }
 
 static void sendPart() {
@@ -157,6 +174,7 @@ static void handleAck(JsonDocument& doc) {
 }
 
 static void handleMessage(const uint8_t* data, size_t n) {
+  if (data[0] != '{') return handleAtr(data, n);  // JSON always starts with '{'; an ATR never does
   JsonDocument doc;
   if (deserializeJson(doc, (const char*)data, n)) return sendAck(0, false, false, "bad_json", false);
   if (!doc.is<JsonObject>() || doc["v"] != 1) return sendAck(0, false, false, "bad_field", false);
@@ -194,6 +212,7 @@ static void productionTick() {
 }
 
 void setup() {
+  Serial.setRxBufferSize(1024);  // room for a few benchmark frames (a 128 B record is up to 278 bytes SLIP-encoded)
   Serial.begin(115200);
   delay(300);
   Serial.write(s7::SLIP_END);  // flush: ends any boot-ROM text so it cannot stick to our first frame

@@ -83,4 +83,12 @@ bool atr_nak_decode(const uint8_t* f, size_t len, AtrInfo* info) {
   return true;
 }
 
+size_t atr_respond(const uint8_t* in, size_t len, uint8_t* out, size_t cap) {
+  AtrInfo info = atr_check(in, len);
+  if (info.status != ATR_OK) return atr_nak_encode(out, cap, info.test_id, info.seq, info.status);
+  if (cap < len) return 0;
+  for (size_t i = 0; i < len; i++) out[i] = in[i];
+  return len;
+}
+
 }  // namespace s7

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from s7proto import (SlipDecoder, LenFrameDecoder, atr_check, atr_encode, atr_nak_decode,
-                     atr_nak_encode, crc16_ccitt, lenframe_encode, slip_encode)
+                     atr_nak_encode, atr_respond, crc16_ccitt, lenframe_encode, slip_encode)
 
 CPP_DIR = Path(__file__).resolve().parents[2] / "firmware" / "lib" / "s7proto"
 SOURCES = [CPP_DIR / "test" / "s7_cli.cpp"] + [CPP_DIR / "src" / f for f in
@@ -90,6 +90,8 @@ class CppParity(unittest.TestCase):
             i = atr_check(f)
             want = f"{int(i.status)} {i.test_id} {i.seq} {i.payload_len}"
             self.assertEqual(cli("check", h(f)).strip(), want, f.hex())
+            # the benchmark responder (echo or NAK) must give the same bytes on both sides
+            self.assertEqual(cli("respond", h(f)).strip(), h(atr_respond(f)), f.hex())
 
     def test_nak_same(self):
         for tid, seq, st in ((1, 0, 1), (65535, 2**32 - 1, 3), (7, 99, 4), (7, 99, 2)):

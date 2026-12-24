@@ -180,7 +180,7 @@ def main():
     send("L2 pause while Idle", good(i + 7, "pause"), i + 7, "rejected", "bad_state")
     send("L2 set_mode production", good(i + 8, "set_mode", mode="production"), i + 8, "accepted")
     send("L2 same cmd_id again", good(i + 8, "set_mode", mode="production"), i + 8, "accepted", want_dup=True)
-    send("L2 set_mode benchmark (placeholder)", good(i + 9, "set_mode", mode="benchmark"), i + 9, "accepted")
+    send("L2 set_mode benchmark", good(i + 9, "set_mode", mode="benchmark"), i + 9, "accepted")
     send("L2 start in benchmark mode", good(i + 10, "start", target=5, cycle_ms=100, inspect_ms=50, N=7, K=3),
          i + 10, "rejected", "bad_state")
     send("L2 set_mode back to production", good(i + 11, "set_mode", mode="production"), i + 11, "accepted")

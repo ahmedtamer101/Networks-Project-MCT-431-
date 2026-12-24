@@ -41,6 +41,7 @@ class Peer:
         self.last_hb = None
         self.hb_up_ms = None
         self.hb_state = None
+        self.hb_msg = None   # the last heartbeat as received (has "fw", and "rssi" for B)
         self.was_healthy = False
 
     def healthy(self) -> bool:
@@ -74,6 +75,7 @@ class Peer:
             self.last_hb = time.perf_counter()
             self.hb_up_ms = up if _is_u32(up) else self.hb_up_ms
             self.hb_state = msg.get("state")
+            self.hb_msg = msg
             self.gw.on_heartbeat(self, msg)
         elif t == "ack":
             key = self._key(msg, ("job_id", "job"), ("cmd_id", "cmd"))

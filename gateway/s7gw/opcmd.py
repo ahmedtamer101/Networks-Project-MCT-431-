@@ -13,13 +13,26 @@ from collections import OrderedDict
 from .core import (IDLE, FAULT, Rejected, NoAck, NoCompletion, LinkDown, _is_u32)
 
 MODES = ("production", "benchmark")
+BENCH_PROTOCOLS = ("serial", "tcp", "udp", "mqtt_qos0", "mqtt_qos1", "modbus")
+BENCH_FAULTS = ("none", "omit", "duplicate", "corrupt", "disconnect")
+BENCH_PRESETS = ("normal", "fault", "smoke", "smoke_fault")
+CAMPAIGN_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 
-# action -> {field: (min, max)}  (all integers). set_mode has a text field, handled separately.
+# action -> {field: (min, max)}  (whole numbers)
 SPEC = {
     "set_mode": {},
     "start": {"target": (1, 65535), "cycle_ms": (10, 60000), "inspect_ms": (0, 60000),
               "N": (1, 65535), "K": (0, 65535)},
     "pause": {}, "resume": {}, "stop": {},
+    "bench_run": {"payload_len": (16, 128), "rate": (1, 200), "count": (1, 10000)},
+    "bench_matrix": {},
+    "bench_stop": {},
+}
+# action -> {field: allowed text values}
+CHOICES = {
+    "set_mode": {"mode": MODES},
+    "bench_run": {"protocol": BENCH_PROTOCOLS, "fault": BENCH_FAULTS},
+    "bench_matrix": {"preset": BENCH_PRESETS},
 }
 MAX_RAW = 1024        # an operator command is far smaller than this; bigger = malformed
 DEDUP_KEEP = 256      # remembered cmd_ids (duplicate prevention, Req. VIII)
@@ -33,13 +46,20 @@ def validate_fields(action, body):
     if not isinstance(body, dict):
         return None, "bad_json", "body is not a JSON object"
     clean = {}
-    if action == "set_mode":
-        mode = body.get("mode")
-        if not isinstance(mode, str):
-            return None, "bad_field", "mode must be text"
-        if mode not in MODES:
-            return None, "out_of_range", "mode must be production or benchmark"
-        clean["mode"] = mode
+    for name, allowed in CHOICES.get(action, {}).items():
+        v = body.get(name)
+        if not isinstance(v, str):
+            return None, "bad_field", f"{name} must be text"
+        if v not in allowed:
+            return None, "out_of_range", f"{name} must be one of: {', '.join(allowed)}"
+        clean[name] = v
+    if action == "bench_matrix":
+        v = body.get("campaign")
+        if not isinstance(v, str):
+            return None, "bad_field", "campaign must be text"
+        if not CAMPAIGN_RE.match(v):
+            return None, "out_of_range", "campaign: 1-40 letters, digits, _ or -"
+        clean["campaign"] = v
     for name, (lo, hi) in SPEC[action].items():
         v = body.get(name)
         if v is None:
@@ -49,6 +69,8 @@ def validate_fields(action, body):
         if not lo <= v <= hi:
             return None, "out_of_range", f"{name} must be {lo}..{hi}"
         clean[name] = v
+    if action == "bench_run" and clean["payload_len"] not in (16, 64, 128):
+        return None, "out_of_range", "payload_len must be 16, 64 or 128"
     return clean, None, None
 
 
@@ -61,9 +83,10 @@ def redact(raw: str, secret=None, limit=200) -> str:
 
 
 class Operator:
-    def __init__(self, gw, log, cmdlog, token=None):
+    def __init__(self, gw, log, cmdlog, token=None, bench=None):
         self.gw, self.log, self.cmdlog = gw, log, cmdlog
         self.token = token
+        self.bench = bench                 # BenchManager, or None (benchmark not available)
         self.mode = "production"
         self.params = None                 # settings of the last start, shown to the operator
         self.lock = asyncio.Lock()         # one start/pause/resume/set_mode at a time
@@ -78,6 +101,7 @@ class Operator:
         s.update(self.gw.status())
         s["mode"] = self.mode
         s["params"] = self.params
+        s["bench"] = self.bench.status() if self.bench else None
         s["ts_ms"] = int(self.log.now() * 1000)
         return s
 
@@ -97,7 +121,7 @@ class Operator:
 
     # ---------------- execute (already validated) ----------------
     async def execute(self, action, fields):
-        if action == "stop":                    # stop must work even while a start is waiting
+        if action in ("stop", "bench_stop"):    # stop must work even while a start is waiting
             return await self._run(action, fields)
         async with self.lock:
             return await self._run(action, fields)
@@ -117,14 +141,16 @@ class Operator:
             if action == "set_mode":
                 if gw.state != IDLE:
                     return self._result("rejected", "bad_state", "the mode can only change while Idle")
+                if self.bench and self.bench.running:
+                    return self._result("rejected", "bad_state", "a benchmark is running; stop it first")
                 self.mode = f["mode"]
-                note = "benchmark mode is a placeholder: benchmark runs come in the next phase" \
-                    if self.mode == "benchmark" else None
-                return self._result("accepted", detail=note)
+                return self._result("accepted")
+            if action.startswith("bench_"):
+                return self._bench(action, f)
             if action == "start":
                 if self.mode != "production":
                     return self._result("rejected", "bad_state",
-                                        "benchmark mode is a placeholder; switch to production to start a batch")
+                                        "Benchmarking mode: switch to production to start a batch")
                 self.params = dict(f)
                 await gw.start_batch(f["target"], f["cycle_ms"], f["inspect_ms"], f["N"], f["K"])
             elif action == "pause":
@@ -143,6 +169,32 @@ class Operator:
             return self._result("rejected", "device_not_ready", str(e))
         except (NoAck, NoCompletion, LinkDown) as e:
             return self._result("rejected", "device_error", str(e))
+
+    def _bench(self, action, f):
+        b = self.bench
+        if b is None:
+            return self._result("rejected", "device_not_ready", "the benchmark is not available in this gateway")
+        if action == "bench_stop":
+            if not b.running:
+                return self._result("rejected", "bad_state", "no benchmark is running")
+            b.stop()
+            return self._result("accepted", detail="stops after the current message; that run is not saved")
+        if self.mode != "benchmark":
+            return self._result("rejected", "bad_state", "switch to Benchmarking mode first")
+        if self.gw.state != IDLE:
+            return self._result("rejected", "bad_state", "production is not Idle")
+        if b.running:
+            return self._result("rejected", "bad_state", "a benchmark is already running")
+        try:
+            if action == "bench_run":
+                name = b.start_single(f["protocol"], f["payload_len"], f["rate"], f["count"], f["fault"])
+            else:
+                from .bench.campaign import make_plan
+                name = f["campaign"]
+                b.start(name, make_plan(f["preset"]))
+        except (ValueError, RuntimeError) as e:
+            return self._result("rejected", "bad_state", str(e))
+        return self._result("accepted", detail=f"campaign {name}")
 
     # ---------------- logging ----------------
     def _record(self, source, who, action, cmd_id, result, raw):

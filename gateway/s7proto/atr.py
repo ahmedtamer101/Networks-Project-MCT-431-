@@ -72,3 +72,12 @@ def atr_nak_decode(frame: bytes):
     if crc16_ccitt(frame[:7]) != crc or not (1 <= status <= 4):
         return None
     return AtrInfo(AtrStatus(status), test_id, seq, 0)
+
+
+def atr_respond(frame: bytes) -> bytes:
+    """Benchmark responder (same as the C++ on ESP32 A and B): a good record is echoed back
+    unchanged; anything else gets a 9-byte NAK carrying the status."""
+    info = atr_check(frame)
+    if info.status != AtrStatus.OK:
+        return atr_nak_encode(info.test_id, info.seq, info.status)
+    return bytes(frame)

@@ -49,7 +49,9 @@ Example (test_id 1, seq 0, payload_len 16): `0001 00000000 0010 000102...0f <crc
 
 A NAK lets the gateway count a request as *corrupted* instead of *missing*. If a corrupted record is simply dropped, the gateway counts it as missing after the deadline. The NAK's test_id and seq come from a record that failed its CRC, so they are only a best guess.
 
-**test_id range:** 0x0000-0x7AFF. On the USB serial link, JSON messages (section 5) and ATR frames share the same wire. A JSON message always starts with `{` (0x7B), so an ATR frame must never start with 0x7B.
+**test_id range:** 0x0000-0x7AFF. On the USB serial link, JSON messages (section 5) and ATR frames share the same wire. A JSON message always starts with `{` (0x7B), so an ATR frame must never start with 0x7B. Station A answers every SLIP frame that does not start with `{` as an ATR (echo or NAK) and never treats it as a command; the gateway's serial reader sends such frames to the benchmark (or counts them as junk when no benchmark runs).
+The gateway gives every benchmark run a new test_id (1..0x7AFF, saved in `gateway/state/bench_test_ids.json`), so an answer left over from an earlier run is recognised as *foreign* and never counted.
+Both devices use the same responder, `atr_respond` (C++ and Python, tested byte-identical): a good record is echoed, anything else gets the NAK. Harness, statistics and file formats: `docs/benchmark.md`.
 
 ## 3. SLIP framing (USB serial, A <-> gateway)
 
@@ -134,8 +136,9 @@ For a command, `done` means the change is in effect (rule applied, state changed
 ### 5.5 Heartbeat: `hb` (section 7)
 
 ```
-{"v":1,"type":"hb","dev":"station_b","seq":87,"up_ms":88123,"state":"Running","rule_set":true,"busy":false}
+{"v":1,"type":"hb","dev":"station_b","seq":87,"up_ms":88123,"state":"Running","rule_set":true,"busy":false,"fw":"a1b2c3d","rssi":-41}
 ```
+`fw` is the git commit the firmware was built from (`-dirty` = built with uncommitted changes), so every benchmark run records the firmware that really ran. `rssi` (B only) is the Wi-Fi signal in dBm, recorded at the start and end of each benchmark run.
 `state` is `Idle`, `Running`, `Paused` or `Fault`. `seq` increases by 1 each heartbeat.
 
 ---
@@ -187,13 +190,15 @@ Broker: Mosquitto on the gateway PC, port 1883, `allow_anonymous false`, passwor
 
 | User | May publish | May subscribe |
 |---|---|---|
-| `gateway` | `s7/op/ack`, `s7/gw/#`, `s7/b/job`, `s7/b/cmd`, `s7/a/cmd`, `s7/bench/b/req` | `s7/op/cmd`, `s7/a/#`, `s7/b/#`, `s7/bench/b/resp` |
+| `gateway` | `s7/op/ack`, `s7/gw/#`, `s7/b/job`, `s7/b/cmd`, `s7/a/cmd`, `s7/bench/b/req/#` | `s7/op/cmd`, `s7/a/#`, `s7/b/#`, `s7/bench/b/resp/#` |
 | `station_a` | `s7/a/part`, `s7/a/ack`, `s7/a/hb` | `s7/a/cmd` |
-| `station_b` | `s7/b/ack`, `s7/b/result`, `s7/b/hb`, `s7/bench/b/resp` | `s7/b/job`, `s7/b/cmd`, `s7/bench/b/req` |
+| `station_b` | `s7/b/ack`, `s7/b/result`, `s7/b/hb`, `s7/b/online`, `s7/bench/b/resp/#` | `s7/b/job`, `s7/b/cmd`, `s7/bench/b/req/#` |
 | `operator` | `s7/op/cmd` | `s7/gw/#`, `s7/op/ack` |
 | `viewer` | nothing | `s7/gw/#` |
 
 (Station A talks to the gateway over USB serial in the final design; its MQTT rows exist only if we choose to use them. The `s7/a/*` topics are listed so the ACL is complete.)
+Station B logs in as `station_b` for the MQTT benchmark (made with `python mosquitto/make_users.py --add station_b`, which also writes B's git-ignored `secrets.h`). Its production messages still use TCP port 5000.
+The broker runs with `set_tcp_nodelay true` (`mosquitto/mosquitto.conf`). Without it, the broker's small back-to-back packets (a PUBACK, then the forwarded answer) waited for Windows' delayed ACK and QoS 1 round trips grew by about 200 ms (seen in a development run on 2026-12-24, before the setting was added).
 
 ### Topics
 
@@ -211,10 +216,11 @@ Broker: Mosquitto on the gateway PC, port 1883, `allow_anonymous false`, passwor
 | `s7/b/hb` | B -> gateway | 0 | no | `hb` every 1 s; Last Will on `s7/b/online` |
 | `s7/b/online` | B -> all | 1 | **yes** | `online`; Last Will `offline` |
 | `s7/a/cmd`, `s7/a/part`, `s7/a/ack`, `s7/a/hb`, `s7/a/online` | same pattern for A | | | only if A uses MQTT |
-| `s7/bench/b/req` | gateway -> B | 0 or 1 | no | raw ATR bytes (benchmark) |
-| `s7/bench/b/resp` | B -> gateway | 0 or 1 | no | raw ATR echo or NAK bytes |
+| `s7/bench/b/req/q0`, `s7/bench/b/req/q1` | gateway -> B | 0 / 1 | no | raw ATR bytes (benchmark) |
+| `s7/bench/b/resp/q0`, `s7/bench/b/resp/q1` | B -> gateway | 0 / 1 | no | raw ATR echo or NAK bytes |
+| `s7/b/online` | B -> all | 1 | **yes** | `online`; Last Will `offline` (B's MQTT session) |
 
-For the benchmark, publisher and subscriber both use the QoS under test (the delivered QoS is the lower of the two). The response time is measured when the **gateway application** receives the echo, with `time.perf_counter`; the broker's PUBACK is not used as the response.
+For the benchmark, publisher and subscriber both use the QoS under test (the delivered QoS is the lower of the two). There is one topic pair per QoS because the ESP32 MQTT library does not tell B the QoS of a received message; B answers `.../q1` at QoS 1 and `.../q0` at QoS 0. The response time is measured when the **gateway application** receives B's answer, with `time.perf_counter`; the broker's PUBACK is not used as the response (it is recorded separately as "delivery").
 
 ### Operator command (`s7/op/cmd`)
 
@@ -227,6 +233,9 @@ For the benchmark, publisher and subscriber both use the QoS under test (the del
 | `set_mode` | `mode`: `production` or `benchmark` | Req. I |
 | `start` | `target` 1..65535, `cycle_ms` 10..60000, `inspect_ms` 0..60000, `N` 1..65535, `K` 0..65535 | start a batch |
 | `pause`, `resume`, `stop` | - | state change |
+| `bench_run` | `protocol` (`serial`, `tcp`, `udp`, `mqtt_qos0`, `mqtt_qos1`, `modbus`), `payload_len` 16/64/128, `rate` 1..200 msg/s, `count` 1..10000, `fault` (`none`, `omit`, `duplicate`, `corrupt`, `disconnect`) | one benchmark run (Benchmarking mode, Idle) |
+| `bench_matrix` | `preset` (`normal`, `fault`, `smoke`, `smoke_fault`), `campaign` (1-40 of `A-Z a-z 0-9 _ -`) | start or resume a whole test matrix (`docs/benchmark.md`) |
+| `bench_stop` | - | stop the benchmark after the current message (that run is not saved) |
 
 **Authentication and validation, two layers:**
 1. **Broker:** a client must log in with user + password, and the ACL only lets `operator` publish to `s7/op/cmd`. Wrong login: connection refused. Not allowed on a topic: the broker drops the publish. Both are recorded in the Mosquitto log.
@@ -292,7 +301,7 @@ A JOB/command is sent with one FC16 write of registers 0..8. A benchmark request
 | 14 | `RULE_SET` | 1 if N and K have been received |
 | 15 | `BUSY` | 1 while a job is being inspected |
 | 16 | `RESP_LEN` | benchmark response length in bytes (echo or 9-byte NAK) |
-| 17-85 | `RESP_DATA` | benchmark response bytes, same packing as BENCH_DATA |
+| 17-85 | `RESP_DATA` | benchmark response bytes, same packing as BENCH_DATA; a 9-byte NAK fills 5 registers, the last low byte is 0 |
 
 ### 10.3 Handshake (maps to the three events)
 
@@ -303,6 +312,9 @@ A JOB/command is sent with one FC16 write of registers 0..8. A benchmark request
 4. **Timeouts/retries:** if no acceptance in 1 s, write the **same block again with the same REQ_SEQ and id** (up to 3 retries). B sees the same `REQ_SEQ` again, does not run it twice, and leaves ACK/DONE as they are (duplicate prevention). If `REQ_SEQ` is the same but `JOB_ID` differs, B rejects it (`bad_field`).
 5. Next request uses `REQ_SEQ + 1` (wrapping 65535 -> 1). `job_id` still keeps being unique even after the sequence wraps.
 6. Poll rate while waiting: about every 10 ms *(default)*; each read counts as one transaction in the benchmark's transaction count.
+
+**Implemented on B so far:** REQ_TYPE 4 (BENCH) only. Types 1-3 are answered with acceptance *rejected*, `REJECT_REASON` 2 (`bad_type`): production jobs use the TCP link until the production-link choice is made. A wrong `REQ_CRC` gives reason 1, a wrong `BENCH_LEN` reason 3.
+**Gateway side:** before its first request on a new connection, the gateway reads `ACK_SEQ` and `DONE_SEQ` and starts at the next number, so its first `REQ_SEQ` can never equal one B has already answered (B would treat it as a duplicate and leave the old answer in place). The benchmark client is pymodbus 3.17's `ModbusTcpClient` switched to its plain-socket code path (`_run_async = False`): the default path runs an async client on a hidden thread, which would put a thread hand-off inside every measured transaction and does not expose the socket for TCP_NODELAY.
 
 For the benchmark (`REQ_TYPE` 4): B checks the ATR (section 2), writes the echo (or NAK) to `RESP_DATA`/`RESP_LEN`, then sets `ACK_SEQ`, `ACK_STATUS` and finally `DONE_SEQ` last. The gateway reads RESP_LEN + RESP_DATA after `DONE_SEQ == REQ_SEQ`, and measures the time from just before the write to the end of the read that returned the matching response.
 

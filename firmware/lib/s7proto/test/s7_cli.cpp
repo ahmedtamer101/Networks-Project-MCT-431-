@@ -3,7 +3,7 @@
 // "-" stands for empty hex. Output is lowercase hex.
 //   selftest
 //   crc <hex> | atr <test_id> <seq> <len> | check <hex>
-//   nak <test_id> <seq> <status> | nakcheck <hex>
+//   nak <test_id> <seq> <status> | nakcheck <hex> | respond <hex>
 //   slip <hex> | unslip <hex> | len <hex> | unlen <hex>
 #include <stdio.h>
 #include <stdlib.h>
@@ -84,6 +84,12 @@ int main(int argc, char** argv) {
       printf("ok %d %u %u\n", (int)i.status, i.test_id, (unsigned)i.seq);
     else
       printf("bad\n");
+  } else if (!strcmp(cmd, "respond") && argc == 3) {
+    Bytes b = from_hex(argv[2]);
+    uint8_t out[1024];
+    size_t n = atr_respond(b.data(), b.size(), out, sizeof out);
+    print_hex(out, n);
+    printf("\n");
   } else if (!strcmp(cmd, "slip") && argc == 3) {
     Bytes b = from_hex(argv[2]);
     Bytes out(b.size() * 2 + 2);

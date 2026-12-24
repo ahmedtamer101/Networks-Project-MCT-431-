@@ -2114,7 +2114,7 @@
 {"t":101.532124,"wall":"2026-12-24T01:08:06.429","link":"b_serial","dir":"rx","text":"\u0000"}
 {"t":101.611454,"wall":"2026-12-24T01:08:06.509","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":122,"up_ms":123000,"state":"Idle"}}
 {"t":101.927813,"wall":"2026-12-24T01:08:06.825","link":"b_serial","dir":"rx","text":"[535] station_b boot"}
-{"t":102.031172,"wall":"2026-12-24T01:08:06.928","link":"b_serial","dir":"rx","text":"[637] Joining Wi-Fi '<redacted>' ..."}
+{"t":102.031172,"wall":"2026-12-24T01:08:06.928","link":"b_serial","dir":"rx","text":"[637] Joining Wi-Fi '<hidden>' ..."}
 {"t":102.474881,"wall":"2026-12-24T01:08:07.372","link":"gw","dir":"info","text":"Fault   produced=140 inspected=134 PASS=115 FAIL=19 queue=5/16 A_hb=863ms B_hb=Nonems"}
 {"t":102.615541,"wall":"2026-12-24T01:08:07.513","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":123,"up_ms":124000,"state":"Idle"}}
 {"t":103.540954,"wall":"2026-12-24T01:08:08.438","link":"b_serial","dir":"rx","text":"[2146] Wi-Fi OK. IP=192.168.137.59 RSSI=-24 dBm"}

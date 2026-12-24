@@ -47,4 +47,9 @@ size_t atr_nak_encode(uint8_t* out, size_t cap, uint16_t test_id, uint32_t seq,
                       AtrStatus status);
 bool atr_nak_decode(const uint8_t* frame, size_t len, AtrInfo* info);
 
+// Benchmark responder (what ESP32 A and B do with every request): a good record is
+// copied back unchanged (echo); anything else gets a 9-byte NAK with the status.
+// Returns bytes written to out, or 0 if cap is too small.
+size_t atr_respond(const uint8_t* in, size_t len, uint8_t* out, size_t cap);
+
 }  // namespace s7

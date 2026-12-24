@@ -18,6 +18,11 @@
   section.wide { grid-column:1 / -1; }
   h2 { margin:0 0 12px; font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
   label { display:block; margin-bottom:10px; font-size:13px; color:var(--mute); }
+  select, input[type=text] { display:block; width:100%; margin-top:3px; padding:7px 8px; font-size:15px; border:1px solid var(--line); border-radius:5px; background:#fff; }
+  table.hist { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  table.hist th, table.hist td { text-align:right; padding:4px 6px; border-bottom:1px solid var(--bg); }
+  table.hist th:first-child, table.hist td:first-child { text-align:left; }
+  .hidden { display:none !important; }
   input[type=number] { display:block; width:100%; margin-top:3px; padding:7px 8px; font-size:15px; border:1px solid var(--line); border-radius:5px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
   .modes { display:flex; gap:16px; margin-bottom:12px; }
@@ -60,8 +65,9 @@
       <label><input type="radio" name="mode" value="production" checked> Production</label>
       <label><input type="radio" name="mode" value="benchmark"> Benchmarking</label>
     </div>
-    <p class="note" id="modenote">Mode can only be changed while Idle. Benchmarking is a placeholder for now.</p>
+    <p class="note" id="modenote">Mode can only be changed while Idle (and while no benchmark runs).</p>
 
+    <div id="prod-panel">
     <h2 style="margin-top:18px">Batch settings</h2>
     <div class="grid2">
       <label>Batch size (parts)<input type="number" id="target" min="1" max="65535" value="20"></label>
@@ -77,6 +83,39 @@
       <button id="b-pause">Pause</button>
       <button id="b-resume">Resume</button>
       <button id="b-stop" class="danger">Stop</button>
+    </div>
+    </div>
+
+    <div id="bench-panel" class="hidden">
+    <h2 style="margin-top:18px">Benchmark: one run</h2>
+    <div class="grid2">
+      <label>Protocol<select id="bp-protocol">
+        <option value="serial">USB serial (A, SLIP)</option><option value="tcp">TCP (B:5001)</option>
+        <option value="udp">UDP (B:5002)</option><option value="mqtt_qos0">MQTT QoS 0</option>
+        <option value="mqtt_qos1">MQTT QoS 1</option><option value="modbus">Modbus TCP (B:502)</option></select></label>
+      <label>Payload (bytes)<select id="bp-size"><option>16</option><option selected>64</option><option>128</option></select></label>
+      <label>Requested rate (msg/s)<input type="number" id="bp-rate" min="1" max="200" value="10"></label>
+      <label>Messages<input type="number" id="bp-count" min="1" max="10000" value="500"></label>
+      <label>Controlled fault<select id="bp-fault"><option value="none">none (normal run)</option>
+        <option value="omit">omit</option><option value="duplicate">duplicate</option>
+        <option value="corrupt">corrupt after CRC</option><option value="disconnect">disconnect + reconnect</option></select></label>
+    </div>
+    <div class="btns"><button id="bb-run" class="primary">Run one</button></div>
+
+    <h2 style="margin-top:18px">Benchmark: whole matrix (resumable)</h2>
+    <div class="grid2">
+      <label>Plan<select id="bm-preset">
+        <option value="normal">full matrix: 6 protocols x 3 sizes x 2 rates x 3 reps (108 runs x 500)</option>
+        <option value="fault">controlled faults: 6 protocols x 4 faults (24 runs x 500)</option>
+        <option value="smoke">smoke test: 6 protocols x 20 messages</option>
+        <option value="smoke_fault">smoke test of the faults: 24 runs x 20 messages</option></select></label>
+      <label>Campaign name (folder)<input type="text" id="bm-campaign" value="matrix_main" maxlength="40"></label>
+    </div>
+    <p class="note">Start the same campaign name again to resume: finished runs are skipped. Results: results/bench/&lt;name&gt;/.</p>
+    <div class="btns">
+      <button id="bb-matrix" class="primary">Start / resume</button>
+      <button id="bb-stop" class="danger">Stop benchmark</button>
+    </div>
     </div>
     <div id="msg"></div>
   </section>
@@ -100,7 +139,18 @@
     <div class="row"><span><span class="dot" id="b-dot"></span>Station B (inspection)</span><span id="b-t">-</span></div>
   </section>
 
-  <section class="wide">
+  <section class="wide hidden" id="bench-live">
+    <h2>Benchmark</h2>
+    <div class="row"><span id="bl-state">idle</span><span id="bl-campaign"></span></div>
+    <div class="row"><span id="bl-run">-</span><span id="bl-counts"></span></div>
+    <div class="bar"><i id="bl-bar"></i></div>
+    <p class="note" id="bl-msg"></p>
+    <table class="hist"><thead><tr><th>finished run</th><th>ok / sent</th><th>missing</th><th>corrupted</th>
+      <th>dup</th><th>late</th><th>RTT median ms</th><th>RTT p95 ms</th><th>achieved msg/s</th><th>recovery s</th></tr></thead>
+      <tbody id="bl-hist"></tbody></table>
+  </section>
+
+  <section class="wide" id="prod-events">
     <h2>Recent results</h2>
     <ul id="events"></ul>
   </section>
@@ -137,8 +187,43 @@ function render(s) {
   $("b-pause").disabled = s.state !== "Running";
   $("b-resume").disabled = s.state !== "Paused";
   $("b-stop").disabled = idle;
-  document.querySelectorAll("input[name=mode]").forEach(r => { r.disabled = !idle; r.checked = (r.value === s.mode); });
-  document.querySelectorAll("section input[type=number]").forEach(i => { i.disabled = !idle; });
+  const bench = s.mode === "benchmark", b = s.bench, brun = !!(b && b.state !== "idle");
+  document.querySelectorAll("input[name=mode]").forEach(r => { r.disabled = !idle || brun; r.checked = (r.value === s.mode); });
+  document.querySelectorAll("#prod-panel input[type=number]").forEach(i => { i.disabled = !idle; });
+  $("prod-panel").classList.toggle("hidden", bench);
+  $("bench-panel").classList.toggle("hidden", !bench);
+  $("bench-live").classList.toggle("hidden", !bench);
+  $("prod-events").classList.toggle("hidden", bench);
+  if (bench) renderBench(b, idle);
+}
+
+function fmt(x) { return x === null || x === undefined ? "-" : x; }
+
+function renderBench(b, idle) {
+  document.querySelectorAll("#bench-panel input, #bench-panel select").forEach(i => { i.disabled = !b || b.state !== "idle"; });
+  $("bb-run").disabled = $("bb-matrix").disabled = !b || b.state !== "idle" || !idle;
+  $("bb-stop").disabled = !b || b.state !== "running";
+  if (!b) { $("bl-state").textContent = "benchmark not available (gateway started with --no-devices)"; return; }
+  $("bl-state").textContent = "benchmark: " + b.state;
+  $("bl-campaign").textContent = b.campaign ? "campaign " + b.campaign : "";
+  $("bl-msg").textContent = b.message || "";
+  const p = b.progress;
+  if (p) {
+    const c = p.counts || {};
+    $("bl-run").textContent = "run " + p.index + " / " + p.total + ": " + p.key;
+    $("bl-counts").textContent = p.sent + " / " + p.count + " sent, ok " + fmt(c.ok) + ", missing " + fmt(c.missing) +
+      ", corrupted " + fmt(c.corrupted) + (p.last_rtt_ms !== null ? ", last RTT " + p.last_rtt_ms.toFixed(2) + " ms" : "");
+    $("bl-bar").style.width = (100 * p.sent / p.count) + "%";
+  }
+  const tb = $("bl-hist"); tb.innerHTML = "";
+  for (const h of b.history) {
+    const tr = document.createElement("tr");
+    for (const v of [h.key, h.ok + " / " + h.n, h.missing, h.corrupted, h.duplicate, h.late, h.rtt_median_ms,
+                     h.rtt_p95_ms, h.achieved_rate_msg_s, h.recovery_mean_s]) {
+      const td = document.createElement("td"); td.textContent = fmt(v); tr.append(td);
+    }
+    tb.append(tr);
+  }
 }
 
 function addEvent(e) {
@@ -172,6 +257,10 @@ $("b-start").onclick = () => {
 $("b-pause").onclick = () => send("pause");
 $("b-resume").onclick = () => send("resume");
 $("b-stop").onclick = () => send("stop");
+$("bb-run").onclick = () => send("bench_run", { protocol: $("bp-protocol").value, payload_len: Number($("bp-size").value),
+  rate: num("bp-rate"), count: num("bp-count"), fault: $("bp-fault").value });
+$("bb-matrix").onclick = () => send("bench_matrix", { preset: $("bm-preset").value, campaign: $("bm-campaign").value.trim() });
+$("bb-stop").onclick = () => send("bench_stop");
 document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => send("set_mode", { mode: r.value }));
 
 function connect() {

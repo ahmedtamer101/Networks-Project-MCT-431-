@@ -67,14 +67,14 @@ If the ports changed, check `pio device list`. If `station-b.local` does not res
   3. Not loading? On the laptop run `Test-NetConnection 192.168.137.1 -Port 8080`. `TcpTestSucceeded : True` = network and firewall are fine (then check the gateway window). `False` = firewall rule missing, hotspot Off, or the laptop is not on the hotspot.
   4. The top right of the page says `live` when the WebSocket works.
 
-Using the page: type batch size, cycle time, inspection time, **N and K** (left empty on purpose: the examiner gives them), press **Start**. Status updates by itself. In Fault the page shows the reason; **Stop** acknowledges it. Mode can only change while Idle. **Benchmarking is a placeholder**: Start is refused in that mode until the next phase.
+Using the page: type batch size, cycle time, inspection time, **N and K** (left empty on purpose: the examiner gives them), press **Start**. Status updates by itself. In Fault the page shows the reason; **Stop** acknowledges it. Mode can only change while Idle and while no benchmark runs. In **Benchmarking** mode the batch form is replaced by the benchmark panel (one run, or a whole resumable matrix) and a live benchmark table; production Start is refused in that mode. See `docs/benchmark.md`.
 
 ## Tests
 ### A. Security test (needs the broker and the gateway running; devices not needed)
 ```
 python bench\mqtt_operator_test.py
 ```
-20 steps: bad password, no login, forbidden topics (layer 1), wrong token, no token, broken JSON, N out of range, wrong type, missing field, unknown action, pause while Idle, repeated `cmd_id`, benchmark placeholder (layer 2). Expected last line: `20/20 checks passed.`
+20 steps: bad password, no login, forbidden topics (layer 1), wrong token, no token, broken JSON, N out of range, wrong type, missing field, unknown action, pause while Idle, repeated `cmd_id`, start refused in benchmark mode (layer 2). Expected last line: `20/20 checks passed.`
 Evidence saved by the test and the server (each run has a time stamp):
 - `results/logs/<time>_mqtt_operator_test.json` (what each step expected and saw; no passwords)
 - `results/logs/<time>_mosquitto_excerpt.log` (the broker's refusals during the test)
@@ -109,5 +109,6 @@ Everything below ran once, with the page driven by hand. Files are in `results/l
 
 What the page tests do **not** prove: nobody recorded the browser screen, so what the page looked like is not in the evidence; only what the gateway received and did is.
 
-### Known issue: junk bytes when the USB serial port is opened
+### Fixed (2026-12-24, see `docs/benchmark.md`): junk bytes when the USB serial port is opened
+The gateway now throws away what the port holds right after opening (plus anything arriving in the first 0.1 s) and logs how many bytes that was (`port_open` event, `discarded_bytes`). Junk that still arrives is logged as a **count**: at most one `junk` line per second with the number of pieces, the reasons and one sample, instead of one line per piece. The original description, kept for the record:
 Both gateway starts today (and the committed pause test `20261224_011111_prod_pause.jsonl`) logged thousands of `serial junk` records within the first 0.57 s after COM6 opened: 6,151 copies of the 17 bytes `,"state":"Idle"}` and 49 copies of the first 32 bytes of A's heartbeat, 6,200 records in all, before any real heartbeat arrived. That is about 100 KB in half a second, which a 115200-baud line cannot carry (about 11 KB/s), so it is not data from A. A plain read of the same port (A sends one clean 81-byte heartbeat per second) showed no junk, and 8 later opens of the gateway's serial code showed none either. So it happens only sometimes. Likely cause (not proven): the Windows driver of the CP210x USB bridge returns stale buffer contents right after the port opens. Effect: none on results. Every piece failed the JSON check, was counted as junk and never trusted. Side effect: it makes the gateway log about 90% junk. Not fixed yet.
