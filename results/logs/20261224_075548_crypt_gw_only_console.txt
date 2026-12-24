@@ -1,0 +1,25 @@
+[   0.014] log file: ../results/logs/20261224_075548_crypt_gw_only_gateway.jsonl
+[   0.031] production link to B: ENCRYPTED (AES-128-GCM)
+[   0.032] waiting for A (serial) and B (Wi-Fi TCP) heartbeats ...
+[   0.301] A connected (heartbeat OK)
+[   1.039] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=813ms B_hb=Nonems
+[   2.044] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=819ms B_hb=Nonems
+[   3.005] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   3.058] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=833ms B_hb=Nonems
+[   3.880] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   4.062] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=837ms B_hb=Nonems
+[   4.644] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   5.079] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=853ms B_hb=Nonems
+[   5.388] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   6.090] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=864ms B_hb=Nonems
+[   6.136] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   6.925] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   7.099] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=874ms B_hb=Nonems
+[   7.698] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   8.108] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=883ms B_hb=Nonems
+[   8.476] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[   9.119] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=894ms B_hb=Nonems
+[   9.265] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[  10.035] B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting
+[  10.122] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=896ms B_hb=Nonems
+[  11.130] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=905ms B_hb=Nonems

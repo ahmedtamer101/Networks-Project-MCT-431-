@@ -1,8 +1,7 @@
-# UNTESTED bonus work (branch `bonus-untested`)
+# Bonus work: encryption (tested), safe idle (UNTESTED)
 
-> **UNTESTED.** Nothing in this folder or in the code it describes has been built, flashed or run on the boards.
-> There are no measurements. Do **not** present any of it as a working feature in the Milestone 2 report.
-> This branch must not be merged into `master` until each item has been tested and its test record filled in.
+> **Safe idle + deep sleep are UNTESTED:** never built or run with them switched on. Do **not** present them as a
+> working feature. **Encryption** was tested on 2026-12-24, see [its test record](encryption.md#4-test-record-2026-12-24).
 
 | Item | What it is | Code | Default |
 |---|---|---|---|
@@ -18,9 +17,10 @@ With every switch off, station B and the gateway do exactly what `master` does.
 | Step | Safe idle | Encryption |
 |---|---|---|
 | Code written | yes | yes |
-| Firmware compiled | **no** | **no** |
-| Python unit tests run | n/a | **no** (written, not run) |
-| Flashed and run on the boards | **no** | **no** |
-| Test record filled in | **no** | **no** |
+| Firmware compiled with the feature on | **no** | yes |
+| Python unit tests run | n/a | yes |
+| Flashed and run on the boards with the feature on | **no** | yes |
+| Test record filled in | **no** | yes (latency not measured) |
 
-Not done on purpose: other sessions were using the boards, the COM ports, the broker and the PC for timing runs.
+The safe idle code was merged together with encryption, switched off (`SAFE_IDLE_ENABLE=0`,
+`SAFE_IDLE_DEEP_SLEEP=0`), so it is compiled out.

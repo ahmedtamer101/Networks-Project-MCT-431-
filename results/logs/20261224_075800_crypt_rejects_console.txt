@@ -1,0 +1,12 @@
+[   0.011] log file: ../results/logs/20261224_075800_crypt_rejects_gateway.jsonl
+[   0.013] waiting for A (serial) and B (Wi-Fi TCP) heartbeats ...
+[   0.533] A connected (heartbeat OK)
+[   1.024] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=630ms B_hb=Nonems
+[   2.032] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=638ms B_hb=Nonems
+[   3.046] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=652ms B_hb=Nonems
+[   4.056] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=662ms B_hb=Nonems
+[   5.068] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=674ms B_hb=Nonems
+[   6.073] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=679ms B_hb=Nonems
+[   7.088] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=694ms B_hb=Nonems
+[   8.095] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=701ms B_hb=Nonems
+[   9.102] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=707ms B_hb=Nonems
