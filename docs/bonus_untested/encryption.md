@@ -73,12 +73,13 @@ Setup: station B over USB flashing (COM5), station A on COM6, Windows hotspot, g
 | 6 | Wrong key in B | **pass**: `crypto_fail` "authentication failed" (5 times in the loop), 0 heartbeats accepted, 0 jobs sent | `20261224_075943_crypt_wrongkey*` |
 | 6b | Peer with a wrong key, and plaintext after the hello, sent to B (`bench/crypto_reject_test.py`) | **pass**: B closed both connections, no rule applied | `20261224_075800_crypt_rejects*` |
 | 8 | After the merge: B built from `master` (`2d77f58`) with encryption on, gateway from `master` with `--encrypt-b` | **pass**: 17 PASS, 3 FAIL (parts 4, 11, 18), `VERIFY: OK`; capture 0 readable JSON, 0 marker words | `20261224_080324_crypt_on_master*` |
+| 9 | Dashboard: `python -m s7gw.server --encrypt-b` (broker running), batch started with `POST /api/start`, results read from the WebSocket | **pass**: 17 PASS, 3 FAIL (parts 4, 11, 18), 20 part results pushed; log `VERIFY: OK` (N and K added to a copy of the log, the server does not write them in its header); capture 0 readable JSON | `20261224_080613_*`, `20261224_080610_crypt_dashboard.pcapng` |
 | 7 | Latency with and without encryption | **not run**. No number is claimed | |
 
 **Fault found while testing:** with `PROD_ENCRYPT=1` the firmware did not compile: `mbedtls/gcm.h` is private in
 the installed mbedTLS 4. `prodcrypt.cpp` now uses the PSA Crypto API (same AES-128-GCM, same wire format).
 
-Not tested: the dashboard server (`python -m s7gw.server --encrypt-b`; all runs above used `python -m s7gw`), replayed or reordered frames on the real board (only in the Python unit tests), a long run,
+Not tested: Benchmarking mode or MQTT commands on the dashboard with encryption on, replayed or reordered frames on the real board (only in the Python unit tests), a long run,
 encryption together with a benchmark run or an OTA update.
 
 ## 5. Known limits
