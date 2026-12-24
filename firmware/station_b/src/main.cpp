@@ -1,6 +1,6 @@
 // station_b - Inspection station (ESP32 B).
-// Bonus, both OFF by default (include/bonus_config.h): safe idle / deep sleep (SAFE_IDLE_ENABLE,
-// UNTESTED) and encryption of this link (PROD_ENCRYPT). Docs: docs/bonus_untested/
+// Bonus (include/bonus_config.h, platformio.ini): safe idle (SAFE_IDLE_ENABLE) / deep sleep
+// (untested, off) and encryption of this link (PROD_ENCRYPT). Docs: docs/bonus_untested/
 // Talks to the gateway over Wi-Fi, TCP port 5000, length-prefixed JSON (docs/messages.md 4, 5).
 // B is the ONLY place where the verdict is computed (Req. III):
 //     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
@@ -55,7 +55,7 @@ struct JobRec {
   uint32_t partId = 0;
   bool fail = false;
   uint32_t N = 0, K = 0;
-  bool aborted = false;  // UNTESTED (safe idle): stopped before its verdict; never inspected again
+  bool aborted = false;  // safe idle: stopped before its verdict; never inspected again
 };
 static s7::IdTable<CmdRec, 32> seenCmds;
 static s7::IdTable<JobRec, 32> seenJobs;
@@ -146,7 +146,7 @@ static void sendHb() {
   d["dev"] = DEV;
   d["seq"] = hbSeq++;
   d["up_ms"] = (uint32_t)millis();
-#if SAFE_IDLE_ENABLE  // UNTESTED: the gateway stores B's state but does not act on it
+#if SAFE_IDLE_ENABLE  // the gateway stores B's state but does not act on it
   d["state"] = safeidle::active() ? "SafeIdle" : (busy ? "Running" : "Idle");
   if (safeidle::active()) d["safe_idle"] = safeidle::causeName(safeidle::cause());
 #else
@@ -171,7 +171,7 @@ static void handleSetRule(JsonDocument& doc) {
   if (!getU32(doc["cmd_id"], cmd)) return sendAck("cmd_id", 0, false, false, "bad_field", false);
   if (!getU32(doc["N"], n) || !getU32(doc["K"], k)) return sendAck("cmd_id", cmd, true, false, "bad_field", false);
   CmdRec* seen = seenCmds.find(cmd);
-#if SAFE_IDLE_ENABLE  // UNTESTED: an OLD set_rule cannot re-arm B, and B must not say "applied" for it
+#if SAFE_IDLE_ENABLE  // an OLD set_rule cannot re-arm B, and B must not say "applied" for it
   if (seen && safeidle::active()) return sendAck("cmd_id", cmd, true, false, "safe_idle", true);
 #endif
   if (seen) {  // same id again: do NOT execute again, repeat the answers
@@ -185,7 +185,7 @@ static void handleSetRule(JsonDocument& doc) {
   ruleN = n; ruleK = k; ruleSet = true;                // applied live
   logf("RULE applied N=%lu K=%lu", (unsigned long)n, (unsigned long)k);
 #if SAFE_IDLE_ENABLE
-  safeidle::leave("new set_rule applied");  // UNTESTED: the only way out of safe idle
+  safeidle::leave("new set_rule applied");  // the only way out of safe idle
 #endif
   sendDone(cmd, "applied");                            // completion
 }
@@ -214,14 +214,14 @@ static void handleJob(JsonDocument& doc) {
   if (!getU32(doc["part_id"], part)) return sendAck("job_id", job, true, false, "bad_field", false);
   JobRec* seen = seenJobs.find(job);
   if (seen) {  // duplicate: never inspect twice. Repeat ack, and the result if we already have it.
-    if (seen->aborted) return sendAck("job_id", job, true, false, "aborted", true);  // UNTESTED (safe idle)
+    if (seen->aborted) return sendAck("job_id", job, true, false, "aborted", true);  // safe idle
     sendAck("job_id", job, true, true, nullptr, true);
     if (seen->finished) sendResult(job, *seen);
     return;
   }
   if (part < 1) return sendAck("job_id", job, true, false, "out_of_range", false);
 #if SAFE_IDLE_ENABLE
-  if (safeidle::active()) return sendAck("job_id", job, true, false, "safe_idle", false);  // UNTESTED
+  if (safeidle::active()) return sendAck("job_id", job, true, false, "safe_idle", false);
 #endif
   if (!ruleSet) return sendAck("job_id", job, true, false, "no_rule", false);
   if (busy) return sendAck("job_id", job, true, false, "busy", false);
@@ -241,7 +241,7 @@ static void handleMessage(const uint8_t* data, size_t n) {
   if (deserializeJson(doc, (const char*)data, n)) return sendAck("", 0, false, false, "bad_json", false);
   if (!doc.is<JsonObject>() || doc["v"] != 1) return sendAck("", 0, false, false, "bad_field", false);
   const char* type = doc["type"] | "";
-#if SAFE_IDLE_ENABLE  // UNTESTED: real work from the gateway resets the inactivity timer
+#if SAFE_IDLE_ENABLE  // real work from the gateway resets the inactivity timer
   if (!strcmp(type, "set_rule") || !strcmp(type, "set_inspect_ms") || !strcmp(type, "job")) safeidle::noteActivity();
 #endif
   if (!strcmp(type, "set_rule")) handleSetRule(doc);
@@ -299,7 +299,7 @@ static void onFrame(const uint8_t* data, size_t n) {
 }
 
 #if SAFE_IDLE_ENABLE
-// UNTESTED. The safe actions: stop the job being inspected (it will never get a verdict) and forget
+// The safe actions: stop the job being inspected (it will never get a verdict) and forget
 // N and K, so nothing runs on an old rule. Only a NEW set_rule (new cmd_id) makes B work again.
 static void enterSafeIdle() {
   if (busy) {
@@ -413,7 +413,7 @@ void loop() {
     }
   }
 
-#if SAFE_IDLE_ENABLE  // UNTESTED
+#if SAFE_IDLE_ENABLE
   bool linkUp = WiFi.status() == WL_CONNECTED && client && client.connected();
 #if PROD_ENCRYPT
   linkUp = linkUp && prodcrypt::ready();
