@@ -1,0 +1,22 @@
+{"t":0.000176,"wall":"2026-12-24T06:14:58.910","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_061458_bench_cap_mqtt_q1.jsonl"}
+{"t":0.119548,"wall":"2026-12-24T06:14:59.029","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.914293,"wall":"2026-12-24T06:14:59.824","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14525,"up_ms":14526132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.914648,"wall":"2026-12-24T06:15:00.824","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14526,"up_ms":14527132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.91423,"wall":"2026-12-24T06:15:01.824","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14527,"up_ms":14528132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.7626,"wall":"2026-12-24T06:15:02.672","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.915024,"wall":"2026-12-24T06:15:02.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14528,"up_ms":14529132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.798126,"wall":"2026-12-24T06:15:03.708","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4905,"up_ms":14468724,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":4.798489,"wall":"2026-12-24T06:15:03.708","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -27 dBm"}
+{"t":4.902841,"wall":"2026-12-24T06:15:03.812","link":"gw","dir":"info","text":"BENCH campaign 'cap_mqtt_q1': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q1"}
+{"t":4.914766,"wall":"2026-12-24T06:15:03.824","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14529,"up_ms":14530132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.923795,"wall":"2026-12-24T06:15:03.833","link":"bench","dir":"evt","event":"run_start","run_key":"normal_mqtt_qos1_p64_r10_rep1","test_id":214,"campaign":"cap_mqtt_q1"}
+{"t":4.923921,"wall":"2026-12-24T06:15:03.833","link":"gw","dir":"info","text":"BENCH run 1/1 normal_mqtt_qos1_p64_r10_rep1 (test_id 214) ..."}
+{"t":5.807253,"wall":"2026-12-24T06:15:04.717","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4906,"up_ms":14469724,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}}
+{"t":5.915162,"wall":"2026-12-24T06:15:04.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14530,"up_ms":14531132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.792368,"wall":"2026-12-24T06:15:05.702","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4907,"up_ms":14470725,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}}
+{"t":6.914579,"wall":"2026-12-24T06:15:05.824","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14531,"up_ms":14532132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.692156,"wall":"2026-12-24T06:15:06.602","link":"bench","dir":"evt","event":"run_done","run_key":"normal_mqtt_qos1_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q1\\runs\\normal_mqtt_qos1_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":19.244,"achieved_rate_msg_s":10.002}
+{"t":7.692291,"wall":"2026-12-24T06:15:06.602","link":"gw","dir":"info","text":"BENCH done normal_mqtt_qos1_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 19.244 ms p95 48.927 ms, achieved 10.002 msg/s"}
+{"t":7.804248,"wall":"2026-12-24T06:15:06.714","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4908,"up_ms":14471725,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}}
+{"t":7.863567,"wall":"2026-12-24T06:15:06.773","link":"gw","dir":"info","text":"campaign 'cap_mqtt_q1': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q1\\summary.csv"}
+{"t":7.86382,"wall":"2026-12-24T06:15:06.773","link":"tcp","dir":"evt","event":"disconnected"}

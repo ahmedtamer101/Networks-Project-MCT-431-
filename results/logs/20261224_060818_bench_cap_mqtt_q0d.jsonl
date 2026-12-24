@@ -1,0 +1,21 @@
+{"t":0.000246,"wall":"2026-12-24T06:08:18.895","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_060818_bench_cap_mqtt_q0d.jsonl"}
+{"t":0.118564,"wall":"2026-12-24T06:08:19.013","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.924572,"wall":"2026-12-24T06:08:19.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14125,"up_ms":14126132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.924551,"wall":"2026-12-24T06:08:20.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14126,"up_ms":14127132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.924559,"wall":"2026-12-24T06:08:21.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14127,"up_ms":14128132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.798416,"wall":"2026-12-24T06:08:22.693","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.924426,"wall":"2026-12-24T06:08:22.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14128,"up_ms":14129132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.823652,"wall":"2026-12-24T06:08:23.719","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4902,"up_ms":14068744,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":4.913745,"wall":"2026-12-24T06:08:23.809","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -26 dBm"}
+{"t":4.924582,"wall":"2026-12-24T06:08:23.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14129,"up_ms":14130132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.980804,"wall":"2026-12-24T06:08:23.876","link":"gw","dir":"info","text":"BENCH campaign 'cap_mqtt_q0d': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q0d"}
+{"t":4.995913,"wall":"2026-12-24T06:08:23.891","link":"bench","dir":"evt","event":"run_start","run_key":"normal_mqtt_qos0_p64_r10_rep1","test_id":213,"campaign":"cap_mqtt_q0d"}
+{"t":4.996021,"wall":"2026-12-24T06:08:23.891","link":"gw","dir":"info","text":"BENCH run 1/1 normal_mqtt_qos0_p64_r10_rep1 (test_id 213) ..."}
+{"t":5.828211,"wall":"2026-12-24T06:08:24.723","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4903,"up_ms":14069744,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}}
+{"t":5.924393,"wall":"2026-12-24T06:08:24.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14130,"up_ms":14131132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.827805,"wall":"2026-12-24T06:08:25.723","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4904,"up_ms":14070745,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":6.924517,"wall":"2026-12-24T06:08:25.819","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14131,"up_ms":14132132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.691074,"wall":"2026-12-24T06:08:26.586","link":"bench","dir":"evt","event":"run_done","run_key":"normal_mqtt_qos0_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q0d\\runs\\normal_mqtt_qos0_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":17.353,"achieved_rate_msg_s":10.0}
+{"t":7.691242,"wall":"2026-12-24T06:08:26.586","link":"gw","dir":"info","text":"BENCH done normal_mqtt_qos0_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 17.353 ms p95 20.755 ms, achieved 10.0 msg/s"}
+{"t":7.768711,"wall":"2026-12-24T06:08:26.664","link":"gw","dir":"info","text":"campaign 'cap_mqtt_q0d': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_mqtt_q0d\\summary.csv"}
+{"t":7.768865,"wall":"2026-12-24T06:08:26.664","link":"tcp","dir":"evt","event":"disconnected"}

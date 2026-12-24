@@ -1,0 +1,23 @@
+{"t":0.00022,"wall":"2026-12-24T05:36:07.607","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_053607_bench_cap_tcp5.jsonl"}
+{"t":0.116411,"wall":"2026-12-24T05:36:07.724","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.190979,"wall":"2026-12-24T05:36:07.798","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12193,"up_ms":12194132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.189704,"wall":"2026-12-24T05:36:08.797","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12194,"up_ms":12195132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.189766,"wall":"2026-12-24T05:36:09.797","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12195,"up_ms":12196132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.190595,"wall":"2026-12-24T05:36:10.798","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12196,"up_ms":12197132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.784826,"wall":"2026-12-24T05:36:11.392","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":4.19051,"wall":"2026-12-24T05:36:11.798","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12197,"up_ms":12198132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.817942,"wall":"2026-12-24T05:36:12.425","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4886,"up_ms":12137434,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":4.89675,"wall":"2026-12-24T05:36:12.504","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -27 dBm"}
+{"t":4.970981,"wall":"2026-12-24T05:36:12.578","link":"gw","dir":"info","text":"BENCH campaign 'cap_tcp5': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_tcp5"}
+{"t":5.007165,"wall":"2026-12-24T05:36:12.614","link":"bench","dir":"evt","event":"run_start","run_key":"normal_tcp_p64_r10_rep1","test_id":208,"campaign":"cap_tcp5"}
+{"t":5.007346,"wall":"2026-12-24T05:36:12.615","link":"gw","dir":"info","text":"BENCH run 1/1 normal_tcp_p64_r10_rep1 (test_id 208) ..."}
+{"t":5.189949,"wall":"2026-12-24T05:36:12.797","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12198,"up_ms":12199132,"state":"Idle","fw":"75c16fa"}}
+{"t":5.808443,"wall":"2026-12-24T05:36:13.416","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4887,"up_ms":12138435,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":6.18989,"wall":"2026-12-24T05:36:13.797","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12199,"up_ms":12200132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.80878,"wall":"2026-12-24T05:36:14.416","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4888,"up_ms":12139435,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":7.190223,"wall":"2026-12-24T05:36:14.797","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12200,"up_ms":12201132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.784965,"wall":"2026-12-24T05:36:15.392","link":"bench","dir":"evt","event":"run_done","run_key":"normal_tcp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_tcp5\\runs\\normal_tcp_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":11.374,"achieved_rate_msg_s":10.0}
+{"t":7.785874,"wall":"2026-12-24T05:36:15.393","link":"gw","dir":"info","text":"BENCH done normal_tcp_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 11.374 ms p95 24.136 ms, achieved 10.0 msg/s"}
+{"t":7.81166,"wall":"2026-12-24T05:36:15.419","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4889,"up_ms":12140436,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-20}}
+{"t":7.934798,"wall":"2026-12-24T05:36:15.542","link":"gw","dir":"info","text":"campaign 'cap_tcp5': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_tcp5\\summary.csv"}
+{"t":7.935091,"wall":"2026-12-24T05:36:15.542","link":"tcp","dir":"evt","event":"disconnected"}

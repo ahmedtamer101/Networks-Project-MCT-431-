@@ -78,6 +78,10 @@ async def main():
         m = sec["mqtt"]
         mqtt = {"host": m.get("host", "127.0.0.1"), "port": m["port"], "user": "gateway",
                 "password": m["users"]["gateway"]}
+        # For Wireshark captures only: log in as a throwaway test user, so the real password
+        # never appears in a capture (MQTT sends it in clear text). See docs/wireshark_captures.md.
+        if os.environ.get("S7_MQTT_USER") and os.environ.get("S7_MQTT_PASS"):
+            mqtt["user"], mqtt["password"] = os.environ["S7_MQTT_USER"], os.environ["S7_MQTT_PASS"]
     env = BenchEnv(root, log, serial_link, a.b_host, mqtt, gw.a, gw.b, a.modbus_poll_ms)
     campaign = Campaign(env, a.campaign, plan)
 

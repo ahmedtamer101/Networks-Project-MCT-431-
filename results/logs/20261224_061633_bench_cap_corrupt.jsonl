@@ -1,0 +1,20 @@
+{"t":0.000189,"wall":"2026-12-24T06:16:33.909","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_061633_bench_cap_corrupt.jsonl"}
+{"t":0.11264,"wall":"2026-12-24T06:16:34.022","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.916313,"wall":"2026-12-24T06:16:34.826","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14620,"up_ms":14621132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.916137,"wall":"2026-12-24T06:16:35.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14621,"up_ms":14622132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.915784,"wall":"2026-12-24T06:16:36.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14622,"up_ms":14623132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.918269,"wall":"2026-12-24T06:16:36.828","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.915881,"wall":"2026-12-24T06:16:37.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14623,"up_ms":14624132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.944883,"wall":"2026-12-24T06:16:37.854","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4912,"up_ms":14562882,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":4.023899,"wall":"2026-12-24T06:16:37.933","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -27 dBm"}
+{"t":4.06875,"wall":"2026-12-24T06:16:37.978","link":"gw","dir":"info","text":"BENCH campaign 'cap_corrupt': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_corrupt"}
+{"t":4.084081,"wall":"2026-12-24T06:16:37.993","link":"bench","dir":"evt","event":"run_start","run_key":"fault-corrupt_tcp_p64_r10_rep1","test_id":216,"campaign":"cap_corrupt"}
+{"t":4.084176,"wall":"2026-12-24T06:16:37.993","link":"gw","dir":"info","text":"BENCH run 1/1 fault-corrupt_tcp_p64_r10_rep1 (test_id 216) ..."}
+{"t":4.9161,"wall":"2026-12-24T06:16:38.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14624,"up_ms":14625132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.952711,"wall":"2026-12-24T06:16:38.862","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4913,"up_ms":14563883,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-19}}
+{"t":5.916156,"wall":"2026-12-24T06:16:39.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14625,"up_ms":14626132,"state":"Idle","fw":"75c16fa"}}
+{"t":5.953091,"wall":"2026-12-24T06:16:39.862","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4914,"up_ms":14564883,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":6.754172,"wall":"2026-12-24T06:16:40.663","link":"bench","dir":"evt","event":"run_done","run_key":"fault-corrupt_tcp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_corrupt\\runs\\fault-corrupt_tcp_p64_r10_rep1.csv","n_ok":17,"n_missing":0,"n_corrupted":3,"n_duplicate":0,"rtt_median_ms":12.106,"achieved_rate_msg_s":10.0}
+{"t":6.754281,"wall":"2026-12-24T06:16:40.664","link":"gw","dir":"info","text":"BENCH done fault-corrupt_tcp_p64_r10_rep1: ok 17/20, missing 0, corrupted 3, dup 0, late 0, RTT median 12.106 ms p95 24.028 ms, achieved 10.0 msg/s"}
+{"t":6.86571,"wall":"2026-12-24T06:16:40.775","link":"gw","dir":"info","text":"campaign 'cap_corrupt': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_corrupt\\summary.csv"}
+{"t":6.86596,"wall":"2026-12-24T06:16:40.775","link":"tcp","dir":"evt","event":"disconnected"}

@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_udp_p64_r10_rep1
+# campaign: cap_udp
+# protocol: udp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 209
+# date_start: 2026-12-24T05:43:39
+# date_end: 2026-12-24T05:43:42
+# gw_commit: 75ce732
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -25
+# b_rssi_dbm_end: -25
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5002}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 11.45
+# rtt_p95_ms: 18.115
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.02007,0.1987,0.034049,13.979,ok,none,,,,
+1,0.12,0.120124,0.2312,0.135285,15.1608,ok,none,,,,
+2,0.22,0.220045,0.0996,0.231167,11.1212,ok,none,,,,
+3,0.32,0.32011,0.2753,0.330072,9.9618,ok,none,,,,
+4,0.42,0.42013,0.3181,0.43331,13.1804,ok,none,,,,
+5,0.52,0.520078,0.2107,0.5277,7.6211,ok,none,,,,
+6,0.62,0.620037,0.1133,0.638144,18.1068,ok,none,,,,
+7,0.72,0.72011,0.1478,0.728859,8.7495,ok,none,,,,
+8,0.82,0.820114,0.2828,0.830447,10.3331,ok,none,,,,
+9,0.92,0.920101,0.2505,0.931304,11.2036,ok,none,,,,
+10,1.02,1.020081,0.1879,1.032325,12.2445,ok,none,,,,
+11,1.12,1.120103,0.2431,1.127533,7.4299,ok,none,,,,
+12,1.22,1.220902,0.2501,1.232606,11.7044,ok,none,,,,
+13,1.32,1.320086,0.2267,1.331782,11.6961,ok,none,,,,
+14,1.42,1.420118,0.2659,1.438397,18.2786,ok,none,,,,
+15,1.52,1.52008,0.2509,1.527764,7.6835,ok,none,,,,
+16,1.62,1.620053,0.1151,1.632547,12.4944,ok,none,,,,
+17,1.72,1.720078,0.2032,1.734171,14.0933,ok,none,,,,
+18,1.82,1.820238,0.1776,1.82732,7.082,ok,none,,,,
+19,1.92,1.920065,0.1972,1.92675,6.6855,ok,none,,,,

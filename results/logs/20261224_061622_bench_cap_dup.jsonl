@@ -1,0 +1,21 @@
+{"t":0.000178,"wall":"2026-12-24T06:16:22.213","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_061622_bench_cap_dup.jsonl"}
+{"t":0.11266,"wall":"2026-12-24T06:16:22.326","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.611486,"wall":"2026-12-24T06:16:22.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14608,"up_ms":14609132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.612194,"wall":"2026-12-24T06:16:23.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14609,"up_ms":14610132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.612436,"wall":"2026-12-24T06:16:24.826","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14610,"up_ms":14611132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.939009,"wall":"2026-12-24T06:16:25.152","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.612172,"wall":"2026-12-24T06:16:25.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14611,"up_ms":14612132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.967825,"wall":"2026-12-24T06:16:26.181","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4909,"up_ms":14551207,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":4.032754,"wall":"2026-12-24T06:16:26.246","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -26 dBm"}
+{"t":4.066976,"wall":"2026-12-24T06:16:26.280","link":"gw","dir":"info","text":"BENCH campaign 'cap_dup': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_dup"}
+{"t":4.07732,"wall":"2026-12-24T06:16:26.290","link":"bench","dir":"evt","event":"run_start","run_key":"fault-duplicate_tcp_p64_r10_rep1","test_id":215,"campaign":"cap_dup"}
+{"t":4.077371,"wall":"2026-12-24T06:16:26.291","link":"gw","dir":"info","text":"BENCH run 1/1 fault-duplicate_tcp_p64_r10_rep1 (test_id 215) ..."}
+{"t":4.61175,"wall":"2026-12-24T06:16:26.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14612,"up_ms":14613132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.979356,"wall":"2026-12-24T06:16:27.193","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4910,"up_ms":14552207,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}}
+{"t":5.611719,"wall":"2026-12-24T06:16:27.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14613,"up_ms":14614132,"state":"Idle","fw":"75c16fa"}}
+{"t":5.983818,"wall":"2026-12-24T06:16:28.197","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4911,"up_ms":14553208,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":6.612145,"wall":"2026-12-24T06:16:28.825","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":14614,"up_ms":14615132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.786797,"wall":"2026-12-24T06:16:29.000","link":"bench","dir":"evt","event":"run_done","run_key":"fault-duplicate_tcp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_dup\\runs\\fault-duplicate_tcp_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":3,"rtt_median_ms":12.897,"achieved_rate_msg_s":10.0}
+{"t":6.786936,"wall":"2026-12-24T06:16:29.000","link":"gw","dir":"info","text":"BENCH done fault-duplicate_tcp_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 3, late 0, RTT median 12.897 ms p95 21.056 ms, achieved 10.0 msg/s"}
+{"t":6.877457,"wall":"2026-12-24T06:16:29.091","link":"gw","dir":"info","text":"campaign 'cap_dup': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_dup\\summary.csv"}
+{"t":6.877656,"wall":"2026-12-24T06:16:29.091","link":"tcp","dir":"evt","event":"disconnected"}

@@ -53,3 +53,24 @@ For every annotation write: what it is, which requirement/column it supports, an
 ## What not to do
 - Do not use Wireshark times to fill any results CSV. The CSVs come from `time.perf_counter()` in the gateway only.
 - Do not describe anything you did not capture.
+
+## Captures taken on 2026-12-24 (all 10 done, from the command line)
+Taken with `dumpcap` by the scripts in `bench/captures/` (the helper is `bench/capture_tools.py`), same interfaces and filters as the table above. **How to repeat:** start the broker, then run e.g. `python bench/captures/cap6_8_tcp_faults.py` (take) and `... annotate` (add the comments). Captures 4 and 5 need `CAPTEST_PW_FILE` (a file holding the test user's password); 9 needs the gateway server running first and `CAPOP_PW_FILE`, `CAPTEST_PW_FILE`.
+- **Raw captures** (untouched) are in `results/captures/raw/`. The annotated files next to them were made with `editcap -a` (packet comments only); `capture_tools.check_same_packets` showed the same packets and bytes.
+- **No real password or token in any file.** MQTT sends the password in clear text, so the benchmark logs in as the throwaway user `captest` for captures (`S7_MQTT_USER` / `S7_MQTT_PASS` environment variables, read by `gateway/s7gw/bench/__main__.py`), and capture 9 uses `captop` and a fake token. Both users are in `mosquitto/acl` (rights limited) and in the git-ignored password file. `python bench/capture_tools.py scan <files>` searches for every real secret and prints only clean / found. Remove the two users from the password file and the ACL when the captures are no longer needed.
+- **The broker must run** for every capture (known limitation, `docs/benchmark.md` section 8). The first `tcp_bench` attempt (broker stopped) is kept as `..._BAD_broker_stopped`.
+- The CSVs of the evidence runs are in `results/bench/cap_*` (not part of the `main` or `faults` campaigns). They record gateway commit `75ce732-dirty` because the capture tools were not committed yet.
+
+| # | Files in `results/captures/` | What it shows | Packet to point at |
+|---|---|---|---|
+| 1 | `20261224_tcp_bench` | TCP: connection, 2-byte length prefix + ATR, echo | 1-3 handshake; 4 request, 5 echo (one RTT) |
+| 2 | `20261224_udp_bench` | UDP: one datagram = one ATR, no handshake, no ACK | 1 request, 2 answer |
+| 3 | `20261224_modbus_bench` | Modbus: FC16 write is delivery only, completion is a FC4 read | 7 write (REQ_SEQ), 8 write response, **10 read: ACK_SEQ = DONE_SEQ = REQ_SEQ** |
+| 4 | `20261224_mqtt_qos0_loopback`, `_hotspot` | QoS 0: no PUBACK anywhere | request/answer PUBLISH 12 and 14 (loopback) |
+| 5 | `20261224_mqtt_qos1_loopback`, `_hotspot` | QoS 1: PUBACK = delivery to the broker, the answer = completion | loopback 12 request, 14 PUBACK, 16 answer |
+| 6 | `20261224_fault_duplicate_tcp` | same request sent twice, B answers twice, the second is counted `duplicate` | 19+20 requests, 22+23 answers |
+| 7 | `20261224_fault_corrupt_tcp` | bit flipped after the CRC, B sends a 9-byte NAK `BAD_CRC` | 21 bad request, 22 NAK |
+| 8 | `20261224_fault_disconnect_tcp` | FIN, new SYN, first correct answer = recovery time | 21 FIN, 22 SYN, 29 first answer |
+| 9 | `20261224_mqtt_unauthorised` | wrong token and malformed command rejected (and logged); broker refuses a user without rights | 20 command, 28 `unauthorized`, 48 `bad_json`, **69 PUBACK "Not authorized (135)"** |
+| 10 | `20261224_production_job` | rule sent at run time; job and result with the same `job_id` | 5 `set_rule` N=4 K=0, **13 job 6383, 16 result 6383**, 31/35 first FAIL |
+Each capture has a `.md` note next to it (command, firmware, what it shows, wire RTT versus CSV RTT).

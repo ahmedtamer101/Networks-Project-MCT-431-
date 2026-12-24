@@ -1,0 +1,19 @@
+{
+  "fault_first": 25,
+  "fault_every": 50,
+  "deadline_ms": 1000,
+  "sizes": [
+    64
+  ],
+  "rates": [
+    10
+  ],
+  "reps": 1,
+  "count": 20,
+  "faults": [
+    "none"
+  ],
+  "protocols": [
+    "mqtt_qos0"
+  ]
+}

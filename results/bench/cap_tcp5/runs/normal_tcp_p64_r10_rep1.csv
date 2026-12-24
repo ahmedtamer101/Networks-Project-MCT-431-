@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_tcp_p64_r10_rep1
+# campaign: cap_tcp5
+# protocol: tcp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 208
+# date_start: 2026-12-24T05:36:12
+# date_end: 2026-12-24T05:36:15
+# gw_commit: 75ce732
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -27
+# b_rssi_dbm_end: -26
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5001}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 11.374
+# rtt_p95_ms: 24.136
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020102,0.1917,0.033982,13.8804,ok,none,,,,
+1,0.12,0.12011,0.2398,0.130007,9.8962,ok,none,,,,
+2,0.22,0.220077,0.1933,0.243919,23.842,ok,none,,,,
+3,0.32,0.320071,0.151,0.335319,15.2481,ok,none,,,,
+4,0.42,0.420051,0.1039,0.430156,10.1053,ok,none,,,,
+5,0.52,0.520064,0.1757,0.534097,14.0323,ok,none,,,,
+6,0.62,0.620053,0.1241,0.628923,8.87,ok,none,,,,
+7,0.72,0.720033,0.0827,0.731008,10.9754,ok,none,,,,
+8,0.82,0.820053,0.109,0.831682,11.6287,ok,none,,,,
+9,0.92,0.920045,0.0842,0.927482,7.4378,ok,none,,,,
+10,1.02,1.020047,0.1272,1.031127,11.0795,ok,none,,,,
+11,1.12,1.120056,0.1223,1.131175,11.1183,ok,none,,,,
+12,1.22,1.220076,0.1341,1.226708,6.6324,ok,none,,,,
+13,1.32,1.320051,0.1651,1.328984,8.9323,ok,none,,,,
+14,1.42,1.420043,0.0989,1.434303,14.2599,ok,none,,,,
+15,1.52,1.520036,0.1107,1.533919,13.8824,ok,none,,,,
+16,1.62,1.620034,0.1043,1.629134,9.1007,ok,none,,,,
+17,1.72,1.720042,0.0821,1.734863,14.8207,ok,none,,,,
+18,1.82,1.820072,0.1806,1.842041,21.9687,ok,none,,,,
+19,1.92,1.920041,0.1205,1.949756,29.7146,ok,none,,,,

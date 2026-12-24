@@ -1,0 +1,22 @@
+{"t":0.000224,"wall":"2026-12-24T05:48:21.298","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_054821_bench_cap_modbus.jsonl"}
+{"t":0.103245,"wall":"2026-12-24T05:48:21.401","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.507795,"wall":"2026-12-24T05:48:21.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12927,"up_ms":12928132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.508349,"wall":"2026-12-24T05:48:22.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12928,"up_ms":12929132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.507764,"wall":"2026-12-24T05:48:23.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12929,"up_ms":12930132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.507925,"wall":"2026-12-24T05:48:24.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12930,"up_ms":12931132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.76382,"wall":"2026-12-24T05:48:25.062","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":4.507551,"wall":"2026-12-24T05:48:25.805","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12931,"up_ms":12932132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.79008,"wall":"2026-12-24T05:48:26.088","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4893,"up_ms":12871107,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}}
+{"t":4.894582,"wall":"2026-12-24T05:48:26.192","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -25 dBm"}
+{"t":4.964846,"wall":"2026-12-24T05:48:26.263","link":"gw","dir":"info","text":"BENCH campaign 'cap_modbus': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_modbus"}
+{"t":4.986009,"wall":"2026-12-24T05:48:26.284","link":"bench","dir":"evt","event":"run_start","run_key":"normal_modbus_p64_r10_rep1","test_id":210,"campaign":"cap_modbus"}
+{"t":4.986111,"wall":"2026-12-24T05:48:26.284","link":"gw","dir":"info","text":"BENCH run 1/1 normal_modbus_p64_r10_rep1 (test_id 210) ..."}
+{"t":5.508022,"wall":"2026-12-24T05:48:26.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12932,"up_ms":12933132,"state":"Idle","fw":"75c16fa"}}
+{"t":5.791333,"wall":"2026-12-24T05:48:27.089","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4894,"up_ms":12872108,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-18}}
+{"t":6.508297,"wall":"2026-12-24T05:48:27.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12933,"up_ms":12934132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.792371,"wall":"2026-12-24T05:48:28.090","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4895,"up_ms":12873109,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}}
+{"t":7.323942,"wall":"2026-12-24T05:48:28.622","link":"bench","dir":"evt","event":"run_done","run_key":"normal_modbus_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_modbus\\runs\\normal_modbus_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":25.259,"achieved_rate_msg_s":10.0}
+{"t":7.32405,"wall":"2026-12-24T05:48:28.622","link":"gw","dir":"info","text":"BENCH done normal_modbus_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 25.259 ms p95 46.301 ms, achieved 10.0 msg/s"}
+{"t":7.508374,"wall":"2026-12-24T05:48:28.806","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12934,"up_ms":12935132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.540555,"wall":"2026-12-24T05:48:28.838","link":"gw","dir":"info","text":"campaign 'cap_modbus': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_modbus\\summary.csv"}
+{"t":7.540774,"wall":"2026-12-24T05:48:28.839","link":"tcp","dir":"evt","event":"disconnected"}

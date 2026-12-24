@@ -1,0 +1,22 @@
+{"t":0.00024,"wall":"2026-12-24T05:43:34.386","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_054334_bench_cap_udp.jsonl"}
+{"t":0.115378,"wall":"2026-12-24T05:43:34.501","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.416543,"wall":"2026-12-24T05:43:34.803","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12640,"up_ms":12641132,"state":"Idle","fw":"75c16fa"}}
+{"t":1.41612,"wall":"2026-12-24T05:43:35.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12641,"up_ms":12642132,"state":"Idle","fw":"75c16fa"}}
+{"t":2.415975,"wall":"2026-12-24T05:43:36.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12642,"up_ms":12643132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.416152,"wall":"2026-12-24T05:43:37.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12643,"up_ms":12644132,"state":"Idle","fw":"75c16fa"}}
+{"t":3.744567,"wall":"2026-12-24T05:43:38.131","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":4.416239,"wall":"2026-12-24T05:43:38.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12644,"up_ms":12645132,"state":"Idle","fw":"75c16fa"}}
+{"t":4.779105,"wall":"2026-12-24T05:43:39.165","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4890,"up_ms":12584176,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}}
+{"t":4.868206,"wall":"2026-12-24T05:43:39.254","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -25 dBm"}
+{"t":4.933026,"wall":"2026-12-24T05:43:39.319","link":"gw","dir":"info","text":"BENCH campaign 'cap_udp': 1 runs planned, 0 already done, 1 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\cap_udp"}
+{"t":4.958027,"wall":"2026-12-24T05:43:39.344","link":"bench","dir":"evt","event":"run_start","run_key":"normal_udp_p64_r10_rep1","test_id":209,"campaign":"cap_udp"}
+{"t":4.958128,"wall":"2026-12-24T05:43:39.344","link":"gw","dir":"info","text":"BENCH run 1/1 normal_udp_p64_r10_rep1 (test_id 209) ..."}
+{"t":5.416116,"wall":"2026-12-24T05:43:39.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12645,"up_ms":12646132,"state":"Idle","fw":"75c16fa"}}
+{"t":5.77239,"wall":"2026-12-24T05:43:40.158","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4891,"up_ms":12585176,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-26}}
+{"t":6.416376,"wall":"2026-12-24T05:43:40.802","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12646,"up_ms":12647132,"state":"Idle","fw":"75c16fa"}}
+{"t":6.77486,"wall":"2026-12-24T05:43:41.161","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4892,"up_ms":12586177,"state":"Idle","rule_set":true,"busy":false,"fw":"75c16fa","rssi":-25}}
+{"t":7.416737,"wall":"2026-12-24T05:43:41.803","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":12647,"up_ms":12648132,"state":"Idle","fw":"75c16fa"}}
+{"t":7.62107,"wall":"2026-12-24T05:43:42.007","link":"bench","dir":"evt","event":"run_done","run_key":"normal_udp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\cap_udp\\runs\\normal_udp_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":11.45,"achieved_rate_msg_s":10.0}
+{"t":7.621483,"wall":"2026-12-24T05:43:42.008","link":"gw","dir":"info","text":"BENCH done normal_udp_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 11.45 ms p95 18.115 ms, achieved 10.0 msg/s"}
+{"t":7.706195,"wall":"2026-12-24T05:43:42.092","link":"gw","dir":"info","text":"campaign 'cap_udp': 1 of 1 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\cap_udp\\summary.csv"}
+{"t":7.70656,"wall":"2026-12-24T05:43:42.093","link":"tcp","dir":"evt","event":"disconnected"}

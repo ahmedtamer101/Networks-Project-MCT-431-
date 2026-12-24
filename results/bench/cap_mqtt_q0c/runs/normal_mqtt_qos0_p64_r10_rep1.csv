@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_mqtt_qos0_p64_r10_rep1
+# campaign: cap_mqtt_q0c
+# protocol: mqtt_qos0
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 212
+# date_start: 2026-12-24T06:02:40
+# date_end: 2026-12-24T06:02:42
+# gw_commit: 75ce732-dirty
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -19
+# b_rssi_dbm_end: -20
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","mqtt_broker":"127.0.0.1:1883","qos":0,"req_topic":"s7/bench/b/req/q0","resp_topic":"s7/bench/b/resp/q0"}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 16.237
+# rtt_p95_ms: 24.428
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020041,0.2218,0.051812,31.7705,ok,none,,,,
+1,0.12,0.120031,0.1952,0.136586,16.555,ok,none,,,,
+2,0.22,0.220028,0.1676,0.233569,13.5406,ok,none,,,,
+3,0.32,0.32003,0.1986,0.333815,13.7851,ok,none,,,,
+4,0.42,0.420271,0.477,0.434608,14.3369,ok,none,,,,
+5,0.52,0.520032,0.2035,0.530229,10.1975,ok,none,,,,
+6,0.62,0.620031,0.1915,0.6357,15.669,ok,none,,,,
+7,0.72,0.720084,0.229,0.733577,13.4931,ok,none,,,,
+8,0.82,0.820049,0.3149,0.836975,16.9259,ok,none,,,,
+9,0.92,0.920155,0.5001,0.936074,15.9191,ok,none,,,,
+10,1.02,1.020052,0.276,1.038181,18.1291,ok,none,,,,
+11,1.12,1.120046,0.277,1.144087,24.0414,ok,none,,,,
+12,1.22,1.220074,0.4574,1.234051,13.9767,ok,none,,,,
+13,1.32,1.320062,0.438,1.341468,21.4058,ok,none,,,,
+14,1.42,1.42014,0.6291,1.435071,14.9307,ok,none,,,,
+15,1.52,1.520098,0.5054,1.536767,16.6682,ok,none,,,,
+16,1.62,1.62021,0.6841,1.641364,21.1532,ok,none,,,,
+17,1.72,1.720101,0.5983,1.743856,23.7554,ok,none,,,,
+18,1.82,1.820059,0.3514,1.833044,12.9848,ok,none,,,,
+19,1.92,1.920134,0.5616,1.941341,21.2068,ok,none,,,,

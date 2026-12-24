@@ -1,0 +1,19 @@
+{
+  "fault_first": 5,
+  "fault_every": 7,
+  "deadline_ms": 1000,
+  "sizes": [
+    64
+  ],
+  "rates": [
+    10
+  ],
+  "reps": 1,
+  "count": 20,
+  "faults": [
+    "corrupt"
+  ],
+  "protocols": [
+    "tcp"
+  ]
+}
