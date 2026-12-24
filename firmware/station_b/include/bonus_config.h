@@ -1,4 +1,5 @@
-// UNTESTED. Bonus features of station B (branch bonus-untested). Never built, never flashed, never run.
+// Bonus features of station B. Safe idle / deep sleep: UNTESTED, never built or run with them on.
+// Encryption: what was tested is in docs/bonus_untested/encryption.md section 4.
 // Everything here is OFF by default: with this file unchanged, station B behaves exactly as on master.
 // Docs: docs/bonus_untested/safe_idle.md and docs/bonus_untested/encryption.md
 //

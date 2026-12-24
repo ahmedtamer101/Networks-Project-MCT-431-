@@ -12,7 +12,7 @@
 // #define MQTT_USER "station_b"
 // #define MQTT_PASS "<made by make_users.py>"
 
-// UNTESTED optional encryption of the production link (branch bonus-untested, off by default).
+// Optional encryption of the production link (bonus, off by default).
 // Do not type it by hand:  python gateway/make_prod_key.py  appends this line to your secrets.h.
 // Used only when B is built with -DPROD_ENCRYPT=1 (see include/bonus_config.h).
 // #define PROD_KEY_HEX "<32 hex characters, made by make_prod_key.py>"

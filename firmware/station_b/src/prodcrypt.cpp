@@ -1,4 +1,4 @@
-// UNTESTED. Optional encryption of the production link (branch bonus-untested). Never built or run.
+// Optional encryption of the production link (bonus). Tests: docs/bonus_untested/encryption.md section 4
 // See prodcrypt.h and docs/bonus_untested/encryption.md
 #include "bonus_config.h"
 #if PROD_ENCRYPT

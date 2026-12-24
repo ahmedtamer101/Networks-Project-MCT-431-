@@ -1,4 +1,4 @@
-"""UNTESTED (branch bonus-untested): these tests were written but NOT run yet.
+"""Unit tests of the optional encryption. Results: docs/bonus_untested/encryption.md section 4.
 Optional encryption of the production link (gateway/s7gw/prodcrypt.py, TcpLink crypto_key=...).
 Python only: they do NOT prove that the C++ side (firmware/station_b/src/prodcrypt.cpp) matches.
 Run (from the repo root):

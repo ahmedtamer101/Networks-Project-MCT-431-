@@ -5,7 +5,7 @@ Run from the gateway/ folder:
 Then open http://localhost:8080 (or http://192.168.137.1:8080 from another laptop on the hotspot).
 Batch settings (size, N, K, cycle time, inspection time) are typed on the page or sent over MQTT.
 In Benchmarking mode the page also starts benchmark runs (docs/benchmark.md).
-UNTESTED (branch bonus-untested): --encrypt-b encrypts the production link to B (off by default)."""
+Bonus: --encrypt-b encrypts the production link to B (off by default)."""
 import argparse
 import asyncio
 import json
@@ -43,7 +43,7 @@ def parse_args():
     p.add_argument("--no-devices", action="store_true", help="do not open A/B links (page and MQTT checks only)")
     p.add_argument("--log-dir", default=None, help="default results/logs")
     p.add_argument("--encrypt-b", action="store_true",
-                   help="UNTESTED: encrypt the production link to B (needs prod_key in secrets.json and PROD_ENCRYPT=1 in B)")
+                   help="encrypt the production link to B (needs prod_key in secrets.json and PROD_ENCRYPT=1 in B)")
     p.add_argument("--modbus-poll-ms", type=float, default=10.0, help="benchmark: Modbus poll interval")
     return p.parse_args()
 
@@ -95,13 +95,13 @@ async def main():
 
     secrets = secrets_file.load(a.secrets)
     b_key = None
-    if a.encrypt_b:  # UNTESTED. Stop rather than silently fall back to plaintext.
+    if a.encrypt_b:  # Stop rather than silently fall back to plaintext.
         try:
             b_key = prodcrypt.load_key(secrets)
         except ValueError as e:
             log.say(f"--encrypt-b: {e}")
             raise SystemExit(2)
-        log.say("production link to B: ENCRYPTED (AES-128-GCM, UNTESTED). Benchmark ports stay plaintext.")
+        log.say("production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext.")
     bench_mqtt = None
     if secrets:
         m = secrets["mqtt"]

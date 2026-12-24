@@ -1,4 +1,4 @@
-"""UNTESTED (branch bonus-untested). Never run.
+"""Bonus feature, off by default.
 Makes the pre-shared key for the optional encryption of the production link B <-> gateway.
 
   python gateway/make_prod_key.py            (run from the repo root, AFTER mosquitto/make_users.py)
@@ -47,7 +47,7 @@ def main():
     if DEFINE_RE.search(text):
         text = DEFINE_RE.sub(line, text, count=1)
     else:
-        text = text.rstrip("\n") + "\n\n// Production link key (added by gateway/make_prod_key.py, UNTESTED feature)\n" + line + "\n"
+        text = text.rstrip("\n") + "\n\n// Production link key (added by gateway/make_prod_key.py)\n" + line + "\n"
     with open(B_SECRETS, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print("wrote prod_key to gateway/secrets.json and PROD_KEY_HEX to station_b secrets.h. Key not shown.")

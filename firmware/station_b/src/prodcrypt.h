@@ -1,5 +1,5 @@
-// UNTESTED. Optional encryption of the production link B <-> gateway (TCP 5000), branch bonus-untested.
-// Never built or run. Compiled only when PROD_ENCRYPT=1 (include/bonus_config.h).
+// Optional encryption of the production link B <-> gateway (TCP 5000), bonus.
+// Compiled only when PROD_ENCRYPT=1 (include/bonus_config.h).
 // Must match gateway/s7gw/prodcrypt.py byte for byte. Spec: docs/bonus_untested/encryption.md
 //
 // Inside the normal 2-byte length frame:

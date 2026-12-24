@@ -1,4 +1,4 @@
-"""UNTESTED (branch bonus-untested). Never run against station B.
+"""Bonus feature. Tests: docs/bonus_untested/encryption.md section 4.
 Optional encryption of the production link gateway <-> station B (TCP 5000). OFF unless the gateway is
 started with --encrypt-b. Must match firmware/station_b/src/prodcrypt.cpp byte for byte.
 Spec: docs/bonus_untested/encryption.md

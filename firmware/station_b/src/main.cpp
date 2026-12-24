@@ -1,7 +1,6 @@
 // station_b - Inspection station (ESP32 B).
-// UNTESTED changes on branch bonus-untested (never built or run): optional safe idle / deep sleep
-// (SAFE_IDLE_ENABLE) and optional encryption of this link (PROD_ENCRYPT). Both OFF by default
-// (include/bonus_config.h); with them off this file does what master does. Docs: docs/bonus_untested/
+// Bonus, both OFF by default (include/bonus_config.h): safe idle / deep sleep (SAFE_IDLE_ENABLE,
+// UNTESTED) and encryption of this link (PROD_ENCRYPT). Docs: docs/bonus_untested/
 // Talks to the gateway over Wi-Fi, TCP port 5000, length-prefixed JSON (docs/messages.md 4, 5).
 // B is the ONLY place where the verdict is computed (Req. III):
 //     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
@@ -17,7 +16,7 @@
 #include "bench.h"
 #include "ota.h"
 #include "secrets.h"
-#include "bonus_config.h"  // UNTESTED bonus switches, all OFF by default
+#include "bonus_config.h"  // bonus switches, all OFF by default
 #if SAFE_IDLE_ENABLE
 #include "safe_idle.h"
 #endif
@@ -90,7 +89,7 @@ static bool sendDoc(JsonDocument& doc) {
   if (!client || !client.connected()) return false;
   char json[256];
   size_t n = serializeJson(doc, json, sizeof(json));
-#if PROD_ENCRYPT  // UNTESTED: nothing is sent before both hellos; then every frame is AES-GCM sealed
+#if PROD_ENCRYPT  // nothing is sent before both hellos; then every frame is AES-GCM sealed
   if (!prodcrypt::ready()) return false;
   uint8_t sealed[256 + FRAME_EXTRA];
   size_t bodyLen = prodcrypt::seal((const uint8_t*)json, n, sealed, sizeof(sealed));
@@ -274,7 +273,7 @@ static void inspectionTick() {
 static uint8_t plainBuf[512];
 #endif
 
-// One complete length frame from the gateway. Plaintext JSON, or (UNTESTED, PROD_ENCRYPT) the
+// One complete length frame from the gateway. Plaintext JSON, or (PROD_ENCRYPT) the
 // gateway's hello first and then sealed frames. Any frame that fails -> close; the gateway reconnects.
 static void onFrame(const uint8_t* data, size_t n) {
 #if PROD_ENCRYPT
@@ -350,7 +349,7 @@ void setup() {
     logf("ENCRYPT: PROD_KEY_HEX is not 32 hex characters. Production link stays OFF.");
     for (;;) delay(1000);
   }
-  logf("ENCRYPT production link ON (UNTESTED). Gateway must run with --encrypt-b.");
+  logf("ENCRYPT production link ON. Gateway must run with --encrypt-b.");
 #endif
   connectWifi();
   if (MDNS.begin("station-b")) logf("mDNS name: station-b.local");
@@ -384,7 +383,7 @@ void loop() {
     decoder = s7::LenFrameDecoder(rxBuf, sizeof(rxBuf));
     lastHb = millis();
     logf("Gateway connected from %s", client.remoteIP().toString().c_str());
-#if PROD_ENCRYPT  // UNTESTED: new connection = new session id, counters back to 0; send our hello
+#if PROD_ENCRYPT  // new connection = new session id, counters back to 0; send our hello
     prodcrypt::newSession();
     uint8_t h[prodcrypt::HELLO_LEN], f[2 + prodcrypt::HELLO_LEN];
     size_t fn = s7::lenframe_encode(h, prodcrypt::hello(h, sizeof(h)), f, sizeof(f));

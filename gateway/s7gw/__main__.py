@@ -3,7 +3,7 @@
 Example:
   python -m s7gw --serial COM6 --b-host station-b.local --target 20 --cycle-ms 500 --inspect-ms 300 --N 7 --K 3
 Run it from the gateway/ folder (so Python finds s7gw and s7proto).
-UNTESTED (branch bonus-untested): --encrypt-b encrypts the production link to B (off by default)."""
+Bonus: --encrypt-b encrypts the production link to B (off by default)."""
 import argparse
 import asyncio
 import os
@@ -35,7 +35,7 @@ def parse_args():
     p.add_argument("--resume-after", type=float, default=3.0, help="test: resume this long after the pause")
     p.add_argument("--max-seconds", type=float, default=600)
     p.add_argument("--encrypt-b", action="store_true",
-                   help="UNTESTED: encrypt the production link to B (needs prod_key in secrets.json and PROD_ENCRYPT=1 in B)")
+                   help="encrypt the production link to B (needs prod_key in secrets.json and PROD_ENCRYPT=1 in B)")
     return p.parse_args()
 
 
@@ -53,14 +53,14 @@ async def main():
 
     gw.a.link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down, retry_s=cfg.serial_retry_s)
     b_key = None
-    if a.encrypt_b:  # UNTESTED. Stop rather than silently fall back to plaintext.
+    if a.encrypt_b:  # Stop rather than silently fall back to plaintext.
         try:
             b_key = prodcrypt.load_key(secrets_file.load())
         except ValueError as e:
             log.say(f"--encrypt-b: {e}")
             log.close()
             return 2
-        log.say("production link to B: ENCRYPTED (AES-128-GCM, UNTESTED)")
+        log.say("production link to B: ENCRYPTED (AES-128-GCM)")
     gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down, retry_s=cfg.tcp_retry_s,
                         crypto_key=b_key)
     await gw.a.link.start()

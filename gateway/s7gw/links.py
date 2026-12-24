@@ -4,7 +4,7 @@
 Both call  on_message(dict)  for every good JSON message and  on_down()  when the link is lost.
 Junk (frames that are not valid JSON) is counted, never trusted, and logged as a COUNT: at most one
 log line per second per link, with the number of pieces and one sample (see JunkCounter).
-UNTESTED (branch bonus-untested): TcpLink can encrypt the link to B (crypto_key=..., gateway flag
+Bonus: TcpLink can encrypt the link to B (crypto_key=..., gateway flag
 --encrypt-b). Without a key it behaves exactly as on master. See docs/bonus_untested/encryption.md"""
 import asyncio
 import json
@@ -235,11 +235,11 @@ class SerialLink:
 
 class TcpLink:
     name = "tcp"
-    HELLO_TIMEOUT_S = 3.0  # UNTESTED (encryption): B's hello must arrive this soon after connecting
+    HELLO_TIMEOUT_S = 3.0  # encryption: B's hello must arrive this soon after connecting
 
     def __init__(self, host, port, log, on_message, on_down, on_up=None, retry_s=0.5, crypto_key=None):
         self.host, self.port, self.log = host, port, log
-        self.crypto_key = crypto_key  # UNTESTED: 16-byte key = encrypted link; None = plaintext (master)
+        self.crypto_key = crypto_key  # 16-byte key = encrypted link; None = plaintext (master)
         self._sess = None
         self.retry_s = retry_s  # wait between reconnect attempts
         self.on_message, self.on_down, self.on_up = on_message, on_down, on_up
@@ -282,7 +282,7 @@ class TcpLink:
             frames = _frames(r, dec)
             sess = None
             try:
-                if self.crypto_key is not None:  # UNTESTED: hello exchange before the link counts as up
+                if self.crypto_key is not None:  # hello exchange before the link counts as up
                     sess = prodcrypt.Session(self.crypto_key, me=b"G", peer=b"B")
                     w.write(lenframe_encode(sess.hello()))
                     await w.drain()
@@ -308,10 +308,10 @@ class TcpLink:
                     self.on_message(msg)
             except _BadLength:  # stream out of sync: close and reconnect
                 self.log.write("tcp", "evt", event="bad_length")
-            except prodcrypt.CryptoError as e:  # UNTESTED: never trust the connection after this
+            except prodcrypt.CryptoError as e:  # never trust the connection after this
                 self.log.write("tcp", "evt", event="crypto_fail", why=str(e))
                 self.log.say(f"B link: encryption check failed ({e}): reconnecting")
-            except (TimeoutError, StopAsyncIteration):  # UNTESTED: no hello from B (TimeoutError is an OSError too)
+            except (TimeoutError, StopAsyncIteration):  # no hello from B (TimeoutError is an OSError too)
                 if sess is not None and not sess.ready:
                     self.log.write("tcp", "evt", event="crypto_fail", why="no hello from B (is PROD_ENCRYPT on in B?)")
             except (OSError, asyncio.IncompleteReadError):
@@ -332,7 +332,7 @@ class TcpLink:
             raise ConnectionError("tcp not connected")
         raw = json.dumps(msg, separators=(",", ":")).encode()
         self.log.write("tcp", "tx", msg=msg)
-        if self._sess is not None:  # UNTESTED: seal + write with no await between, so seq order = wire order
+        if self._sess is not None:  # seal + write with no await between, so seq order = wire order
             try:
                 raw = self._sess.seal(raw)
             except prodcrypt.CryptoError as e:
