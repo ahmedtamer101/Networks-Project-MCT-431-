@@ -1,0 +1,45 @@
+[   0.009] gateway log: D:\s7\networks\project\results\logs\20261224_080830_gateway.jsonl
+[   0.009] operator command log (accepted + rejected): D:\s7\networks\project\results\logs\20261224_080830_operator_cmds.jsonl
+[   0.009] production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext.
+[   0.020] web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)
+[   0.050] MQTT: connected to 127.0.0.1:1883, listening on s7/op/cmd
+[   1.048] A connected (heartbeat OK)
+[   2.325] WebSocket client connected (127.0.0.1), 1 now
+[   4.882] B connected (heartbeat OK)
+[   5.266] operator command accepted (http): action=set_mode cmd_id=None
+[   5.269] operator command accepted (http): action=bench_run cmd_id=None
+[   5.309] BENCH campaign 'single_20261224_080835': 1 runs planned, 0 already done, 1 to do. Folder: D:\s7\networks\project\results\bench\single_20261224_080835
+[   5.324] BENCH run 1/1 normal_tcp_p64_r50_rep1 (test_id 266) ...
+[  16.255] BENCH done normal_tcp_p64_r50_rep1: ok 500/500, missing 0, corrupted 0, dup 0, late 0, RTT median 11.201 ms p95 23.072 ms, achieved 48.856 msg/s
+[  16.261] BENCH finished: 1 runs saved, 0 failed, 0 were already done, 0 still to do
+[  16.384] operator command accepted (http): action=set_mode cmd_id=None
+[  17.599] operator command REJECTED (mqtt, mqtt): action=start reason=unauthorized missing or wrong token
+[  19.181] STATE Idle -> Running
+[  19.182] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6473..6492
+[  19.201] operator command accepted (mqtt): action=start cmd_id=798092529
+[  20.034] part 1 (job 6473): PASS   [1/20]
+[  20.539] part 2 (job 6474): PASS   [2/20]
+[  21.020] part 3 (job 6475): PASS   [3/20]
+[  21.517] part 4 (job 6476): FAIL   [4/20]
+[  22.019] part 5 (job 6477): PASS   [5/20]
+[  22.203] STATE Running -> Paused
+[  22.219] operator command accepted (mqtt): action=pause cmd_id=798092530
+[  22.524] part 6 (job 6478): PASS   [6/20]
+[  26.240] STATE Paused -> Running
+[  26.240] operator command accepted (mqtt): action=resume cmd_id=798092531
+[  26.567] part 7 (job 6479): PASS   [7/20]
+[  27.058] part 8 (job 6480): PASS   [8/20]
+[  27.561] part 9 (job 6481): PASS   [9/20]
+[  28.055] part 10 (job 6482): PASS   [10/20]
+[  28.559] part 11 (job 6483): FAIL   [11/20]
+[  29.053] part 12 (job 6484): PASS   [12/20]
+[  29.561] part 13 (job 6485): PASS   [13/20]
+[  30.061] part 14 (job 6486): PASS   [14/20]
+[  30.571] part 15 (job 6487): PASS   [15/20]
+[  31.064] part 16 (job 6488): PASS   [16/20]
+[  31.560] part 17 (job 6489): PASS   [17/20]
+[  32.059] part 18 (job 6490): FAIL   [18/20]
+[  32.556] part 19 (job 6491): PASS   [19/20]
+[  33.057] part 20 (job 6492): PASS   [20/20]
+[  33.057] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  33.057] STATE Running -> Idle

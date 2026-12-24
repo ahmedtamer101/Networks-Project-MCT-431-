@@ -75,7 +75,7 @@ Open PowerShell windows in the repo root.
    ```
    Expected: `production link to B: ENCRYPTED (AES-128-GCM)`, `web page: http://localhost:8080`, `MQTT: connected ...`, `A connected (heartbeat OK)`, `B connected (heartbeat OK)`.
    The flag and B's firmware must match: with plaintext firmware on B, leave out `--encrypt-b`. If they differ, B never connects.
-3. Open `http://localhost:8080`. Type batch size, cycle time, inspection time, N and K, and press **Start**. Switch to **Benchmarking** mode to run benchmarks from the page.
+3. Open `http://localhost:8080`. Type batch size, cycle time, inspection time, N and K, and press **Start**. Switch to **Benchmarking** mode to run benchmarks from the page (this also works with `--encrypt-b`; the benchmark ports themselves stay plaintext).
 
 Behaviour (states, full-queue policy, safe state): [docs/policies.md](docs/policies.md). Message formats, MQTT topics and the Modbus register map: [docs/messages.md](docs/messages.md).
 
