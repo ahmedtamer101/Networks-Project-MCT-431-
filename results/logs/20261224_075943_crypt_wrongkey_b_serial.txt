@@ -1,0 +1,15 @@
+[13510] Gateway connected from 192.168.137.1
+[13532] ENCRYPT session up
+[14512] TX {"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":14510,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-14}
+[15282] Gateway connected from 192.168.137.1
+[15286] ENCRYPT session up
+[16285] TX {"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":16283,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-14}
+[17076] Gateway connected from 192.168.137.1
+[17082] ENCRYPT session up
+[18078] TX {"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":18076,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-14}
+[18835] Gateway connected from 192.168.137.1
+[18839] ENCRYPT session up
+[19838] TX {"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":19836,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-14}
+[20631] Gateway connected from 192.168.137.1
+[20636] ENCRYPT session up
+[21633] TX {"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":21631,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-14}

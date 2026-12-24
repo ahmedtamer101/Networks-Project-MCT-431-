@@ -1,0 +1,7 @@
+[50042] Gateway connected from 192.168.137.1
+[61125] Gateway connected from 192.168.137.1
+[61157] ENCRYPT session up
+[61360] ENCRYPT frame failed authentication (forged, corrupted, replayed, reordered or wrong key): closing
+[62626] Gateway connected from 192.168.137.1
+[62639] ENCRYPT session up
+[62843] ENCRYPT frame failed authentication (forged, corrupted, replayed, reordered or wrong key): closing

@@ -1,4 +1,6 @@
 // station_b - Inspection station (ESP32 B).
+// Bonus, both OFF by default (include/bonus_config.h): safe idle / deep sleep (SAFE_IDLE_ENABLE,
+// UNTESTED) and encryption of this link (PROD_ENCRYPT). Docs: docs/bonus_untested/
 // Talks to the gateway over Wi-Fi, TCP port 5000, length-prefixed JSON (docs/messages.md 4, 5).
 // B is the ONLY place where the verdict is computed (Req. III):
 //     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
@@ -14,6 +16,19 @@
 #include "bench.h"
 #include "ota.h"
 #include "secrets.h"
+#include "bonus_config.h"  // bonus switches, all OFF by default
+#if SAFE_IDLE_ENABLE
+#include "safe_idle.h"
+#endif
+#if PROD_ENCRYPT
+#include "prodcrypt.h"
+#ifndef PROD_KEY_HEX
+#error "PROD_ENCRYPT=1 needs PROD_KEY_HEX in include/secrets.h (run: python gateway/make_prod_key.py)"
+#endif
+static const size_t FRAME_EXTRA = prodcrypt::OVERHEAD;
+#else
+static const size_t FRAME_EXTRA = 0;
+#endif
 
 #ifndef FW_COMMIT
 #define FW_COMMIT "unknown"
@@ -40,6 +55,7 @@ struct JobRec {
   uint32_t partId = 0;
   bool fail = false;
   uint32_t N = 0, K = 0;
+  bool aborted = false;  // UNTESTED (safe idle): stopped before its verdict; never inspected again
 };
 static s7::IdTable<CmdRec, 32> seenCmds;
 static s7::IdTable<JobRec, 32> seenJobs;
@@ -73,8 +89,18 @@ static bool sendDoc(JsonDocument& doc) {
   if (!client || !client.connected()) return false;
   char json[256];
   size_t n = serializeJson(doc, json, sizeof(json));
-  uint8_t out[2 + 256];
-  size_t m = s7::lenframe_encode((const uint8_t*)json, n, out, sizeof(out));
+#if PROD_ENCRYPT  // nothing is sent before both hellos; then every frame is AES-GCM sealed
+  if (!prodcrypt::ready()) return false;
+  uint8_t sealed[256 + FRAME_EXTRA];
+  size_t bodyLen = prodcrypt::seal((const uint8_t*)json, n, sealed, sizeof(sealed));
+  if (bodyLen == 0) return false;
+  const uint8_t* body = sealed;
+#else
+  const uint8_t* body = (const uint8_t*)json;
+  size_t bodyLen = n;
+#endif
+  uint8_t out[2 + 256 + FRAME_EXTRA];
+  size_t m = s7::lenframe_encode(body, bodyLen, out, sizeof(out));
   if (m == 0) return false;
   logf("TX %.*s", (int)n, json);
   return client.write(out, m) == m;
@@ -120,7 +146,12 @@ static void sendHb() {
   d["dev"] = DEV;
   d["seq"] = hbSeq++;
   d["up_ms"] = (uint32_t)millis();
+#if SAFE_IDLE_ENABLE  // UNTESTED: the gateway stores B's state but does not act on it
+  d["state"] = safeidle::active() ? "SafeIdle" : (busy ? "Running" : "Idle");
+  if (safeidle::active()) d["safe_idle"] = safeidle::causeName(safeidle::cause());
+#else
   d["state"] = busy ? "Running" : "Idle";
+#endif
   d["rule_set"] = ruleSet;
   d["busy"] = busy;
   d["fw"] = FW_COMMIT;       // firmware git commit, recorded with every benchmark run
@@ -140,6 +171,9 @@ static void handleSetRule(JsonDocument& doc) {
   if (!getU32(doc["cmd_id"], cmd)) return sendAck("cmd_id", 0, false, false, "bad_field", false);
   if (!getU32(doc["N"], n) || !getU32(doc["K"], k)) return sendAck("cmd_id", cmd, true, false, "bad_field", false);
   CmdRec* seen = seenCmds.find(cmd);
+#if SAFE_IDLE_ENABLE  // UNTESTED: an OLD set_rule cannot re-arm B, and B must not say "applied" for it
+  if (seen && safeidle::active()) return sendAck("cmd_id", cmd, true, false, "safe_idle", true);
+#endif
   if (seen) {  // same id again: do NOT execute again, repeat the answers
     sendAck("cmd_id", cmd, true, true, nullptr, true);
     sendDone(cmd, seen->result);
@@ -150,6 +184,9 @@ static void handleSetRule(JsonDocument& doc) {
   sendAck("cmd_id", cmd, true, true, nullptr, false);  // acceptance
   ruleN = n; ruleK = k; ruleSet = true;                // applied live
   logf("RULE applied N=%lu K=%lu", (unsigned long)n, (unsigned long)k);
+#if SAFE_IDLE_ENABLE
+  safeidle::leave("new set_rule applied");  // UNTESTED: the only way out of safe idle
+#endif
   sendDone(cmd, "applied");                            // completion
 }
 
@@ -177,11 +214,15 @@ static void handleJob(JsonDocument& doc) {
   if (!getU32(doc["part_id"], part)) return sendAck("job_id", job, true, false, "bad_field", false);
   JobRec* seen = seenJobs.find(job);
   if (seen) {  // duplicate: never inspect twice. Repeat ack, and the result if we already have it.
+    if (seen->aborted) return sendAck("job_id", job, true, false, "aborted", true);  // UNTESTED (safe idle)
     sendAck("job_id", job, true, true, nullptr, true);
     if (seen->finished) sendResult(job, *seen);
     return;
   }
   if (part < 1) return sendAck("job_id", job, true, false, "out_of_range", false);
+#if SAFE_IDLE_ENABLE
+  if (safeidle::active()) return sendAck("job_id", job, true, false, "safe_idle", false);  // UNTESTED
+#endif
   if (!ruleSet) return sendAck("job_id", job, true, false, "no_rule", false);
   if (busy) return sendAck("job_id", job, true, false, "busy", false);
   JobRec* rec = seenJobs.add(job);
@@ -200,6 +241,9 @@ static void handleMessage(const uint8_t* data, size_t n) {
   if (deserializeJson(doc, (const char*)data, n)) return sendAck("", 0, false, false, "bad_json", false);
   if (!doc.is<JsonObject>() || doc["v"] != 1) return sendAck("", 0, false, false, "bad_field", false);
   const char* type = doc["type"] | "";
+#if SAFE_IDLE_ENABLE  // UNTESTED: real work from the gateway resets the inactivity timer
+  if (!strcmp(type, "set_rule") || !strcmp(type, "set_inspect_ms") || !strcmp(type, "job")) safeidle::noteActivity();
+#endif
   if (!strcmp(type, "set_rule")) handleSetRule(doc);
   else if (!strcmp(type, "set_inspect_ms")) handleSetInspect(doc);
   else if (!strcmp(type, "job")) handleJob(doc);
@@ -225,6 +269,49 @@ static void inspectionTick() {
   }
 }
 
+#if PROD_ENCRYPT
+static uint8_t plainBuf[512];
+#endif
+
+// One complete length frame from the gateway. Plaintext JSON, or (PROD_ENCRYPT) the
+// gateway's hello first and then sealed frames. Any frame that fails -> close; the gateway reconnects.
+static void onFrame(const uint8_t* data, size_t n) {
+#if PROD_ENCRYPT
+  if (!prodcrypt::ready()) {
+    if (prodcrypt::takeHello(data, n)) {
+      logf("ENCRYPT session up");
+      return;
+    }
+    logf("ENCRYPT expected the gateway's hello, got something else (gateway without --encrypt-b?): closing");
+    client.stop();
+    return;
+  }
+  int m = prodcrypt::open(data, n, plainBuf, sizeof(plainBuf));
+  if (m < 0) {
+    logf("ENCRYPT frame failed authentication (forged, corrupted, replayed, reordered or wrong key): closing");
+    client.stop();
+    return;
+  }
+  handleMessage(plainBuf, (size_t)m);
+#else
+  handleMessage(data, n);
+#endif
+}
+
+#if SAFE_IDLE_ENABLE
+// UNTESTED. The safe actions: stop the job being inspected (it will never get a verdict) and forget
+// N and K, so nothing runs on an old rule. Only a NEW set_rule (new cmd_id) makes B work again.
+static void enterSafeIdle() {
+  if (busy) {
+    JobRec* rec = seenJobs.find(curJob);
+    if (rec) rec->aborted = true;
+    logf("SAFEIDLE job=%lu part=%lu stopped before its verdict", (unsigned long)curJob, (unsigned long)curPart);
+    busy = false;
+  }
+  ruleSet = false;
+}
+#endif
+
 static void connectWifi() {
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);  // power save OFF: otherwise latency numbers are distorted
@@ -235,6 +322,9 @@ static void connectWifi() {
   uint32_t t0 = millis();
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
+#if SAFE_IDLE_ENABLE
+    safeidle::sleepCheck(false, benchLastMs);  // UNTESTED: may deep sleep if Wi-Fi stays away too long
+#endif
     if (millis() - t0 > 20000) {
       logf("Wi-Fi not connected (status %d). Check secrets.h, hotspot is ON and on 2.4 GHz. Retrying.", (int)WiFi.status());
       WiFi.disconnect();
@@ -251,6 +341,16 @@ void setup() {
   Serial.begin(115200);
   delay(500);
   logf("%s boot, firmware %s", DEV, FW_COMMIT);
+#if SAFE_IDLE_ENABLE
+  safeidle::begin();
+#endif
+#if PROD_ENCRYPT
+  if (!prodcrypt::begin(PROD_KEY_HEX)) {  // never fall back to plaintext
+    logf("ENCRYPT: PROD_KEY_HEX is not 32 hex characters. Production link stays OFF.");
+    for (;;) delay(1000);
+  }
+  logf("ENCRYPT production link ON. Gateway must run with --encrypt-b.");
+#endif
   connectWifi();
   if (MDNS.begin("station-b")) logf("mDNS name: station-b.local");
   server.begin();
@@ -283,6 +383,12 @@ void loop() {
     decoder = s7::LenFrameDecoder(rxBuf, sizeof(rxBuf));
     lastHb = millis();
     logf("Gateway connected from %s", client.remoteIP().toString().c_str());
+#if PROD_ENCRYPT  // new connection = new session id, counters back to 0; send our hello
+    prodcrypt::newSession();
+    uint8_t h[prodcrypt::HELLO_LEN], f[2 + prodcrypt::HELLO_LEN];
+    size_t fn = s7::lenframe_encode(h, prodcrypt::hello(h, sizeof(h)), f, sizeof(f));
+    client.write(f, fn);
+#endif
   }
 
   if (client && !client.connected()) {
@@ -292,9 +398,9 @@ void loop() {
 
   if (client && client.connected()) {
     int guard = 512;
-    while (client.available() && guard--) {
+    while (client && client.available() && guard--) {
       int r = decoder.feed((uint8_t)client.read());
-      if (r > 0) handleMessage(decoder.data(), (size_t)r);
+      if (r > 0) onFrame(decoder.data(), (size_t)r);
       else if (r < 0) {  // bad length: stream out of sync -> close, gateway reconnects
         logf("Bad frame length: closing connection");
         client.stop();
@@ -306,6 +412,15 @@ void loop() {
       sendHb();
     }
   }
+
+#if SAFE_IDLE_ENABLE  // UNTESTED
+  bool linkUp = WiFi.status() == WL_CONNECTED && client && client.connected();
+#if PROD_ENCRYPT
+  linkUp = linkUp && prodcrypt::ready();
+#endif
+  if (safeidle::tick(linkUp, busy) != safeidle::NONE) enterSafeIdle();
+  safeidle::sleepCheck(linkUp, benchLastMs);
+#endif
 
   inspectionTick();
   prodRuleSet = ruleSet;

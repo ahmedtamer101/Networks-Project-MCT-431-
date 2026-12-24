@@ -1,0 +1,20 @@
+[   0.000] log file: ../results/logs/20261224_075943_crypt_wrongkey_gateway.jsonl
+[   0.003] production link to B: ENCRYPTED (AES-128-GCM)
+[   0.003] waiting for A (serial) and B (Wi-Fi TCP) heartbeats ...
+[   0.780] A connected (heartbeat OK)
+[   1.010] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=399ms B_hb=Nonems
+[   2.011] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=401ms B_hb=Nonems
+[   3.012] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=402ms B_hb=Nonems
+[   3.965] B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting
+[   4.016] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=406ms B_hb=Nonems
+[   5.034] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=423ms B_hb=Nonems
+[   5.737] B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting
+[   6.037] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=426ms B_hb=Nonems
+[   7.042] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=432ms B_hb=Nonems
+[   7.533] B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting
+[   8.051] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=440ms B_hb=Nonems
+[   9.067] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=456ms B_hb=Nonems
+[   9.303] B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting
+[  10.076] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=465ms B_hb=Nonems
+[  11.083] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=473ms B_hb=Nonems
+[  11.094] B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting

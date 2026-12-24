@@ -1,0 +1,264 @@
+{"t":0.000395,"wall":"2026-12-24T07:57:27.127","link":"gw","dir":"evt","event":"run_config","args":{"serial":"COM6","b_host":"station-b.local","b_port":5000,"target":20,"cycle_ms":500,"inspect_ms":300,"N":7,"K":3,"queue_cap":16,"log":"D:\\s7\\networks\\project-bonus-untested\\results\\logs\\20261224_075723_crypt_on_gateway.jsonl","pause_at":null,"resume_after":3.0,"max_seconds":30.0,"encrypt_b":true},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5}}
+{"t":0.000538,"wall":"2026-12-24T07:57:27.127","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project-bonus-untested\\results\\logs\\20261224_075723_crypt_on_gateway.jsonl"}
+{"t":0.002958,"wall":"2026-12-24T07:57:27.129","link":"gw","dir":"info","text":"production link to B: ENCRYPTED (AES-128-GCM)"}
+{"t":0.003851,"wall":"2026-12-24T07:57:27.130","link":"gw","dir":"info","text":"waiting for A (serial) and B (Wi-Fi TCP) heartbeats ..."}
+{"t":0.127335,"wall":"2026-12-24T07:57:27.254","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.710893,"wall":"2026-12-24T07:57:27.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20673,"up_ms":20674133,"state":"Idle","fw":"75c16fa"}}
+{"t":0.771452,"wall":"2026-12-24T07:57:27.898","link":"gw","dir":"info","text":"A connected (heartbeat OK)"}
+{"t":0.771519,"wall":"2026-12-24T07:57:27.898","link":"gw","dir":"evt","event":"connected","dev":"A"}
+{"t":1.008613,"wall":"2026-12-24T07:57:28.135","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=297ms B_hb=Nonems"}
+{"t":1.710818,"wall":"2026-12-24T07:57:28.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20674,"up_ms":20675133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.015229,"wall":"2026-12-24T07:57:29.142","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=304ms B_hb=Nonems"}
+{"t":2.710799,"wall":"2026-12-24T07:57:29.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20675,"up_ms":20676133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.974113,"wall":"2026-12-24T07:57:30.101","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":2.974176,"wall":"2026-12-24T07:57:30.101","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":3.034004,"wall":"2026-12-24T07:57:30.160","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=323ms B_hb=Nonems"}
+{"t":3.711245,"wall":"2026-12-24T07:57:30.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20676,"up_ms":20677133,"state":"Idle","fw":"75c16fa"}}
+{"t":3.998284,"wall":"2026-12-24T07:57:31.125","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":15702,"state":"Idle","rule_set":false,"busy":false,"fw":"fa72432","rssi":-15}}
+{"t":4.02343,"wall":"2026-12-24T07:57:31.150","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_rule","cmd_id":5,"N":7,"K":3}}
+{"t":4.023668,"wall":"2026-12-24T07:57:31.150","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":5,"attempt":1}
+{"t":4.035812,"wall":"2026-12-24T07:57:31.162","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=324ms B_hb=37ms"}
+{"t":4.044811,"wall":"2026-12-24T07:57:31.171","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":5,"status":"accepted"}}
+{"t":4.044906,"wall":"2026-12-24T07:57:31.171","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":5,"dup":false}
+{"t":4.045752,"wall":"2026-12-24T07:57:31.172","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":5,"result":"applied"}}
+{"t":4.045799,"wall":"2026-12-24T07:57:31.172","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":5}
+{"t":4.046144,"wall":"2026-12-24T07:57:31.173","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_inspect_ms","cmd_id":6,"ms":300}}
+{"t":4.046279,"wall":"2026-12-24T07:57:31.173","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":6,"attempt":1}
+{"t":4.066126,"wall":"2026-12-24T07:57:31.193","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":6,"status":"accepted"}}
+{"t":4.066212,"wall":"2026-12-24T07:57:31.193","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":6,"dup":false}
+{"t":4.080736,"wall":"2026-12-24T07:57:31.207","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":6,"result":"applied"}}
+{"t":4.08081,"wall":"2026-12-24T07:57:31.207","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":6}
+{"t":4.081137,"wall":"2026-12-24T07:57:31.208","link":"serial","dir":"tx","msg":{"v":1,"type":"set_cycle_ms","cmd_id":7,"ms":500}}
+{"t":4.08158,"wall":"2026-12-24T07:57:31.208","link":"gw","dir":"evt","event":"delivery","dev":"A","kind":"cmd","id":7,"attempt":1}
+{"t":4.093006,"wall":"2026-12-24T07:57:31.219","link":"serial","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":7,"status":"accepted"}}
+{"t":4.093146,"wall":"2026-12-24T07:57:31.220","link":"gw","dir":"evt","event":"acceptance","dev":"A","kind":"cmd","id":7,"dup":false}
+{"t":4.096758,"wall":"2026-12-24T07:57:31.223","link":"serial","dir":"rx","msg":{"v":1,"type":"done","cmd_id":7,"result":"applied"}}
+{"t":4.09689,"wall":"2026-12-24T07:57:31.223","link":"gw","dir":"evt","event":"completion","dev":"A","kind":"cmd","id":7}
+{"t":4.09909,"wall":"2026-12-24T07:57:31.226","link":"gw","dir":"info","text":"STATE Idle -> Running"}
+{"t":4.099136,"wall":"2026-12-24T07:57:31.226","link":"gw","dir":"evt","event":"state","old":"Idle","new":"Running"}
+{"t":4.099171,"wall":"2026-12-24T07:57:31.226","link":"gw","dir":"info","text":"BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 21..40"}
+{"t":4.099501,"wall":"2026-12-24T07:57:31.226","link":"serial","dir":"tx","msg":{"v":1,"type":"start","cmd_id":8,"target":20,"job_base":20}}
+{"t":4.099911,"wall":"2026-12-24T07:57:31.226","link":"gw","dir":"evt","event":"delivery","dev":"A","kind":"cmd","id":8,"attempt":1}
+{"t":4.112392,"wall":"2026-12-24T07:57:31.239","link":"serial","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":8,"status":"accepted"}}
+{"t":4.112519,"wall":"2026-12-24T07:57:31.239","link":"gw","dir":"evt","event":"acceptance","dev":"A","kind":"cmd","id":8,"dup":false}
+{"t":4.116179,"wall":"2026-12-24T07:57:31.243","link":"serial","dir":"rx","msg":{"v":1,"type":"done","cmd_id":8,"result":"applied"}}
+{"t":4.116278,"wall":"2026-12-24T07:57:31.243","link":"gw","dir":"evt","event":"completion","dev":"A","kind":"cmd","id":8}
+{"t":4.154022,"wall":"2026-12-24T07:57:31.280","link":"gw","dir":"info","text":"B connected (heartbeat OK)"}
+{"t":4.154071,"wall":"2026-12-24T07:57:31.281","link":"gw","dir":"evt","event":"connected","dev":"B"}
+{"t":4.610435,"wall":"2026-12-24T07:57:31.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":21,"part_id":1}}
+{"t":4.610598,"wall":"2026-12-24T07:57:31.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":21,"status":"accepted"}}
+{"t":4.610672,"wall":"2026-12-24T07:57:31.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":21,"part_id":1}}
+{"t":4.610835,"wall":"2026-12-24T07:57:31.737","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":21,"attempt":1}
+{"t":4.625348,"wall":"2026-12-24T07:57:31.752","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":21,"status":"accepted"}}
+{"t":4.62543,"wall":"2026-12-24T07:57:31.752","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":21,"dup":false}
+{"t":4.711255,"wall":"2026-12-24T07:57:31.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20677,"up_ms":20678133,"state":"Running","fw":"75c16fa"}}
+{"t":4.927604,"wall":"2026-12-24T07:57:32.054","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":21,"part_id":1,"verdict":"PASS","N":7,"K":3}}
+{"t":4.927715,"wall":"2026-12-24T07:57:32.054","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":21}
+{"t":4.927827,"wall":"2026-12-24T07:57:32.054","link":"gw","dir":"info","text":"part 1 (job 21): PASS   [1/20]"}
+{"t":4.978971,"wall":"2026-12-24T07:57:32.105","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":16702,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":5.042599,"wall":"2026-12-24T07:57:32.169","link":"gw","dir":"info","text":"Running produced=1 inspected=1 PASS=1 FAIL=0 queue=0/16 A_hb=331ms B_hb=63ms"}
+{"t":5.110395,"wall":"2026-12-24T07:57:32.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":22,"part_id":2}}
+{"t":5.110584,"wall":"2026-12-24T07:57:32.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":22,"status":"accepted"}}
+{"t":5.110657,"wall":"2026-12-24T07:57:32.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":22,"part_id":2}}
+{"t":5.110882,"wall":"2026-12-24T07:57:32.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":22,"attempt":1}
+{"t":5.135438,"wall":"2026-12-24T07:57:32.262","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":22,"status":"accepted"}}
+{"t":5.135493,"wall":"2026-12-24T07:57:32.262","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":22,"dup":false}
+{"t":5.435331,"wall":"2026-12-24T07:57:32.562","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":22,"part_id":2,"verdict":"PASS","N":7,"K":3}}
+{"t":5.43589,"wall":"2026-12-24T07:57:32.562","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":22}
+{"t":5.435975,"wall":"2026-12-24T07:57:32.562","link":"gw","dir":"info","text":"part 2 (job 22): PASS   [2/20]"}
+{"t":5.610475,"wall":"2026-12-24T07:57:32.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":23,"part_id":3}}
+{"t":5.610609,"wall":"2026-12-24T07:57:32.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":23,"status":"accepted"}}
+{"t":5.610731,"wall":"2026-12-24T07:57:32.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":23,"part_id":3}}
+{"t":5.610919,"wall":"2026-12-24T07:57:32.737","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":23,"attempt":1}
+{"t":5.636499,"wall":"2026-12-24T07:57:32.763","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":23,"status":"accepted"}}
+{"t":5.636558,"wall":"2026-12-24T07:57:32.763","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":23,"dup":false}
+{"t":5.711194,"wall":"2026-12-24T07:57:32.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20678,"up_ms":20679133,"state":"Running","fw":"75c16fa"}}
+{"t":5.926496,"wall":"2026-12-24T07:57:33.053","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":23,"part_id":3,"verdict":"PASS","N":7,"K":3}}
+{"t":5.9266,"wall":"2026-12-24T07:57:33.053","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":23}
+{"t":5.926649,"wall":"2026-12-24T07:57:33.053","link":"gw","dir":"info","text":"part 3 (job 23): PASS   [3/20]"}
+{"t":5.981892,"wall":"2026-12-24T07:57:33.108","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":17702,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":6.05631,"wall":"2026-12-24T07:57:33.183","link":"gw","dir":"info","text":"Running produced=3 inspected=3 PASS=3 FAIL=0 queue=0/16 A_hb=344ms B_hb=74ms"}
+{"t":6.110421,"wall":"2026-12-24T07:57:33.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":24,"part_id":4}}
+{"t":6.110532,"wall":"2026-12-24T07:57:33.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":24,"status":"accepted"}}
+{"t":6.110588,"wall":"2026-12-24T07:57:33.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":24,"part_id":4}}
+{"t":6.11072,"wall":"2026-12-24T07:57:33.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":24,"attempt":1}
+{"t":6.125253,"wall":"2026-12-24T07:57:33.252","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":24,"status":"accepted"}}
+{"t":6.125327,"wall":"2026-12-24T07:57:33.252","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":24,"dup":false}
+{"t":6.427726,"wall":"2026-12-24T07:57:33.554","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":24,"part_id":4,"verdict":"FAIL","N":7,"K":3}}
+{"t":6.427819,"wall":"2026-12-24T07:57:33.554","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":24}
+{"t":6.42786,"wall":"2026-12-24T07:57:33.554","link":"gw","dir":"info","text":"part 4 (job 24): FAIL   [4/20]"}
+{"t":6.613553,"wall":"2026-12-24T07:57:33.740","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":25,"part_id":5}}
+{"t":6.613702,"wall":"2026-12-24T07:57:33.740","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":25,"status":"accepted"}}
+{"t":6.613769,"wall":"2026-12-24T07:57:33.740","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":25,"part_id":5}}
+{"t":6.613944,"wall":"2026-12-24T07:57:33.740","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":25,"attempt":1}
+{"t":6.629886,"wall":"2026-12-24T07:57:33.756","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":25,"status":"accepted"}}
+{"t":6.629973,"wall":"2026-12-24T07:57:33.756","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":25,"dup":false}
+{"t":6.711105,"wall":"2026-12-24T07:57:33.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20679,"up_ms":20680133,"state":"Running","fw":"75c16fa"}}
+{"t":6.932585,"wall":"2026-12-24T07:57:34.059","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":25,"part_id":5,"verdict":"PASS","N":7,"K":3}}
+{"t":6.932706,"wall":"2026-12-24T07:57:34.059","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":25}
+{"t":6.932764,"wall":"2026-12-24T07:57:34.059","link":"gw","dir":"info","text":"part 5 (job 25): PASS   [5/20]"}
+{"t":6.980926,"wall":"2026-12-24T07:57:34.107","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":18703,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":7.071667,"wall":"2026-12-24T07:57:34.198","link":"gw","dir":"info","text":"Running produced=5 inspected=5 PASS=4 FAIL=1 queue=0/16 A_hb=360ms B_hb=90ms"}
+{"t":7.11053,"wall":"2026-12-24T07:57:34.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":26,"part_id":6}}
+{"t":7.110674,"wall":"2026-12-24T07:57:34.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":26,"status":"accepted"}}
+{"t":7.110773,"wall":"2026-12-24T07:57:34.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":26,"part_id":6}}
+{"t":7.110978,"wall":"2026-12-24T07:57:34.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":26,"attempt":1}
+{"t":7.129646,"wall":"2026-12-24T07:57:34.256","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":26,"status":"accepted"}}
+{"t":7.129716,"wall":"2026-12-24T07:57:34.256","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":26,"dup":false}
+{"t":7.434169,"wall":"2026-12-24T07:57:34.561","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":26,"part_id":6,"verdict":"PASS","N":7,"K":3}}
+{"t":7.434282,"wall":"2026-12-24T07:57:34.561","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":26}
+{"t":7.434336,"wall":"2026-12-24T07:57:34.561","link":"gw","dir":"info","text":"part 6 (job 26): PASS   [6/20]"}
+{"t":7.610728,"wall":"2026-12-24T07:57:34.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":27,"part_id":7}}
+{"t":7.610997,"wall":"2026-12-24T07:57:34.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":27,"status":"accepted"}}
+{"t":7.625578,"wall":"2026-12-24T07:57:34.752","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":27,"part_id":7}}
+{"t":7.625826,"wall":"2026-12-24T07:57:34.752","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":27,"attempt":1}
+{"t":7.644311,"wall":"2026-12-24T07:57:34.771","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":27,"status":"accepted"}}
+{"t":7.644465,"wall":"2026-12-24T07:57:34.771","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":27,"dup":false}
+{"t":7.711275,"wall":"2026-12-24T07:57:34.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20680,"up_ms":20681133,"state":"Running","fw":"75c16fa"}}
+{"t":7.945155,"wall":"2026-12-24T07:57:35.072","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":27,"part_id":7,"verdict":"PASS","N":7,"K":3}}
+{"t":7.945396,"wall":"2026-12-24T07:57:35.072","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":27}
+{"t":7.945502,"wall":"2026-12-24T07:57:35.072","link":"gw","dir":"info","text":"part 7 (job 27): PASS   [7/20]"}
+{"t":7.980213,"wall":"2026-12-24T07:57:35.107","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":19703,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":8.08547,"wall":"2026-12-24T07:57:35.212","link":"gw","dir":"info","text":"Running produced=7 inspected=7 PASS=6 FAIL=1 queue=0/16 A_hb=374ms B_hb=105ms"}
+{"t":8.110572,"wall":"2026-12-24T07:57:35.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":28,"part_id":8}}
+{"t":8.110708,"wall":"2026-12-24T07:57:35.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":28,"status":"accepted"}}
+{"t":8.110787,"wall":"2026-12-24T07:57:35.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":28,"part_id":8}}
+{"t":8.110966,"wall":"2026-12-24T07:57:35.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":28,"attempt":1}
+{"t":8.128413,"wall":"2026-12-24T07:57:35.255","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":28,"status":"accepted"}}
+{"t":8.128471,"wall":"2026-12-24T07:57:35.255","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":28,"dup":false}
+{"t":8.428351,"wall":"2026-12-24T07:57:35.555","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":28,"part_id":8,"verdict":"PASS","N":7,"K":3}}
+{"t":8.428476,"wall":"2026-12-24T07:57:35.555","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":28}
+{"t":8.428537,"wall":"2026-12-24T07:57:35.555","link":"gw","dir":"info","text":"part 8 (job 28): PASS   [8/20]"}
+{"t":8.610535,"wall":"2026-12-24T07:57:35.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":29,"part_id":9}}
+{"t":8.610754,"wall":"2026-12-24T07:57:35.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":29,"status":"accepted"}}
+{"t":8.610913,"wall":"2026-12-24T07:57:35.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":29,"part_id":9}}
+{"t":8.61117,"wall":"2026-12-24T07:57:35.738","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":29,"attempt":1}
+{"t":8.627579,"wall":"2026-12-24T07:57:35.754","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":29,"status":"accepted"}}
+{"t":8.627718,"wall":"2026-12-24T07:57:35.754","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":29,"dup":false}
+{"t":8.711388,"wall":"2026-12-24T07:57:35.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20681,"up_ms":20682133,"state":"Running","fw":"75c16fa"}}
+{"t":8.930005,"wall":"2026-12-24T07:57:36.056","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":29,"part_id":9,"verdict":"PASS","N":7,"K":3}}
+{"t":8.930122,"wall":"2026-12-24T07:57:36.057","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":29}
+{"t":8.930184,"wall":"2026-12-24T07:57:36.057","link":"gw","dir":"info","text":"part 9 (job 29): PASS   [9/20]"}
+{"t":8.978852,"wall":"2026-12-24T07:57:36.105","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":5,"up_ms":20703,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-15}}
+{"t":9.092469,"wall":"2026-12-24T07:57:36.219","link":"gw","dir":"info","text":"Running produced=9 inspected=9 PASS=8 FAIL=1 queue=0/16 A_hb=380ms B_hb=113ms"}
+{"t":9.111188,"wall":"2026-12-24T07:57:36.238","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":30,"part_id":10}}
+{"t":9.11128,"wall":"2026-12-24T07:57:36.238","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":30,"status":"accepted"}}
+{"t":9.111339,"wall":"2026-12-24T07:57:36.238","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":30,"part_id":10}}
+{"t":9.111503,"wall":"2026-12-24T07:57:36.238","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":30,"attempt":1}
+{"t":9.129636,"wall":"2026-12-24T07:57:36.256","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":30,"status":"accepted"}}
+{"t":9.129703,"wall":"2026-12-24T07:57:36.256","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":30,"dup":false}
+{"t":9.437485,"wall":"2026-12-24T07:57:36.564","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":30,"part_id":10,"verdict":"PASS","N":7,"K":3}}
+{"t":9.437583,"wall":"2026-12-24T07:57:36.564","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":30}
+{"t":9.437624,"wall":"2026-12-24T07:57:36.564","link":"gw","dir":"info","text":"part 10 (job 30): PASS   [10/20]"}
+{"t":9.610764,"wall":"2026-12-24T07:57:36.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":31,"part_id":11}}
+{"t":9.611063,"wall":"2026-12-24T07:57:36.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":31,"status":"accepted"}}
+{"t":9.625722,"wall":"2026-12-24T07:57:36.752","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":31,"part_id":11}}
+{"t":9.625997,"wall":"2026-12-24T07:57:36.752","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":31,"attempt":1}
+{"t":9.648296,"wall":"2026-12-24T07:57:36.775","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":31,"status":"accepted"}}
+{"t":9.648378,"wall":"2026-12-24T07:57:36.775","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":31,"dup":false}
+{"t":9.711203,"wall":"2026-12-24T07:57:36.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20682,"up_ms":20683133,"state":"Running","fw":"75c16fa"}}
+{"t":9.945821,"wall":"2026-12-24T07:57:37.072","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":31,"part_id":11,"verdict":"FAIL","N":7,"K":3}}
+{"t":9.945916,"wall":"2026-12-24T07:57:37.072","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":31}
+{"t":9.945958,"wall":"2026-12-24T07:57:37.072","link":"gw","dir":"info","text":"part 11 (job 31): FAIL   [11/20]"}
+{"t":9.984997,"wall":"2026-12-24T07:57:37.111","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":6,"up_ms":21703,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":10.094291,"wall":"2026-12-24T07:57:37.221","link":"gw","dir":"info","text":"Running produced=11 inspected=11 PASS=9 FAIL=2 queue=0/16 A_hb=382ms B_hb=109ms"}
+{"t":10.110579,"wall":"2026-12-24T07:57:37.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":32,"part_id":12}}
+{"t":10.110691,"wall":"2026-12-24T07:57:37.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":32,"status":"accepted"}}
+{"t":10.110751,"wall":"2026-12-24T07:57:37.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":32,"part_id":12}}
+{"t":10.110889,"wall":"2026-12-24T07:57:37.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":32,"attempt":1}
+{"t":10.127111,"wall":"2026-12-24T07:57:37.254","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":32,"status":"accepted"}}
+{"t":10.127191,"wall":"2026-12-24T07:57:37.254","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":32,"dup":false}
+{"t":10.430478,"wall":"2026-12-24T07:57:37.557","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":32,"part_id":12,"verdict":"PASS","N":7,"K":3}}
+{"t":10.430577,"wall":"2026-12-24T07:57:37.557","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":32}
+{"t":10.430617,"wall":"2026-12-24T07:57:37.557","link":"gw","dir":"info","text":"part 12 (job 32): PASS   [12/20]"}
+{"t":10.610653,"wall":"2026-12-24T07:57:37.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":33,"part_id":13}}
+{"t":10.610849,"wall":"2026-12-24T07:57:37.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":33,"status":"accepted"}}
+{"t":10.610942,"wall":"2026-12-24T07:57:37.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":33,"part_id":13}}
+{"t":10.611141,"wall":"2026-12-24T07:57:37.738","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":33,"attempt":1}
+{"t":10.626153,"wall":"2026-12-24T07:57:37.753","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":33,"status":"accepted"}}
+{"t":10.626251,"wall":"2026-12-24T07:57:37.753","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":33,"dup":false}
+{"t":10.711289,"wall":"2026-12-24T07:57:37.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20683,"up_ms":20684133,"state":"Running","fw":"75c16fa"}}
+{"t":10.928818,"wall":"2026-12-24T07:57:38.055","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":33,"part_id":13,"verdict":"PASS","N":7,"K":3}}
+{"t":10.928954,"wall":"2026-12-24T07:57:38.055","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":33}
+{"t":10.929025,"wall":"2026-12-24T07:57:38.055","link":"gw","dir":"info","text":"part 13 (job 33): PASS   [13/20]"}
+{"t":10.982569,"wall":"2026-12-24T07:57:38.109","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":7,"up_ms":22704,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":11.097265,"wall":"2026-12-24T07:57:38.224","link":"gw","dir":"info","text":"Running produced=13 inspected=13 PASS=11 FAIL=2 queue=0/16 A_hb=385ms B_hb=114ms"}
+{"t":11.110639,"wall":"2026-12-24T07:57:38.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":34,"part_id":14}}
+{"t":11.110772,"wall":"2026-12-24T07:57:38.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":34,"status":"accepted"}}
+{"t":11.110888,"wall":"2026-12-24T07:57:38.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":34,"part_id":14}}
+{"t":11.111119,"wall":"2026-12-24T07:57:38.238","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":34,"attempt":1}
+{"t":11.131864,"wall":"2026-12-24T07:57:38.258","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":34,"status":"accepted"}}
+{"t":11.131976,"wall":"2026-12-24T07:57:38.258","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":34,"dup":false}
+{"t":11.428337,"wall":"2026-12-24T07:57:38.555","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":34,"part_id":14,"verdict":"PASS","N":7,"K":3}}
+{"t":11.428463,"wall":"2026-12-24T07:57:38.555","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":34}
+{"t":11.428526,"wall":"2026-12-24T07:57:38.555","link":"gw","dir":"info","text":"part 14 (job 34): PASS   [14/20]"}
+{"t":11.6106,"wall":"2026-12-24T07:57:38.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":35,"part_id":15}}
+{"t":11.61083,"wall":"2026-12-24T07:57:38.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":35,"status":"accepted"}}
+{"t":11.610948,"wall":"2026-12-24T07:57:38.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":35,"part_id":15}}
+{"t":11.61116,"wall":"2026-12-24T07:57:38.738","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":35,"attempt":1}
+{"t":11.645794,"wall":"2026-12-24T07:57:38.772","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":35,"status":"accepted"}}
+{"t":11.645959,"wall":"2026-12-24T07:57:38.772","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":35,"dup":false}
+{"t":11.711308,"wall":"2026-12-24T07:57:38.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20684,"up_ms":20685133,"state":"Running","fw":"75c16fa"}}
+{"t":11.931283,"wall":"2026-12-24T07:57:39.058","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":35,"part_id":15,"verdict":"PASS","N":7,"K":3}}
+{"t":11.931449,"wall":"2026-12-24T07:57:39.058","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":35}
+{"t":11.931535,"wall":"2026-12-24T07:57:39.058","link":"gw","dir":"info","text":"part 15 (job 35): PASS   [15/20]"}
+{"t":11.989019,"wall":"2026-12-24T07:57:39.115","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":8,"up_ms":23705,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":12.11059,"wall":"2026-12-24T07:57:39.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":36,"part_id":16}}
+{"t":12.110749,"wall":"2026-12-24T07:57:39.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":36,"status":"accepted"}}
+{"t":12.110855,"wall":"2026-12-24T07:57:39.237","link":"gw","dir":"info","text":"Running produced=16 inspected=15 PASS=13 FAIL=2 queue=1/16 A_hb=399ms B_hb=121ms"}
+{"t":12.110912,"wall":"2026-12-24T07:57:39.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":36,"part_id":16}}
+{"t":12.111101,"wall":"2026-12-24T07:57:39.237","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":36,"attempt":1}
+{"t":12.132334,"wall":"2026-12-24T07:57:39.259","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":36,"status":"accepted"}}
+{"t":12.132422,"wall":"2026-12-24T07:57:39.259","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":36,"dup":false}
+{"t":12.43499,"wall":"2026-12-24T07:57:39.561","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":36,"part_id":16,"verdict":"PASS","N":7,"K":3}}
+{"t":12.435191,"wall":"2026-12-24T07:57:39.562","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":36}
+{"t":12.435295,"wall":"2026-12-24T07:57:39.562","link":"gw","dir":"info","text":"part 16 (job 36): PASS   [16/20]"}
+{"t":12.610694,"wall":"2026-12-24T07:57:39.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":37,"part_id":17}}
+{"t":12.610985,"wall":"2026-12-24T07:57:39.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":37,"status":"accepted"}}
+{"t":12.611143,"wall":"2026-12-24T07:57:39.738","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":37,"part_id":17}}
+{"t":12.611402,"wall":"2026-12-24T07:57:39.738","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":37,"attempt":1}
+{"t":12.627539,"wall":"2026-12-24T07:57:39.754","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":37,"status":"accepted"}}
+{"t":12.627675,"wall":"2026-12-24T07:57:39.754","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":37,"dup":false}
+{"t":12.711222,"wall":"2026-12-24T07:57:39.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20685,"up_ms":20686133,"state":"Running","fw":"75c16fa"}}
+{"t":12.929225,"wall":"2026-12-24T07:57:40.056","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":37,"part_id":17,"verdict":"PASS","N":7,"K":3}}
+{"t":12.929314,"wall":"2026-12-24T07:57:40.056","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":37}
+{"t":12.929358,"wall":"2026-12-24T07:57:40.056","link":"gw","dir":"info","text":"part 17 (job 37): PASS   [17/20]"}
+{"t":12.982308,"wall":"2026-12-24T07:57:40.109","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":9,"up_ms":24706,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":13.110711,"wall":"2026-12-24T07:57:40.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":38,"part_id":18}}
+{"t":13.110914,"wall":"2026-12-24T07:57:40.237","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":38,"status":"accepted"}}
+{"t":13.110994,"wall":"2026-12-24T07:57:40.237","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":38,"part_id":18}}
+{"t":13.111151,"wall":"2026-12-24T07:57:40.238","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":38,"attempt":1}
+{"t":13.111281,"wall":"2026-12-24T07:57:40.238","link":"gw","dir":"info","text":"Running produced=18 inspected=17 PASS=15 FAIL=2 queue=0/16 A_hb=399ms B_hb=128ms"}
+{"t":13.126728,"wall":"2026-12-24T07:57:40.253","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":38,"status":"accepted"}}
+{"t":13.126836,"wall":"2026-12-24T07:57:40.253","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":38,"dup":false}
+{"t":13.472202,"wall":"2026-12-24T07:57:40.599","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":38,"part_id":18,"verdict":"FAIL","N":7,"K":3}}
+{"t":13.47232,"wall":"2026-12-24T07:57:40.599","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":38}
+{"t":13.472373,"wall":"2026-12-24T07:57:40.599","link":"gw","dir":"info","text":"part 18 (job 38): FAIL   [18/20]"}
+{"t":13.610673,"wall":"2026-12-24T07:57:40.737","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":39,"part_id":19}}
+{"t":13.610868,"wall":"2026-12-24T07:57:40.737","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":39,"status":"accepted"}}
+{"t":13.610968,"wall":"2026-12-24T07:57:40.737","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":39,"part_id":19}}
+{"t":13.6112,"wall":"2026-12-24T07:57:40.738","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":39,"attempt":1}
+{"t":13.68272,"wall":"2026-12-24T07:57:40.809","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":39,"status":"accepted"}}
+{"t":13.682832,"wall":"2026-12-24T07:57:40.809","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":39,"dup":false}
+{"t":13.711245,"wall":"2026-12-24T07:57:40.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20686,"up_ms":20687133,"state":"Running","fw":"75c16fa"}}
+{"t":13.929606,"wall":"2026-12-24T07:57:41.056","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":39,"part_id":19,"verdict":"PASS","N":7,"K":3}}
+{"t":13.929724,"wall":"2026-12-24T07:57:41.056","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":39}
+{"t":13.929777,"wall":"2026-12-24T07:57:41.056","link":"gw","dir":"info","text":"part 19 (job 39): PASS   [19/20]"}
+{"t":13.984572,"wall":"2026-12-24T07:57:41.111","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":10,"up_ms":25706,"state":"Idle","rule_set":true,"busy":false,"fw":"fa72432","rssi":-14}}
+{"t":14.110925,"wall":"2026-12-24T07:57:41.237","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":40,"part_id":20}}
+{"t":14.111192,"wall":"2026-12-24T07:57:41.238","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":40,"status":"accepted"}}
+{"t":14.111296,"wall":"2026-12-24T07:57:41.238","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":40,"part_id":20}}
+{"t":14.111498,"wall":"2026-12-24T07:57:41.238","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":40,"attempt":1}
+{"t":14.111722,"wall":"2026-12-24T07:57:41.238","link":"gw","dir":"info","text":"Running produced=20 inspected=19 PASS=16 FAIL=3 queue=0/16 A_hb=400ms B_hb=126ms"}
+{"t":14.138206,"wall":"2026-12-24T07:57:41.265","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":40,"status":"accepted"}}
+{"t":14.138302,"wall":"2026-12-24T07:57:41.265","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":40,"dup":false}
+{"t":14.432148,"wall":"2026-12-24T07:57:41.559","link":"tcp","dir":"rx","msg":{"v":1,"type":"result","job_id":40,"part_id":20,"verdict":"PASS","N":7,"K":3}}
+{"t":14.432266,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"job","id":40}
+{"t":14.432319,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"info","text":"part 20 (job 40): PASS   [20/20]"}
+{"t":14.432346,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"info","text":"BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3"}
+{"t":14.432371,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"evt","event":"batch_complete","target":20,"produced":20,"inspected":20,"accepted":17,"rejected":3}
+{"t":14.432401,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"info","text":"STATE Running -> Idle"}
+{"t":14.432419,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"evt","event":"state","old":"Running","new":"Idle"}
+{"t":14.432489,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"info","text":"RESULT: complete. target=20 inspected=20 accepted(PASS)=17 rejected(FAIL)=3"}
+{"t":14.432513,"wall":"2026-12-24T07:57:41.559","link":"gw","dir":"info","text":"queue_full events (production blocked): 0"}
+{"t":14.432658,"wall":"2026-12-24T07:57:41.559","link":"tcp","dir":"evt","event":"disconnected"}

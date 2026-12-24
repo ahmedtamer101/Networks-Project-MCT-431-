@@ -1,0 +1,45 @@
+[   0.001] log file: D:\s7\networks\project-bonus-untested\results\logs\20261224_075723_crypt_on_gateway.jsonl
+[   0.003] production link to B: ENCRYPTED (AES-128-GCM)
+[   0.004] waiting for A (serial) and B (Wi-Fi TCP) heartbeats ...
+[   0.771] A connected (heartbeat OK)
+[   1.009] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=297ms B_hb=Nonems
+[   2.015] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=304ms B_hb=Nonems
+[   3.034] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=323ms B_hb=Nonems
+[   4.036] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=324ms B_hb=37ms
+[   4.097] STATE Idle -> Running
+[   4.099] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 21..40
+[   4.154] B connected (heartbeat OK)
+[   4.928] part 1 (job 21): PASS   [1/20]
+[   5.043] Running produced=1 inspected=1 PASS=1 FAIL=0 queue=0/16 A_hb=331ms B_hb=63ms
+[   5.436] part 2 (job 22): PASS   [2/20]
+[   5.927] part 3 (job 23): PASS   [3/20]
+[   6.056] Running produced=3 inspected=3 PASS=3 FAIL=0 queue=0/16 A_hb=344ms B_hb=74ms
+[   6.428] part 4 (job 24): FAIL   [4/20]
+[   6.933] part 5 (job 25): PASS   [5/20]
+[   7.072] Running produced=5 inspected=5 PASS=4 FAIL=1 queue=0/16 A_hb=360ms B_hb=90ms
+[   7.434] part 6 (job 26): PASS   [6/20]
+[   7.945] part 7 (job 27): PASS   [7/20]
+[   8.085] Running produced=7 inspected=7 PASS=6 FAIL=1 queue=0/16 A_hb=374ms B_hb=105ms
+[   8.429] part 8 (job 28): PASS   [8/20]
+[   8.930] part 9 (job 29): PASS   [9/20]
+[   9.092] Running produced=9 inspected=9 PASS=8 FAIL=1 queue=0/16 A_hb=380ms B_hb=113ms
+[   9.438] part 10 (job 30): PASS   [10/20]
+[   9.946] part 11 (job 31): FAIL   [11/20]
+[  10.094] Running produced=11 inspected=11 PASS=9 FAIL=2 queue=0/16 A_hb=382ms B_hb=109ms
+[  10.431] part 12 (job 32): PASS   [12/20]
+[  10.929] part 13 (job 33): PASS   [13/20]
+[  11.097] Running produced=13 inspected=13 PASS=11 FAIL=2 queue=0/16 A_hb=385ms B_hb=114ms
+[  11.428] part 14 (job 34): PASS   [14/20]
+[  11.932] part 15 (job 35): PASS   [15/20]
+[  12.111] Running produced=16 inspected=15 PASS=13 FAIL=2 queue=1/16 A_hb=399ms B_hb=121ms
+[  12.435] part 16 (job 36): PASS   [16/20]
+[  12.929] part 17 (job 37): PASS   [17/20]
+[  13.111] Running produced=18 inspected=17 PASS=15 FAIL=2 queue=0/16 A_hb=399ms B_hb=128ms
+[  13.472] part 18 (job 38): FAIL   [18/20]
+[  13.930] part 19 (job 39): PASS   [19/20]
+[  14.112] Running produced=20 inspected=19 PASS=16 FAIL=3 queue=0/16 A_hb=400ms B_hb=126ms
+[  14.432] part 20 (job 40): PASS   [20/20]
+[  14.432] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  14.432] STATE Running -> Idle
+[  14.432] RESULT: complete. target=20 inspected=20 accepted(PASS)=17 rejected(FAIL)=3
+[  14.433] queue_full events (production blocked): 0

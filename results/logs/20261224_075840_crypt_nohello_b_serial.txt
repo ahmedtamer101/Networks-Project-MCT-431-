@@ -1,0 +1,2 @@
+[89890] Gateway connected from 192.168.137.1
+[89903] ENCRYPT expected the gateway's hello, got something else (gateway without --encrypt-b?): closing

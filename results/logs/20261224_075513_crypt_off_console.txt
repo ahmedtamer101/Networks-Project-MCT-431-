@@ -1,0 +1,44 @@
+[   0.000] log file: D:\s7\networks\project-bonus-untested\results\logs\20261224_075513_crypt_off_gateway.jsonl
+[   0.002] waiting for A (serial) and B (Wi-Fi TCP) heartbeats ...
+[   0.523] A connected (heartbeat OK)
+[   1.004] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=508ms B_hb=Nonems
+[   2.013] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=516ms B_hb=Nonems
+[   3.028] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=532ms B_hb=Nonems
+[   4.036] Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=539ms B_hb=46ms
+[   4.140] B connected (heartbeat OK)
+[   4.140] STATE Idle -> Running
+[   4.140] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 1..20
+[   4.983] part 1 (job 1): PASS   [1/20]
+[   5.041] Running produced=1 inspected=1 PASS=1 FAIL=0 queue=0/16 A_hb=544ms B_hb=61ms
+[   5.468] part 2 (job 2): PASS   [2/20]
+[   5.988] part 3 (job 3): PASS   [3/20]
+[   6.050] Running produced=3 inspected=3 PASS=3 FAIL=0 queue=0/16 A_hb=553ms B_hb=62ms
+[   6.477] part 4 (job 4): FAIL   [4/20]
+[   6.992] part 5 (job 5): PASS   [5/20]
+[   7.054] Running produced=5 inspected=5 PASS=4 FAIL=1 queue=0/16 A_hb=557ms B_hb=66ms
+[   7.484] part 6 (job 6): PASS   [6/20]
+[   7.985] part 7 (job 7): PASS   [7/20]
+[   8.066] Running produced=7 inspected=7 PASS=6 FAIL=1 queue=0/16 A_hb=569ms B_hb=82ms
+[   8.471] part 8 (job 8): PASS   [8/20]
+[   8.994] part 9 (job 9): PASS   [9/20]
+[   9.081] Running produced=9 inspected=9 PASS=8 FAIL=1 queue=0/16 A_hb=584ms B_hb=87ms
+[   9.470] part 10 (job 10): PASS   [10/20]
+[   9.988] part 11 (job 11): FAIL   [11/20]
+[  10.082] Running produced=11 inspected=11 PASS=9 FAIL=2 queue=0/16 A_hb=585ms B_hb=96ms
+[  10.473] part 12 (job 12): PASS   [12/20]
+[  10.971] part 13 (job 13): PASS   [13/20]
+[  11.096] Running produced=13 inspected=13 PASS=11 FAIL=2 queue=0/16 A_hb=599ms B_hb=108ms
+[  11.468] part 14 (job 14): PASS   [14/20]
+[  11.977] part 15 (job 15): PASS   [15/20]
+[  12.104] Running produced=15 inspected=15 PASS=13 FAIL=2 queue=0/16 A_hb=607ms B_hb=108ms
+[  12.472] part 16 (job 16): PASS   [16/20]
+[  12.970] part 17 (job 17): PASS   [17/20]
+[  13.119] Running produced=17 inspected=17 PASS=15 FAIL=2 queue=0/16 A_hb=622ms B_hb=124ms
+[  13.491] part 18 (job 18): FAIL   [18/20]
+[  14.010] part 19 (job 19): PASS   [19/20]
+[  14.123] Running produced=19 inspected=19 PASS=16 FAIL=3 queue=0/16 A_hb=626ms B_hb=113ms
+[  14.470] part 20 (job 20): PASS   [20/20]
+[  14.470] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  14.470] STATE Running -> Idle
+[  14.470] RESULT: complete. target=20 inspected=20 accepted(PASS)=17 rejected(FAIL)=3
+[  14.471] queue_full events (production blocked): 0
