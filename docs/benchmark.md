@@ -55,7 +55,7 @@ Options: `--serial COM6`, `--b-host station-b.local` (or B's IP), `--deadline-ms
 | Preset | Runs | Contents |
 |---|---|---|
 | `normal` | 108 | 6 protocols x payload 16/64/128 B x 10 and 50 msg/s x 3 repetitions, 500 messages each |
-| `fault` | 24 | 6 protocols x 4 faults, 64 B, 10 msg/s, 500 messages, a fault at seq 25, 75, 125, ... (10 per run) |
+| `fault` | 24 | 6 protocols x 4 faults, 64 B, 10 msg/s, 500 messages, a fault at seq 25, 75, 125, ... (10 per run). With `--reps 3 --first-rep 2` and a new campaign name: repetitions 2 and 3 only (48 runs) |
 | `smoke` | 6 | 6 protocols, 64 B, 10 msg/s, 20 messages |
 | `smoke_fault` | 24 | 6 protocols x 4 faults, 20 messages, a fault at seq 5, 12, 19 |
 
@@ -63,7 +63,7 @@ Order: repetition 1 of every condition, then repetition 2, then 3, so slow chang
 Time needed for `normal`, rough (it depends on the achieved rates): 500 messages at 10 msg/s take 50 s, at 50 msg/s at least 10 s; 54 runs of each, so about an hour or more.
 
 ## 3. Method
-- **Stop-and-wait.** One request is outstanding at a time. The next one is sent at `max(previous scheduled time + 1/rate, end of the previous request)`. So the requested rate is never exceeded and nothing is sent in bursts to "catch up". When answers are slower than `1/rate` (for example 20 ms at 50 msg/s) the **achieved** rate is lower than the requested one; it is always computed and recorded.
+- **Stop-and-wait.** One request is outstanding at a time. The next one is sent at `max(previous scheduled time + 1/rate, end of the previous request)`. So nothing is sent in bursts to "catch up", and over a whole run the achieved rate does not go above the requested one (no run of `main` or the fault campaigns did). One gap can be a little shorter than `1/rate` right after a late send, because the next send keeps its own schedule. When answers are slower than `1/rate` (for example 20 ms at 50 msg/s) the **achieved** rate is lower than the requested one; it is always computed and recorded.
 - **Deadline:** 1000 ms per request (`deadline_ms`, recorded). An answer after the deadline does not count as success.
 - **One clock.** Every time is `time.perf_counter()` on the gateway PC. RTT = time the answer arrived minus time just before the send. Device clocks are never used.
 - **Accurate pacing on Windows** (`gateway/s7gw/bench/timing.py`): during a run the gateway asks Windows for a 1 ms timer (`timeBeginPeriod(1)`), sleeps until 1.5 ms before the send time and busy-waits the rest, raises the benchmark thread's priority, and shortens Python's thread switch interval to 0.5 ms. The pacing error of every message (`t_send - t_sched`) is saved, and its 95th percentile and maximum are in the summary.
@@ -134,6 +134,8 @@ A single junk piece right after opening is normal: if A is in the middle of a he
 - Hotspot round trips vary by themselves (a 20-packet ping to B on 2026-12-24: 4 to 20 ms, average 8 ms; not part of any CSV). Repetitions and the interleaved order are there for this reason.
 - The ESP32 MQTT library waits for the broker's PUBACK inside a QoS 1 publish, so B is blocked until the broker has acknowledged its answer. The broker forwards the answer to the gateway at the same time, so this does not lengthen the measured RTT; it only means B could not take the next request sooner (with stop-and-wait it never has to).
 - Recovery times for the `disconnect` fault are reconnects started by the gateway itself, not real outages.
+- **USB serial at 50 msg/s does not reach 50 msg/s even when its RTT is below 20 ms (64 B).** The raw rows show the reason: the serial `write()` call sometimes returns only about 57 ms after the send started, although the answer was already back after about 16 ms (`t_delivery_ms` against `rtt_ms`). The send loop waits for `write()`, so the next request is late. The RTT is still correct (the reader thread time-stamps the answer). Cause inside the Windows USB-serial driver: not known. Counts per size: `docs/report/figures/numbers.json`, `serial_write_delay`.
+- In `omit` fault runs the achieved rate is about 8.5 msg/s instead of 10: the gateway waits the full deadline for each request it did not send.
 - **Known limitation: with the broker stopped, station B's TCP, UDP and Modbus responders stall (measured 2026-12-24, firmware `75c16fa`).** B runs all four benchmark responders in one task (`benchTask` in `firmware/station_b/src/bench.cpp`). When the broker is not running, B tries to reconnect to MQTT every 3 s, and each `mqtt.connect()` blocks for about 3 s, because the gateway PC does not answer the SYN to port 1883 at all (no refusal; a Wireshark capture on the hotspot shows the SYN and its retransmission 3 s later with no reply). While it waits, the other responders wait too. Evidence:
   - Same 20-message TCP run (64 B, 10 msg/s): broker running `cap_tcp_brokerup` 20/20 ok, median 12.45 ms, 10.0 msg/s; broker stopped `cap_tcp_brokerdown` 3/20 ok, 15 late, 1.1 msg/s. The four earlier runs `cap_tcp` to `cap_tcp4` (3, 2, 3 and 3 of 20 ok) were made with the broker stopped too.
   - B's debug log of the test: `results/logs/20261224_053000_station_b_broker_down.txt` (`BENCH mqtt: disconnected`, then `cannot connect ... lastError -3`).
@@ -168,9 +170,11 @@ Missing, corrupted, duplicate, late: 0 in every run. Pacing error (send - schedu
 Note: in that run the pacing error was larger (p95 2.972 ms, maximum 4.497 ms) than from the command line (p95 at most 0.297 ms), because the server process has more busy threads (web page, MQTT status). **Run the full matrix from the command line.**
 
 Station B's debug output during these tests: `results/logs/20261224_021404_station_b_serial_smoke.txt` (its `BENCH counts` lines match the requests above; see the open issue in section 7 about the repeated lines at 02:14:10-02:14:12).
-**The full matrix and the full fault campaign were run (2026-12-24, commit `540e1bf`).** Both were run from the command line with firmware `75c16fa` on both boards, gateway `1722fba`, hotspot Wi-Fi:
+**The full matrix and the full fault campaign were run (2026-12-24, results committed in `540e1bf`).** Both were run from the command line with firmware `75c16fa` on both boards, gateway `1722fba`, hotspot Wi-Fi:
 - `--preset normal`, campaign `main`: 108/108 runs finished, 500/500 answers ok in every run, `n_duplicate` = 0 in all 18 serial runs. Data: `results/bench/main/`.
 - `--preset fault`, campaign `faults`: 24/24 runs finished, tallies as expected. Data: `results/bench/faults/`.
-The raw CSVs are saved unchanged. Not done yet: analysis, comparison plots, the protocol choice, and the Wireshark captures (`docs/wireshark_captures.md`).
+- `--preset fault --reps 3 --first-rep 2`, campaign `faults_rep23`: fault repetitions 2 and 3 (48 runs), in a new folder so the first fault results stay unchanged. Data: `results/bench/faults_rep23/`.
+
+The raw CSVs are saved unchanged. Analysis, plots, the protocol choice and the interpretation are in the report (`docs/report/MCT431_M2_Report.docx`, built by `bench/analyze.py` and `docs/report/build_report.py`). The Wireshark captures are listed in `docs/wireshark_captures.md`.
 
 **Bad evidence runs (broker stopped, see the limitation in section 8; real data, not for comparison):** `results/bench/cap_tcp`, `cap_tcp2`, `cap_tcp3`, `cap_tcp4` (3, 2, 3, 3 of 20 ok) and `cap_tcp_brokerdown` (3 of 20). `cap_tcp_brokerup` (20/20) is the same test with the broker running. Their folders and logs in `results/logs/` are kept unchanged.

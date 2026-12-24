@@ -69,6 +69,15 @@ If the ports changed, check `pio device list`. If `station-b.local` does not res
 
 Using the page: type batch size, cycle time, inspection time, **N and K** (left empty on purpose: the examiner gives them), press **Start**. Status updates by itself. In Fault the page shows the reason; **Stop** acknowledges it. Mode can only change while Idle and while no benchmark runs. In **Benchmarking** mode the batch form is replaced by the benchmark panel (one run, or a whole resumable matrix) and a live benchmark table; production Start is refused in that mode. See `docs/benchmark.md`.
 
+What the page shows (made to be readable on a projector, 1280x720 and up; it loads nothing from the internet):
+- **Line state**: a large Idle / Running / Paused / Fault block (grey / green / amber / red, each with its own symbol, so it does not rely on colour alone). It shows the fault reason and, at the end of a batch, the final accepted and rejected counts.
+- **Batch counts**: produced, inspected, accepted (PASS) and rejected (FAIL), plus a bar with the PASS/FAIL share.
+- **Station A and B cards**: Connected, STALE (no heartbeat for more than 3 s, with the age) or Not connected; also the cycle time, inspection time and N, K of the running batch.
+- **Inspection queue**: level against capacity, a "FULL: production blocked" flag (the full-queue policy), and the level over the last 2 minutes.
+- **Results by part**: one box per part. PASS is green; FAIL is red with an ✕; waiting parts are blue. Below it is the list of rejected part ids, which the examiner can compare with the N, K rule. Results that arrived before the page was opened are counted but shown grey.
+- **Event log**: part results, state changes, station connect/stale, queue full, the answer to each command the page sent (accepted or rejected, with the reason), benchmark runs finished. Results can be hidden with the "part results" box.
+- If the WebSocket to the gateway drops, a red banner says the values are old, the dashboard is greyed out and the stations show "Unknown" until it reconnects.
+
 ## Tests
 ### A. Security test (needs the broker and the gateway running; devices not needed)
 ```
@@ -91,6 +100,12 @@ Open the page on the laptop and press Pause/Resume there; the PC's browser follo
 python -I -m unittest discover -s gateway/tests -t gateway -v
 ```
 
+### E. The page with fake data (no boards, no COM ports, no broker)
+```
+python -I bench\dashboard_demo.py
+```
+Open `http://127.0.0.1:8090` (it listens on this PC only, on port 8090, so it never clashes with the real gateway on 8080). The page, its HTTP/WebSocket routes and the command checks are the real ones; the gateway behind them is a simulation. Verdicts and benchmark numbers are **random**: they are not measurements, are never written to a file, and the page shows a yellow "DEMO - FAKE DATA" banner the whole time. Do not use its screenshots as evidence. To try the fault displays, in a second window: `curl -X POST http://127.0.0.1:8090/demo/b_silent` (B stops its heartbeats, so a running batch goes to Fault), `.../demo/heal`, `.../demo/fault`.
+
 ## MQTT by hand (optional, second laptop)
 With any MQTT client, server `192.168.137.1` port `1883`:
 - user `viewer` can only **read** `s7/gw/#` (status, events). Try: `mosquitto_sub -h 192.168.137.1 -u viewer -P <password from secrets.json> -t "s7/gw/#" -v`
@@ -108,6 +123,15 @@ Everything below ran once, with the page driven by hand. Files are in `results/l
 | Second laptop | Opened the page, WebSocket connected (2 clients), Pause and Resume accepted. | `..._server_console.txt`, `..._operator_cmds.jsonl` |
 
 What the page tests do **not** prove: nobody recorded the browser screen, so what the page looked like is not in the evidence; only what the gateway received and did is.
+
+### New dashboard, real batch (2026-12-24 07:34, real boards, real broker, hotspot)
+Page from the `bonus-dashboard` merge (`b48f4a7`); firmware `75c16fa` on A and B (from their heartbeats). Started by hand from the page in the browser on this PC (`who` = 127.0.0.1); a second browser (192.168.137.216) was also connected.
+
+| Test | Result | Evidence |
+|---|---|---|
+| 20 parts, cycle 500 ms, inspection 300 ms, N=7, K=3 | 17 PASS, 3 FAIL. **FAIL = parts 4, 11, 18** (jobs 6396, 6403, 6410), as the rule gives. Job ids 6393..6412. Took 10.35 s. `verify_server_log.py`: all 6 checks OK (one result per job, every verdict matches the rule with B's own N/K echo, counts add up, delivery + acceptance + completion once per job with no retry, no duplicate results). | `results/logs/20261224_073228_gateway.jsonl`, `..._operator_cmds.jsonl`, `..._server_verify.json`, `..._server_console.txt` |
+
+Found in this test and fixed: a page opened **after** a batch shows the counts correctly but cannot know the individual results (they are only pushed live). It said "Rejected part ids: none yet" next to 3 rejected parts. It now says the ids are not known on that page and points to the count. Again, nobody recorded the operator's screen; the gateway log is the evidence.
 
 ### Fixed (2026-12-24, see `docs/benchmark.md`): junk bytes when the USB serial port is opened
 The gateway now throws away what the port holds right after opening (plus anything arriving in the first 0.1 s) and logs how many bytes that was (`port_open` event, `discarded_bytes`). Junk that still arrives is logged as a **count**: at most one `junk` line per second with the number of pieces, the reasons and one sample, instead of one line per piece. The original description, kept for the record:

@@ -7,6 +7,7 @@
 //     reject (FAIL) when (part_id + K) mod N == 0, else PASS.
 // N and K are never stored in firmware; they arrive at run time in a `set_rule` command.
 // The benchmark responders (TCP 5001, UDP 5002, MQTT, Modbus 502) are in bench.cpp, in their own task.
+// Password-protected wireless update (OTA, only if secrets.h has OTA_PASS) is in ota.cpp, own task.
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <ESPmDNS.h>
@@ -14,6 +15,7 @@
 #include <idtable.h>
 #include <lenframe.h>
 #include "bench.h"
+#include "ota.h"
 #include "secrets.h"
 #include "bonus_config.h"  // UNTESTED bonus switches, all OFF by default
 #if SAFE_IDLE_ENABLE
@@ -356,9 +358,23 @@ void setup() {
   server.setNoDelay(true);
   logf("TCP server listening on port %u", PORT_PROD);
   benchStart();
+  otaStart();
 }
 
 void loop() {
+  // A wireless update is being written: no production. Close the link so the gateway sees B
+  // disconnect (-> Fault, unfinished jobs not counted) and refuse new connections until reboot.
+  if (otaActive) {
+    if (client) {
+      logf("OTA: closing the production link");
+      client.stop();
+    }
+    WiFiClient nc = server.accept();
+    if (nc) nc.stop();
+    delay(10);
+    return;
+  }
+
   // A new connection from the gateway replaces the old one (the old one may be half-dead).
   WiFiClient nc = server.accept();
   if (nc) {
