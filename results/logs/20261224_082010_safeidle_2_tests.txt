@@ -1,0 +1,7 @@
+08:20:10 phase 2
+08:20:17 [PASS] server up  
+08:20:19 [PASS] 2. long-inspection batch started  accepted
+08:20:25 [PASS] 2. safe idle (link_lost) about 3 s after the gateway stopped  3.17 s from killing the server to B's log line (PC clock)
+08:20:31 [PASS] 2. job stopped before its verdict  [149669] SAFEIDLE job=6599 part=1 stopped before its verdict
+08:20:31 [PASS] 2. no VERDICT for it  
+08:20:31 5/5 checks passed

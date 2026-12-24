@@ -1,0 +1,7 @@
+08:25:58 phase F
+08:26:03 [PASS] server up (default times)  
+08:26:05 [PASS] F. batch accepted  
+08:26:17 [PASS] F. dashboard batch N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:26:17    B firmware in heartbeat: fd30584
+08:26:17    B boot/safe idle lines: []
+08:26:17 3/3 checks passed

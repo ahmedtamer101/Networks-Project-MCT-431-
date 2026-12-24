@@ -1,0 +1,67 @@
+{"t":0.010256,"wall":"2026-12-24T08:18:04.002","link":"gw","dir":"evt","event":"run_config","args":{"serial":"COM6","b_host":"station-b.local","b_port":5000,"http_host":"0.0.0.0","http_port":8080,"queue_cap":16,"secrets":null,"mqtt_host":null,"mqtt_port":null,"no_mqtt":false,"no_devices":false,"log_dir":null,"encrypt_b":true,"modbus_poll_ms":10.0},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5}}
+{"t":0.0104,"wall":"2026-12-24T08:18:04.002","link":"gw","dir":"info","text":"gateway log: D:\\s7\\networks\\project\\results\\logs\\20261224_081803_gateway.jsonl"}
+{"t":0.012525,"wall":"2026-12-24T08:18:04.005","link":"gw","dir":"info","text":"operator command log (accepted + rejected): D:\\s7\\networks\\project\\results\\logs\\20261224_081803_operator_cmds.jsonl"}
+{"t":0.012688,"wall":"2026-12-24T08:18:04.005","link":"gw","dir":"info","text":"production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext."}
+{"t":0.016216,"wall":"2026-12-24T08:18:04.008","link":"gw","dir":"info","text":"web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)"}
+{"t":0.04004,"wall":"2026-12-24T08:18:04.032","link":"gw","dir":"info","text":"MQTT: connected to 127.0.0.1:1883, listening on s7/op/cmd"}
+{"t":0.129791,"wall":"2026-12-24T08:18:04.122","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.854317,"wall":"2026-12-24T08:18:04.846","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21910,"up_ms":21911133,"state":"Idle","fw":"75c16fa"}}
+{"t":1.039294,"wall":"2026-12-24T08:18:05.031","link":"gw","dir":"info","text":"A connected (heartbeat OK)"}
+{"t":1.039409,"wall":"2026-12-24T08:18:05.031","link":"gw","dir":"evt","event":"connected","dev":"A"}
+{"t":1.854584,"wall":"2026-12-24T08:18:05.847","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21911,"up_ms":21912133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.142397,"wall":"2026-12-24T08:18:06.134","link":"gw","dir":"info","text":"WebSocket client connected (127.0.0.1), 1 now"}
+{"t":2.854337,"wall":"2026-12-24T08:18:06.846","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21912,"up_ms":21913133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.9515,"wall":"2026-12-24T08:18:06.944","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":2.951548,"wall":"2026-12-24T08:18:06.944","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":3.854429,"wall":"2026-12-24T08:18:07.846","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21913,"up_ms":21914133,"state":"Idle","fw":"75c16fa"}}
+{"t":3.957591,"wall":"2026-12-24T08:18:07.950","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":12488,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}}
+{"t":4.139736,"wall":"2026-12-24T08:18:08.132","link":"gw","dir":"info","text":"B connected (heartbeat OK)"}
+{"t":4.139774,"wall":"2026-12-24T08:18:08.132","link":"gw","dir":"evt","event":"connected","dev":"B"}
+{"t":4.854413,"wall":"2026-12-24T08:18:08.846","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21914,"up_ms":21915133,"state":"Idle","fw":"75c16fa"}}
+{"t":4.964963,"wall":"2026-12-24T08:18:08.957","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":13489,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}}
+{"t":5.854408,"wall":"2026-12-24T08:18:09.846","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21915,"up_ms":21916133,"state":"Idle","fw":"75c16fa"}}
+{"t":5.968199,"wall":"2026-12-24T08:18:09.960","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":14491,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}}
+{"t":6.048784,"wall":"2026-12-24T08:18:10.041","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_rule","cmd_id":120,"N":7,"K":3}}
+{"t":6.048987,"wall":"2026-12-24T08:18:10.041","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":120,"attempt":1}
+{"t":6.0784,"wall":"2026-12-24T08:18:10.070","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":120,"status":"accepted"}}
+{"t":6.078492,"wall":"2026-12-24T08:18:10.071","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":120,"dup":false}
+{"t":6.09151,"wall":"2026-12-24T08:18:10.084","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":120,"result":"applied"}}
+{"t":6.0916,"wall":"2026-12-24T08:18:10.084","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":120}
+{"t":6.092012,"wall":"2026-12-24T08:18:10.084","link":"tcp","dir":"tx","msg":{"v":1,"type":"set_inspect_ms","cmd_id":121,"ms":5000}}
+{"t":6.09212,"wall":"2026-12-24T08:18:10.084","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"cmd","id":121,"attempt":1}
+{"t":6.121573,"wall":"2026-12-24T08:18:10.114","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":121,"status":"accepted"}}
+{"t":6.121665,"wall":"2026-12-24T08:18:10.114","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"cmd","id":121,"dup":false}
+{"t":6.131815,"wall":"2026-12-24T08:18:10.124","link":"tcp","dir":"rx","msg":{"v":1,"type":"done","cmd_id":121,"result":"applied"}}
+{"t":6.131884,"wall":"2026-12-24T08:18:10.124","link":"gw","dir":"evt","event":"completion","dev":"B","kind":"cmd","id":121}
+{"t":6.132216,"wall":"2026-12-24T08:18:10.124","link":"serial","dir":"tx","msg":{"v":1,"type":"set_cycle_ms","cmd_id":122,"ms":500}}
+{"t":6.13269,"wall":"2026-12-24T08:18:10.125","link":"gw","dir":"evt","event":"delivery","dev":"A","kind":"cmd","id":122,"attempt":1}
+{"t":6.144198,"wall":"2026-12-24T08:18:10.136","link":"serial","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":122,"status":"accepted"}}
+{"t":6.144298,"wall":"2026-12-24T08:18:10.136","link":"gw","dir":"evt","event":"acceptance","dev":"A","kind":"cmd","id":122,"dup":false}
+{"t":6.148435,"wall":"2026-12-24T08:18:10.140","link":"serial","dir":"rx","msg":{"v":1,"type":"done","cmd_id":122,"result":"applied"}}
+{"t":6.148512,"wall":"2026-12-24T08:18:10.141","link":"gw","dir":"evt","event":"completion","dev":"A","kind":"cmd","id":122}
+{"t":6.14858,"wall":"2026-12-24T08:18:10.141","link":"gw","dir":"info","text":"STATE Idle -> Running"}
+{"t":6.148594,"wall":"2026-12-24T08:18:10.141","link":"gw","dir":"evt","event":"state","old":"Idle","new":"Running"}
+{"t":6.149525,"wall":"2026-12-24T08:18:10.142","link":"gw","dir":"info","text":"BATCH START target=6 cycle=500ms inspect=5000ms N=7 K=3 job_ids 6513..6518"}
+{"t":6.149823,"wall":"2026-12-24T08:18:10.142","link":"serial","dir":"tx","msg":{"v":1,"type":"start","cmd_id":123,"target":6,"job_base":6512}}
+{"t":6.150165,"wall":"2026-12-24T08:18:10.142","link":"gw","dir":"evt","event":"delivery","dev":"A","kind":"cmd","id":123,"attempt":1}
+{"t":6.162945,"wall":"2026-12-24T08:18:10.155","link":"serial","dir":"rx","msg":{"v":1,"type":"ack","cmd_id":123,"status":"accepted"}}
+{"t":6.163045,"wall":"2026-12-24T08:18:10.155","link":"gw","dir":"evt","event":"acceptance","dev":"A","kind":"cmd","id":123,"dup":false}
+{"t":6.167281,"wall":"2026-12-24T08:18:10.159","link":"serial","dir":"rx","msg":{"v":1,"type":"done","cmd_id":123,"result":"applied"}}
+{"t":6.167374,"wall":"2026-12-24T08:18:10.159","link":"gw","dir":"evt","event":"completion","dev":"A","kind":"cmd","id":123}
+{"t":6.167689,"wall":"2026-12-24T08:18:10.160","link":"gw","dir":"info","text":"operator command accepted (http): action=start cmd_id=None"}
+{"t":6.66199,"wall":"2026-12-24T08:18:10.654","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":6513,"part_id":1}}
+{"t":6.662333,"wall":"2026-12-24T08:18:10.654","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":6513,"status":"accepted"}}
+{"t":6.666842,"wall":"2026-12-24T08:18:10.659","link":"tcp","dir":"tx","msg":{"v":1,"type":"job","job_id":6513,"part_id":1}}
+{"t":6.667253,"wall":"2026-12-24T08:18:10.659","link":"gw","dir":"evt","event":"delivery","dev":"B","kind":"job","id":6513,"attempt":1}
+{"t":6.693614,"wall":"2026-12-24T08:18:10.686","link":"tcp","dir":"rx","msg":{"v":1,"type":"ack","job_id":6513,"status":"accepted"}}
+{"t":6.693805,"wall":"2026-12-24T08:18:10.686","link":"gw","dir":"evt","event":"acceptance","dev":"B","kind":"job","id":6513,"dup":false}
+{"t":6.854849,"wall":"2026-12-24T08:18:10.847","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21916,"up_ms":21917133,"state":"Running","fw":"75c16fa"}}
+{"t":6.961696,"wall":"2026-12-24T08:18:10.954","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":15492,"state":"Running","rule_set":true,"busy":true,"fw":"0a4bd77","rssi":-15}}
+{"t":7.161154,"wall":"2026-12-24T08:18:11.153","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":6514,"part_id":2}}
+{"t":7.161304,"wall":"2026-12-24T08:18:11.153","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":6514,"status":"accepted"}}
+{"t":7.661396,"wall":"2026-12-24T08:18:11.653","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":6515,"part_id":3}}
+{"t":7.661682,"wall":"2026-12-24T08:18:11.654","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":6515,"status":"accepted"}}
+{"t":7.854772,"wall":"2026-12-24T08:18:11.847","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":21917,"up_ms":21918133,"state":"Running","fw":"75c16fa"}}
+{"t":7.970477,"wall":"2026-12-24T08:18:11.962","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":16492,"state":"Running","rule_set":true,"busy":true,"fw":"0a4bd77","rssi":-13}}
+{"t":8.161357,"wall":"2026-12-24T08:18:12.153","link":"serial","dir":"rx","msg":{"v":1,"type":"part","job_id":6516,"part_id":4}}
+{"t":8.161622,"wall":"2026-12-24T08:18:12.154","link":"serial","dir":"tx","msg":{"v":1,"type":"ack","job_id":6516,"status":"accepted"}}

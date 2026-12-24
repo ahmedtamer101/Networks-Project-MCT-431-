@@ -1,0 +1,15 @@
+08:22:17 phase B
+08:22:22 [PASS] server up (B built with 30 s inactivity)  
+08:22:24 [PASS] 5. a batch first, so the timer starts from real work  
+08:22:36 [PASS] 5. batch N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:22:36    gateway idle now ...
+08:23:05 [PASS] 5. B entered safe idle (inactive)  30.0 s after the last job (B's clock)
+08:23:07 [PASS] 5. heartbeat says SafeIdle / inactive  state=SafeIdle safe_idle=inactive rule_set=False
+08:23:10 [PASS] L. new batch re-arms B  
+08:23:15 [PASS] L. pause  Paused
+08:23:52    resume after 35 s: accepted Running
+08:23:54 [PASS] L. B refuses the next job, gateway goes to Fault  job 6635 (part 11) not completed: safe_idle
+08:23:56 [PASS] L. operator stop: Fault -> Idle  Idle
+08:24:00 [PASS] L. next batch accepted  accepted 
+08:24:11 [PASS] L. recovery batch N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:24:11 11/11 checks passed

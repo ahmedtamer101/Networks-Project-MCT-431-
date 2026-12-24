@@ -1,0 +1,11 @@
+[   0.010] gateway log: D:\s7\networks\project\results\logs\20261224_082011_gateway.jsonl
+[   0.011] operator command log (accepted + rejected): D:\s7\networks\project\results\logs\20261224_082011_operator_cmds.jsonl
+[   0.011] production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext.
+[   0.014] web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)
+[   0.035] MQTT: connected to 127.0.0.1:1883, listening on s7/op/cmd
+[   0.525] A connected (heartbeat OK)
+[   0.833] WebSocket client connected (127.0.0.1), 1 now
+[   4.100] B connected (heartbeat OK)
+[   8.348] STATE Idle -> Running
+[   8.348] BATCH START target=6 cycle=500ms inspect=5000ms N=7 K=3 job_ids 6599..6604
+[   8.368] operator command accepted (http): action=start cmd_id=None

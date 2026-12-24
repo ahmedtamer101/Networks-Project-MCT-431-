@@ -1,0 +1,1 @@
+{"t":6.160469,"wall":"2026-12-24T08:26:05.814","link":"op","dir":"cmd","source":"http","who":"127.0.0.1","action":"start","cmd_id":null,"status":"accepted","reason":null,"detail":null,"dup":false,"raw":"{\"target\": 20, \"cycle_ms\": 500, \"inspect_ms\": 300, \"N\": 7, \"K\": 3}"}

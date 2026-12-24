@@ -1,0 +1,24 @@
+[136113] BENCH mqtt: connected to 192.168.137.1:1883 as station_b
+[139040] Gateway connected from 192.168.137.1
+[139059] ENCRYPT session up
+[140045] TX {"v":1,"type":"hb","dev":"station_b","seq":68,"up_ms":140041,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-15}
+[141043] TX {"v":1,"type":"hb","dev":"station_b","seq":69,"up_ms":141040,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}
+[142046] TX {"v":1,"type":"hb","dev":"station_b","seq":70,"up_ms":142042,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}
+[143045] TX {"v":1,"type":"hb","dev":"station_b","seq":71,"up_ms":143042,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}
+[144045] TX {"v":1,"type":"hb","dev":"station_b","seq":72,"up_ms":144042,"state":"SafeIdle","safe_idle":"link_lost","rule_set":false,"busy":false,"fw":"0a4bd77","rssi":-14}
+[144346] RX {"v":1,"type":"set_rule","cmd_id":145,"N":7,"K":3}
+[144349] TX {"v":1,"type":"ack","cmd_id":145,"status":"accepted"}
+[144354] RULE applied N=7 K=3
+[144355] SAFEIDLE leave (new set_rule applied was link_lost)
+[144357] TX {"v":1,"type":"done","cmd_id":145,"result":"applied"}
+[144403] RX {"v":1,"type":"set_inspect_ms","cmd_id":146,"ms":5000}
+[144406] TX {"v":1,"type":"ack","cmd_id":146,"status":"accepted"}
+[144411] INSPECT time set to 5000 ms
+[144413] TX {"v":1,"type":"done","cmd_id":146,"result":"applied"}
+[144967] RX {"v":1,"type":"job","job_id":6599,"part_id":1}
+[144970] TX {"v":1,"type":"ack","job_id":6599,"status":"accepted"}
+[145047] TX {"v":1,"type":"hb","dev":"station_b","seq":73,"up_ms":145044,"state":"Running","rule_set":true,"busy":true,"fw":"0a4bd77","rssi":-15}
+[146047] TX {"v":1,"type":"hb","dev":"station_b","seq":74,"up_ms":146044,"state":"Running","rule_set":true,"busy":true,"fw":"0a4bd77","rssi":-14}
+[149669] SAFEIDLE enter (link_lost): job stopped, rule forgotten, new jobs rejected until a NEW set_rule
+[149669] SAFEIDLE job=6599 part=1 stopped before its verdict
+[155893] BENCH mqtt: disconnected (lastError 0, returnCode 0)

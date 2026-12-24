@@ -1,8 +1,8 @@
 # Optional encryption of the production link B <-> gateway
 
 > **Tested on the boards on 2026-12-24** (section 4), firmware commit `fa72432`. Optional bonus feature, **off by
-> default**. No latency or throughput comparison was made. This says nothing about safe idle / deep sleep, which
-> is still untested.
+> default**. No latency or throughput comparison was made. Safe idle has its own
+> record in [safe_idle.md](safe_idle.md); deep sleep is untested.
 
 ## 1. Scope
 

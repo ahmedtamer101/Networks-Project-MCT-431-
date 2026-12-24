@@ -77,6 +77,8 @@ Open PowerShell windows in the repo root.
    The flag and B's firmware must match: with plaintext firmware on B, leave out `--encrypt-b`. If they differ, B never connects.
 3. Open `http://localhost:8080`. Type batch size, cycle time, inspection time, N and K, and press **Start**. Switch to **Benchmarking** mode to run benchmarks from the page (this also works with `--encrypt-b`; the benchmark ports themselves stay plaintext).
 
+**Safe idle on B** (on, [docs/bonus_untested/safe_idle.md](docs/bonus_untested/safe_idle.md)): after a network drop, or 10 minutes without work, B forgets N and K. The next **Start** sends them again. After a network drop during a batch, or a pause longer than 10 minutes, the gateway goes to Fault: press **Stop**, then **Start** a new batch.
+
 Behaviour (states, full-queue policy, safe state): [docs/policies.md](docs/policies.md). Message formats, MQTT topics and the Modbus register map: [docs/messages.md](docs/messages.md).
 
 ## Tests
@@ -90,9 +92,9 @@ Behaviour (states, full-queue policy, safe state): [docs/policies.md](docs/polic
 | Unplug A / unplug B / hotspot off | `python bench/prod_fault_test.py --scenario unplug_a` (or `unplug_b`, `wifi`) | Fault, recovery batch ok |
 | Check a production log | `python bench/verify_run.py results/logs/<time>_gateway.jsonl` | `OK` |
 
-`prod_fault_test.py` and `b_dup_stale_test.py` speak plaintext to B only: flash B **without** encryption to run them.
+`prod_fault_test.py` and `b_dup_stale_test.py` speak plaintext to B only: flash B **without** encryption to run them (they have not been run with safe idle on).
 
-More in [docs/production_link.md](docs/production_link.md) and [docs/operator_interface.md](docs/operator_interface.md). The optional encryption and its test record: [docs/bonus_untested/encryption.md](docs/bonus_untested/encryption.md) (the folder name is historical; safe idle in it is still untested).
+More in [docs/production_link.md](docs/production_link.md) and [docs/operator_interface.md](docs/operator_interface.md). The optional encryption and its test record: [docs/bonus_untested/encryption.md](docs/bonus_untested/encryption.md) (the folder name is historical).
 
 ## Benchmark
 
