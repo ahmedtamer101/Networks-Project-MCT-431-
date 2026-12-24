@@ -68,12 +68,18 @@ def make_plan(preset=None, **over):
     for f in plan["faults"]:
         if f not in FAULTS:
             raise ValueError(f"unknown fault {f}")
+    # first_rep (optional): run only repetitions first_rep..reps, e.g. to add reps 2-3 to a campaign that
+    # already has rep 1, in a NEW campaign folder. Only stored in the plan when given, so older plan.json
+    # files (which do not have it) still match on resume.
+    fr = plan.get("first_rep", 1)
+    if not (isinstance(fr, int) and 1 <= fr <= plan["reps"]):
+        raise ValueError(f"first_rep must be 1..reps ({plan['reps']})")
     return plan
 
 
 def plan_specs(plan):
     out = []
-    for rep in range(1, plan["reps"] + 1):
+    for rep in range(plan.get("first_rep", 1), plan["reps"] + 1):
         for proto in plan["protocols"]:
             for size in plan["sizes"]:
                 for rate in plan["rates"]:

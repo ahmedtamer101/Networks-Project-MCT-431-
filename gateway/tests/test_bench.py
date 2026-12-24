@@ -263,6 +263,27 @@ class CampaignTests(unittest.TestCase):
                 Campaign(env, "t1", dict(plan, count=6))
 
 
+class PlanTests(unittest.TestCase):
+    def test_first_rep_runs_only_later_reps(self):
+        from s7gw.bench.campaign import plan_specs
+        plan = make_plan("fault", reps=3, first_rep=2)
+        specs = plan_specs(plan)
+        self.assertEqual(len(specs), 48)                                   # 6 protocols x 4 faults x reps 2, 3
+        self.assertEqual({s.rep for s in specs}, {2, 3})
+        self.assertIn("fault-omit_serial_p64_r10_rep2", {s.key for s in specs})
+
+    def test_old_plans_unchanged(self):
+        # first_rep is only stored when given, so plan.json files written before it existed still match
+        self.assertNotIn("first_rep", make_plan("fault"))
+        with open(os.path.join(os.path.dirname(__file__), "..", "..", "results", "bench", "faults", "plan.json")) as f:
+            import json
+            self.assertEqual(json.load(f), make_plan("fault"))
+
+    def test_first_rep_out_of_range(self):
+        with self.assertRaises(ValueError):
+            make_plan("fault", reps=3, first_rep=4)
+
+
 class JunkCounterTests(unittest.TestCase):
     def test_counts_instead_of_one_line_each(self):
         log = EventLog(None, echo=False)

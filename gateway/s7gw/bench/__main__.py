@@ -35,6 +35,7 @@ def parse_args():
     p.add_argument("--sizes", nargs="+", type=int, choices=(16, 64, 128))
     p.add_argument("--rates", nargs="+", type=int)
     p.add_argument("--reps", type=int)
+    p.add_argument("--first-rep", type=int, help="run only repetitions FIRST_REP..reps (use a new campaign name)")
     p.add_argument("--count", type=int)
     p.add_argument("--faults", nargs="+", choices=FAULTS)
     p.add_argument("--fault-first", type=int)
@@ -51,7 +52,8 @@ async def main():
     if not a.preset and not a.protocols:
         print("give --preset or --protocols ...")
         return 1
-    over = dict(protocols=a.protocols, sizes=a.sizes, rates=a.rates, reps=a.reps, count=a.count, faults=a.faults,
+    over = dict(protocols=a.protocols, sizes=a.sizes, rates=a.rates, reps=a.reps, first_rep=a.first_rep,
+                count=a.count, faults=a.faults,
                 fault_first=a.fault_first, fault_every=a.fault_every, deadline_ms=a.deadline_ms)
     if not a.preset:
         over = {**dict(sizes=[64], rates=[10], reps=1, count=20, faults=["none"]), **{k: v for k, v in over.items() if v is not None}}
