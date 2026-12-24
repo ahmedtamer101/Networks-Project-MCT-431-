@@ -1,0 +1,65 @@
+{"t":0.000175,"wall":"2026-12-24T02:14:07.482","link":"gw","dir":"info","text":"log file: D:\\s7\\networks\\project\\results\\logs\\20261224_021407_bench_smoke_20261224.jsonl"}
+{"t":0.112924,"wall":"2026-12-24T02:14:07.595","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":65}
+{"t":0.113113,"wall":"2026-12-24T02:14:07.595","link":"serial","dir":"junk","count":1,"total":1,"reasons":{"not_json":1},"sample_hex":"7465223a2249646c65222c226677223a2237356331366661227d"}
+{"t":1.11308,"wall":"2026-12-24T02:14:08.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":74,"up_ms":75000,"state":"Idle","fw":"75c16fa"}}
+{"t":2.113029,"wall":"2026-12-24T02:14:09.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":75,"up_ms":76000,"state":"Idle","fw":"75c16fa"}}
+{"t":2.957651,"wall":"2026-12-24T02:14:10.440","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000"}
+{"t":3.112997,"wall":"2026-12-24T02:14:10.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":76,"up_ms":77000,"state":"Idle","fw":"75c16fa"}}
+{"t":3.984071,"wall":"2026-12-24T02:14:11.466","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":16370,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-21}}
+{"t":4.039158,"wall":"2026-12-24T02:14:11.521","link":"gw","dir":"info","text":"heartbeats: A fw 75c16fa, B fw 75c16fa, RSSI -21 dBm"}
+{"t":4.079896,"wall":"2026-12-24T02:14:11.562","link":"gw","dir":"info","text":"BENCH campaign 'smoke_20261224': 6 runs planned, 0 already done, 6 to do. Folder: D:\\s7\\networks\\project\\results\\bench\\smoke_20261224"}
+{"t":4.092147,"wall":"2026-12-24T02:14:11.574","link":"bench","dir":"evt","event":"run_start","run_key":"normal_serial_p64_r10_rep1","test_id":39,"campaign":"smoke_20261224"}
+{"t":4.092197,"wall":"2026-12-24T02:14:11.574","link":"gw","dir":"info","text":"BENCH run 1/6 normal_serial_p64_r10_rep1 (test_id 39) ..."}
+{"t":4.113101,"wall":"2026-12-24T02:14:11.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":77,"up_ms":78000,"state":"Idle","fw":"75c16fa"}}
+{"t":4.982776,"wall":"2026-12-24T02:14:12.465","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":17370,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-21}}
+{"t":5.113189,"wall":"2026-12-24T02:14:12.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":78,"up_ms":79000,"state":"Idle","fw":"75c16fa"}}
+{"t":5.989361,"wall":"2026-12-24T02:14:13.471","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":18371,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-28}}
+{"t":6.113388,"wall":"2026-12-24T02:14:13.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":79,"up_ms":80000,"state":"Idle","fw":"75c16fa"}}
+{"t":6.670054,"wall":"2026-12-24T02:14:14.152","link":"bench","dir":"evt","event":"run_done","run_key":"normal_serial_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_serial_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":15.446,"achieved_rate_msg_s":10.0}
+{"t":6.670132,"wall":"2026-12-24T02:14:14.152","link":"gw","dir":"info","text":"BENCH done normal_serial_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 15.446 ms p95 15.638 ms, achieved 10.0 msg/s"}
+{"t":6.67523,"wall":"2026-12-24T02:14:14.157","link":"bench","dir":"evt","event":"run_start","run_key":"normal_tcp_p64_r10_rep1","test_id":40,"campaign":"smoke_20261224"}
+{"t":6.675293,"wall":"2026-12-24T02:14:14.157","link":"gw","dir":"info","text":"BENCH run 2/6 normal_tcp_p64_r10_rep1 (test_id 40) ..."}
+{"t":6.986021,"wall":"2026-12-24T02:14:14.468","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":19372,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":7.113312,"wall":"2026-12-24T02:14:14.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":80,"up_ms":81000,"state":"Idle","fw":"75c16fa"}}
+{"t":7.983841,"wall":"2026-12-24T02:14:15.466","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":20372,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-29}}
+{"t":8.113268,"wall":"2026-12-24T02:14:15.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":81,"up_ms":82000,"state":"Idle","fw":"75c16fa"}}
+{"t":8.98532,"wall":"2026-12-24T02:14:16.467","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":5,"up_ms":21372,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-28}}
+{"t":9.113402,"wall":"2026-12-24T02:14:16.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":82,"up_ms":83000,"state":"Idle","fw":"75c16fa"}}
+{"t":9.264084,"wall":"2026-12-24T02:14:16.746","link":"bench","dir":"evt","event":"run_done","run_key":"normal_tcp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_tcp_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":13.256,"achieved_rate_msg_s":10.0}
+{"t":9.264235,"wall":"2026-12-24T02:14:16.746","link":"gw","dir":"info","text":"BENCH done normal_tcp_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 13.256 ms p95 24.7 ms, achieved 10.0 msg/s"}
+{"t":9.270312,"wall":"2026-12-24T02:14:16.752","link":"bench","dir":"evt","event":"run_start","run_key":"normal_udp_p64_r10_rep1","test_id":41,"campaign":"smoke_20261224"}
+{"t":9.270363,"wall":"2026-12-24T02:14:16.752","link":"gw","dir":"info","text":"BENCH run 3/6 normal_udp_p64_r10_rep1 (test_id 41) ..."}
+{"t":9.984507,"wall":"2026-12-24T02:14:17.466","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":6,"up_ms":22372,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-21}}
+{"t":10.11317,"wall":"2026-12-24T02:14:17.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":83,"up_ms":84000,"state":"Idle","fw":"75c16fa"}}
+{"t":10.983755,"wall":"2026-12-24T02:14:18.465","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":7,"up_ms":23373,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":11.11322,"wall":"2026-12-24T02:14:18.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":84,"up_ms":85000,"state":"Idle","fw":"75c16fa"}}
+{"t":11.711621,"wall":"2026-12-24T02:14:19.193","link":"bench","dir":"evt","event":"run_done","run_key":"normal_udp_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_udp_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":10.986,"achieved_rate_msg_s":10.0}
+{"t":11.711685,"wall":"2026-12-24T02:14:19.193","link":"gw","dir":"info","text":"BENCH done normal_udp_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 10.986 ms p95 19.54 ms, achieved 10.0 msg/s"}
+{"t":11.715765,"wall":"2026-12-24T02:14:19.197","link":"bench","dir":"evt","event":"run_start","run_key":"normal_mqtt_qos0_p64_r10_rep1","test_id":42,"campaign":"smoke_20261224"}
+{"t":11.715811,"wall":"2026-12-24T02:14:19.198","link":"gw","dir":"info","text":"BENCH run 4/6 normal_mqtt_qos0_p64_r10_rep1 (test_id 42) ..."}
+{"t":11.994343,"wall":"2026-12-24T02:14:19.476","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":8,"up_ms":24374,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":12.113349,"wall":"2026-12-24T02:14:19.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":85,"up_ms":86000,"state":"Idle","fw":"75c16fa"}}
+{"t":12.993763,"wall":"2026-12-24T02:14:20.475","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":9,"up_ms":25375,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-23}}
+{"t":13.113315,"wall":"2026-12-24T02:14:20.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":86,"up_ms":87000,"state":"Idle","fw":"75c16fa"}}
+{"t":13.985445,"wall":"2026-12-24T02:14:21.467","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":10,"up_ms":26375,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-28}}
+{"t":14.113347,"wall":"2026-12-24T02:14:21.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":87,"up_ms":88000,"state":"Idle","fw":"75c16fa"}}
+{"t":14.201988,"wall":"2026-12-24T02:14:21.684","link":"bench","dir":"evt","event":"run_done","run_key":"normal_mqtt_qos0_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_mqtt_qos0_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":16.323,"achieved_rate_msg_s":10.0}
+{"t":14.202053,"wall":"2026-12-24T02:14:21.684","link":"gw","dir":"info","text":"BENCH done normal_mqtt_qos0_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 16.323 ms p95 34.104 ms, achieved 10.0 msg/s"}
+{"t":14.206205,"wall":"2026-12-24T02:14:21.688","link":"bench","dir":"evt","event":"run_start","run_key":"normal_mqtt_qos1_p64_r10_rep1","test_id":43,"campaign":"smoke_20261224"}
+{"t":14.206247,"wall":"2026-12-24T02:14:21.688","link":"gw","dir":"info","text":"BENCH run 5/6 normal_mqtt_qos1_p64_r10_rep1 (test_id 43) ..."}
+{"t":14.987417,"wall":"2026-12-24T02:14:22.469","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":11,"up_ms":27375,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-27}}
+{"t":15.113267,"wall":"2026-12-24T02:14:22.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":88,"up_ms":89000,"state":"Idle","fw":"75c16fa"}}
+{"t":15.989024,"wall":"2026-12-24T02:14:23.471","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":12,"up_ms":28375,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-28}}
+{"t":16.113343,"wall":"2026-12-24T02:14:23.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":89,"up_ms":90000,"state":"Idle","fw":"75c16fa"}}
+{"t":16.666371,"wall":"2026-12-24T02:14:24.148","link":"bench","dir":"evt","event":"run_done","run_key":"normal_mqtt_qos1_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_mqtt_qos1_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":17.639,"achieved_rate_msg_s":10.0}
+{"t":16.666437,"wall":"2026-12-24T02:14:24.148","link":"gw","dir":"info","text":"BENCH done normal_mqtt_qos1_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 17.639 ms p95 26.934 ms, achieved 10.0 msg/s"}
+{"t":16.671149,"wall":"2026-12-24T02:14:24.153","link":"bench","dir":"evt","event":"run_start","run_key":"normal_modbus_p64_r10_rep1","test_id":44,"campaign":"smoke_20261224"}
+{"t":16.671195,"wall":"2026-12-24T02:14:24.153","link":"gw","dir":"info","text":"BENCH run 6/6 normal_modbus_p64_r10_rep1 (test_id 44) ..."}
+{"t":16.989973,"wall":"2026-12-24T02:14:24.472","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":13,"up_ms":29376,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-21}}
+{"t":17.113499,"wall":"2026-12-24T02:14:24.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":90,"up_ms":91000,"state":"Idle","fw":"75c16fa"}}
+{"t":17.98933,"wall":"2026-12-24T02:14:25.471","link":"tcp","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_b","seq":14,"up_ms":30377,"state":"Idle","rule_set":false,"busy":false,"fw":"75c16fa","rssi":-23}}
+{"t":18.113379,"wall":"2026-12-24T02:14:25.595","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":91,"up_ms":92000,"state":"Idle","fw":"75c16fa"}}
+{"t":18.697205,"wall":"2026-12-24T02:14:26.179","link":"bench","dir":"evt","event":"run_done","run_key":"normal_modbus_p64_r10_rep1","file":"D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\runs\\normal_modbus_p64_r10_rep1.csv","n_ok":20,"n_missing":0,"n_corrupted":0,"n_duplicate":0,"rtt_median_ms":26.886,"achieved_rate_msg_s":10.0}
+{"t":18.697277,"wall":"2026-12-24T02:14:26.179","link":"gw","dir":"info","text":"BENCH done normal_modbus_p64_r10_rep1: ok 20/20, missing 0, corrupted 0, dup 0, late 0, RTT median 26.886 ms p95 45.468 ms, achieved 10.0 msg/s"}
+{"t":18.721101,"wall":"2026-12-24T02:14:26.203","link":"gw","dir":"info","text":"campaign 'smoke_20261224': 6 of 6 runs saved, 0 to do. Summary: D:\\s7\\networks\\project\\results\\bench\\smoke_20261224\\summary.csv"}
+{"t":18.721302,"wall":"2026-12-24T02:14:26.203","link":"tcp","dir":"evt","event":"disconnected"}

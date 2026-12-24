@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-omit_modbus_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: modbus
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: omit
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 65
+# date_start: 2026-12-24T02:15:38
+# date_end: 2026-12-24T02:15:43
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -20
+# b_rssi_dbm_end: -29
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":502,"modbus_poll_ms":10.0}
+# achieved_rate_msg_s: 5.135
+# n_requests: 20
+# n_ok: 17
+# success_pct: 85
+# rtt_median_ms: 29.301
+# rtt_p95_ms: 48.547
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020058,9.4979,0.04235,22.2915,ok,none,,2,,
+1,0.12,0.120051,12.6371,0.141288,21.2377,ok,none,,2,,
+2,0.22,0.220058,13.3475,0.256426,36.3684,ok,none,,2,,
+3,0.32,0.320054,8.0771,0.339694,19.6391,ok,none,,2,,
+4,0.42,0.420065,11.5733,0.439721,19.6565,ok,none,,2,,
+5,0.52,0.520061,,,,missing,omit,,0,,not sent (omit)
+6,1.520077,1.520162,11.0664,1.539367,19.2048,ok,none,,2,,
+7,1.620077,1.62016,7.762,1.643088,22.9287,ok,none,,2,,
+8,1.720077,1.720151,12.5723,1.740455,20.3045,ok,none,,2,,
+9,1.820077,1.820848,21.9957,1.85206,31.2118,ok,none,,2,,
+10,1.920077,1.920162,16.502,1.949463,29.301,ok,none,,2,,
+11,2.020077,2.020148,10.7921,2.041619,21.4709,ok,none,,2,,
+12,2.120077,2.120154,,,,missing,omit,,0,,not sent (omit)
+13,3.120173,3.120247,17.5895,3.156198,35.951,ok,none,,2,,
+14,3.220173,3.22024,20.9553,3.251674,31.4341,ok,none,,2,,
+15,3.320173,3.320238,33.8843,3.364277,44.0387,ok,none,,2,,
+16,3.420173,3.420227,21.0419,3.458635,38.4081,ok,none,,2,,
+17,3.520173,3.520207,57.5722,3.586786,66.5796,ok,none,,2,,
+18,3.620173,3.620237,18.6131,3.650717,30.4795,ok,none,,2,,
+19,3.720173,3.720315,,,,missing,omit,,0,,not sent (omit)

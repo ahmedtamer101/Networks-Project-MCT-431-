@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_tcp_p64_r10_rep1
+# campaign: smoke_20261224
+# protocol: tcp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 40
+# date_start: 2026-12-24T02:14:14
+# date_end: 2026-12-24T02:14:16
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -28
+# b_rssi_dbm_end: -28
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5001}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 13.256
+# rtt_p95_ms: 24.7
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020035,0.1182,0.031151,11.1165,ok,none,,,,
+1,0.12,0.120064,0.1161,0.127284,7.2192,ok,none,,,,
+2,0.22,0.220044,0.0796,0.231192,11.1489,ok,none,,,,
+3,0.32,0.320033,0.0884,0.341141,21.1073,ok,none,,,,
+4,0.42,0.420038,0.1096,0.442752,22.7138,ok,none,,,,
+5,0.52,0.520084,0.1816,0.533615,13.5307,ok,none,,,,
+6,0.62,0.62005,0.0906,0.626969,6.9189,ok,none,,,,
+7,0.72,0.720082,0.1281,0.727912,7.8295,ok,none,,,,
+8,0.82,0.820037,0.1058,0.837498,17.461,ok,none,,,,
+9,0.92,0.920042,0.1097,0.933023,12.9807,ok,none,,,,
+10,1.02,1.020036,0.0964,1.053896,33.8598,ok,none,,,,
+11,1.12,1.120036,0.1262,1.127137,7.1007,ok,none,,,,
+12,1.22,1.220055,0.1184,1.231615,11.5603,ok,none,,,,
+13,1.32,1.320052,0.092,1.334645,14.5924,ok,none,,,,
+14,1.42,1.420064,0.1485,1.431737,11.6735,ok,none,,,,
+15,1.52,1.520039,0.1103,1.530366,10.3273,ok,none,,,,
+16,1.62,1.620037,0.1253,1.635844,15.8064,ok,none,,,,
+17,1.72,1.720084,0.1623,1.735976,15.8924,ok,none,,,,
+18,1.82,1.820043,0.1024,1.84426,24.2176,ok,none,,,,
+19,1.92,1.920045,0.1168,1.942341,22.296,ok,none,,,,

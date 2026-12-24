@@ -1,0 +1,19 @@
+{
+  "fault_first": 5,
+  "fault_every": 5,
+  "deadline_ms": 1000,
+  "protocols": [
+    "modbus"
+  ],
+  "sizes": [
+    128
+  ],
+  "rates": [
+    10
+  ],
+  "reps": 1,
+  "count": 20,
+  "faults": [
+    "none"
+  ]
+}

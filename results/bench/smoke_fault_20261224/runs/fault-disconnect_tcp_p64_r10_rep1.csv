@@ -1,0 +1,58 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-disconnect_tcp_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: tcp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: disconnect
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 52
+# date_start: 2026-12-24T02:14:58
+# date_end: 2026-12-24T02:15:00
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -21
+# b_rssi_dbm_end: -28
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5001}
+# achieved_rate_msg_s: 9.942
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 11.414
+# rtt_p95_ms: 21.582
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020036,0.0854,0.033004,12.9676,ok,none,,,,
+1,0.12,0.120056,0.1017,0.131271,11.2151,ok,none,,,,
+2,0.22,0.220052,0.093,0.229603,9.5514,ok,none,,,,
+3,0.32,0.320049,0.0938,0.331109,11.0601,ok,none,,,,
+4,0.42,0.420042,0.0851,0.429989,9.9474,ok,none,,,,
+5,,0.520035,,,,disconnect,,,,,planned: gateway closed the connection
+5,0.52,0.530745,0.0569,0.551926,21.1808,ok,disconnect,,,,
+5,,,,0.551926,,recovered,,,,0.031891,first correct answer after the disconnect
+6,0.62,0.620045,0.1176,0.631659,11.6134,ok,none,,,,
+7,0.72,0.72003,0.1214,0.726816,6.7864,ok,none,,,,
+8,0.82,0.82005,0.1082,0.830011,9.9612,ok,none,,,,
+9,0.92,0.920043,0.1025,0.92784,7.7977,ok,none,,,,
+10,1.02,1.020044,0.0972,1.028171,8.1279,ok,none,,,,
+11,1.12,1.120104,0.253,1.13305,12.9455,ok,none,,,,
+12,,1.220049,,,,disconnect,,,,,planned: gateway closed the connection
+12,1.22,1.233629,0.0777,1.25235,18.7212,ok,disconnect,,,,
+12,,,,1.25235,,recovered,,,,0.032301,first correct answer after the disconnect
+13,1.32,1.320042,0.0776,1.34269,22.6482,ok,none,,,,
+14,1.42,1.420036,0.0635,1.43928,19.2438,ok,none,,,,
+15,1.52,1.520046,0.1171,1.535092,15.0463,ok,none,,,,
+16,1.62,1.620047,0.1043,1.637382,17.3352,ok,none,,,,
+17,1.72,1.720055,0.1231,1.728314,8.259,ok,none,,,,
+18,1.82,1.820071,0.2154,1.830031,9.9604,ok,none,,,,
+19,,1.920036,,,,disconnect,,,,,planned: gateway closed the connection
+19,1.92,1.931037,0.0931,1.952562,21.5255,ok,disconnect,,,,
+19,,,,1.952562,,recovered,,,,0.032526,first correct answer after the disconnect

@@ -125,9 +125,40 @@ Raw columns: `seq`, `t_sched_s`, `t_send_s`, `t_delivery_ms`, `t_recv_s` (s from
 
 ## 7. Serial junk fix (from the known issue in `docs/operator_interface.md`)
 Right after opening the COM port the gateway empties its input buffer and also throws away anything that arrives in the next 0.1 s (old contents of the USB driver, not news from A), and logs how many bytes that was (`port_open`, `discarded_bytes`). Junk that still arrives (not JSON, not a benchmark record, or a broken SLIP frame) is logged as a **count**: at most one `junk` line per second, with the number of pieces, the reasons and one sample. Before, every piece was its own log line (6,200 lines in half a second once). The junk was intermittent, so a quiet log shows the fix working, not that the cause is gone.
+A single junk piece right after opening is normal: if A is in the middle of a heartbeat when the port opens, the first part is thrown away and the rest arrives as one broken piece (seen once on 2026-12-24: `te":"Idle","fw":"75c16fa"}`).
+
+**Open issue: the PC sometimes receives more bytes than the line can carry.** In the station B debug capture of 2026-12-24 (`results/logs/20261224_021404_station_b_serial_smoke.txt`, FTDI bridge on COM5, `bench/serial_log.py`), B printed `Gateway connected from 192.168.137.1` once, but the file holds 2,257 copies of it within 1.95 s, about 124 KB. At 115200 baud at most about 11.5 KB/s can arrive. So the copies were made on the PC side (USB driver or pyserial), not by B. It started 6 s after the port was opened, so it is not only an "after opening" effect, and it is not specific to the CP210x bridge on COM6. Cause unknown. Effect on the benchmark if it hit COM6 during a serial run: the copies would be counted as **duplicate** answers (never used as answers, but an artefact, not a property of the protocol). The serial runs recorded so far show 0 duplicates. Check `n_duplicate` of every serial run before using it.
 
 ## 8. Limits, stated honestly
 - 115200 baud limits USB serial: a 138-byte record takes about 12 ms each way on the wire alone. Changing the baud rate would need both firmware and gateway changes and must then be recorded.
 - Hotspot round trips vary by themselves (a 20-packet ping to B on 2026-12-24: 4 to 20 ms, average 8 ms; not part of any CSV). Repetitions and the interleaved order are there for this reason.
 - The ESP32 MQTT library waits for the broker's PUBACK inside a QoS 1 publish, so B is blocked until the broker has acknowledged its answer. The broker forwards the answer to the gateway at the same time, so this does not lengthen the measured RTT; it only means B could not take the next request sooner (with stop-and-wait it never has to).
 - Recovery times for the `disconnect` fault are reconnects started by the gateway itself, not real outages.
+
+## 9. Test record: smoke tests on the real boards (2026-12-24)
+Firmware on both boards and gateway code: commit `75c16fa` (reported in the heartbeats, recorded in every CSV). Hotspot Wi-Fi, B about -21 to -29 dBm. Broker with `set_tcp_nodelay true`. Command line (`python -m s7gw.bench`), except the last row. These are **20-message smoke tests** to prove the chain works; they are too short to compare protocols (use the full matrix for that).
+
+**Normal, 64 B payload, 10 msg/s requested, 20 messages** (`results/bench/smoke_20261224/`, log `results/logs/20261224_021407_bench_smoke_20261224.jsonl`)
+| Protocol | ok | RTT median ms | RTT p95 ms | std ms | achieved msg/s | Modbus transactions/msg |
+|---|---|---|---|---|---|---|
+| USB serial (A) | 20/20 | 15.446 | 15.638 | 0.099 | 10 | - |
+| TCP | 20/20 | 13.256 | 24.7 | 6.954 | 10 | - |
+| UDP | 20/20 | 10.986 | 19.54 | 4.592 | 10 | - |
+| MQTT QoS 0 | 20/20 | 16.323 | 34.104 | 8.361 | 10 | - |
+| MQTT QoS 1 | 20/20 | 17.639 | 26.934 | 4.668 | 10 | - |
+| Modbus TCP | 20/20 | 26.886 | 45.468 | 8.025 | 10 | 2 |
+Missing, corrupted, duplicate, late: 0 in every run. Pacing error (send - scheduled): p95 at most 0.297 ms, maximum 1.42 ms.
+
+**Controlled faults, 64 B, 10 msg/s, 20 messages, fault at seq 5, 12, 19** (`results/bench/smoke_fault_20261224/`, log `results/logs/20261224_021430_bench_smoke_fault_20261224.jsonl`). All 24 runs gave exactly the expected tally:
+| Fault | Result, every protocol |
+|---|---|
+| omit | 3 missing, 17 ok |
+| duplicate | serial, TCP, UDP, MQTT QoS 0/1: 3 duplicates detected and not used, 20 ok. Modbus: 0 duplicates, 20 ok (B ignored the repeated REQ_SEQ) |
+| corrupt after CRC | 3 corrupted (B or A sent a NAK, `BAD_CRC`), 17 ok |
+| disconnect | 3 recoveries, 20 ok. Recovery times (s): serial 0.3888, 0.3864, 0.4375; TCP 0.0319, 0.0323, 0.0325; UDP 0.0064, 0.0094, 0.0109; MQTT QoS 0 0.0345, 0.0251, 0.0374; MQTT QoS 1 0.0313, 0.0301, 0.0239; Modbus 0.0710, 0.0785, 0.0967 |
+
+**From the web page path** (gateway server, driven over its HTTP API, log `results/logs/20261224_021559_gateway.jsonl`): production batch of 20 (N=7, K=3: FAIL = parts 4, 11, 18), then Benchmarking mode and one Modbus run (128 B, 10 msg/s, 20 messages, `results/bench/single_20261224_021611/`: 20/20 ok, median 27.831 ms), then back to production, batch of 10 (N=4, K=0: FAIL = parts 4, 8). `bench/verify_server_log.py` passes all checks on both batches: production still works around a benchmark.
+Note: in that run the pacing error was larger (p95 2.972 ms, maximum 4.497 ms) than from the command line (p95 at most 0.297 ms), because the server process has more busy threads (web page, MQTT status). **Run the full matrix from the command line.**
+
+Station B's debug output during these tests: `results/logs/20261224_021404_station_b_serial_smoke.txt` (its `BENCH counts` lines match the requests above; see the open issue in section 7 about the repeated lines at 02:14:10-02:14:12).
+Not done yet: the full matrix (`--preset normal`, 108 runs) and the full fault campaign (`--preset fault`, 24 runs).

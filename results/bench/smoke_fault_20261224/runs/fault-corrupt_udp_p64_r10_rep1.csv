@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-corrupt_udp_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: udp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: corrupt
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 55
+# date_start: 2026-12-24T02:15:08
+# date_end: 2026-12-24T02:15:10
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -21
+# b_rssi_dbm_end: -29
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5002}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 17
+# success_pct: 85
+# rtt_median_ms: 10.42
+# rtt_p95_ms: 18.976
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020038,0.1194,0.03225,12.2116,ok,none,,,,
+1,0.12,0.120045,0.1099,0.1293,9.2551,ok,none,,,,
+2,0.22,0.220034,0.1135,0.230454,10.42,ok,none,,,,
+3,0.32,0.32004,0.1045,0.334411,14.3705,ok,none,,,,
+4,0.42,0.420053,0.1012,0.436306,16.2527,ok,none,,,,
+5,0.52,0.520051,0.076,0.52789,7.8393,corrupted,corrupt,BAD_CRC,,,device sent a NAK
+6,0.62,0.620034,0.0809,0.629552,9.5184,ok,none,,,,
+7,0.72,0.720033,0.0975,0.732729,12.6955,ok,none,,,,
+8,0.82,0.820067,0.1186,0.838871,18.8036,ok,none,,,,
+9,0.92,0.920042,0.1074,0.92801,7.9686,ok,none,,,,
+10,1.02,1.020042,0.1152,1.026651,6.6091,ok,none,,,,
+11,1.12,1.120032,0.0947,1.129535,9.5027,ok,none,,,,
+12,1.22,1.220031,0.0919,1.22669,6.6585,corrupted,corrupt,BAD_CRC,,,device sent a NAK
+13,1.32,1.320032,0.1058,1.32747,7.4381,ok,none,,,,
+14,1.42,1.420067,0.1313,1.434645,14.5778,ok,none,,,,
+15,1.52,1.520031,0.0705,1.529699,9.6679,ok,none,,,,
+16,1.62,1.620023,0.0536,1.627098,7.0754,ok,none,,,,
+17,1.72,1.720043,0.1098,1.732642,12.5985,ok,none,,,,
+18,1.82,1.820052,0.0838,1.839717,19.6647,ok,none,,,,
+19,1.92,1.920062,0.1283,1.932571,12.5095,corrupted,corrupt,BAD_CRC,,,device sent a NAK

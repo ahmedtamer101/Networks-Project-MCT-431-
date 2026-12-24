@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: normal_serial_p64_r10_rep1
+# campaign: smoke_20261224
+# protocol: serial
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: normal
+# fault: none
+# fault_first: 
+# fault_every: 
+# deadline_ms: 1000
+# test_id: 39
+# date_start: 2026-12-24T02:14:11
+# date_end: 2026-12-24T02:14:14
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -21
+# b_rssi_dbm_end: -28
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","serial_port":"COM6","serial_baud":115200}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 15.446
+# rtt_p95_ms: 15.638
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020041,5.678,0.035801,15.7599,ok,none,,,,
+1,0.12,0.120067,5.7845,0.13551,15.443,ok,none,,,,
+2,0.22,0.220072,5.8931,0.235524,15.4525,ok,none,,,,
+3,0.32,0.320051,5.7265,0.335402,15.351,ok,none,,,,
+4,0.42,0.420058,5.8408,0.435628,15.5706,ok,none,,,,
+5,0.52,0.520032,5.6533,0.535482,15.4499,ok,none,,,,
+6,0.62,0.62004,5.7259,0.635454,15.4146,ok,none,,,,
+7,0.72,0.720026,5.6389,0.73538,15.354,ok,none,,,,
+8,0.82,0.820067,5.7111,0.835506,15.4392,ok,none,,,,
+9,0.92,0.920047,56.2748,0.935447,15.4,ok,none,,,,
+10,1.02,1.020203,5.6607,1.035623,15.4195,ok,none,,,,
+11,1.12,1.120046,5.6967,1.135513,15.4671,ok,none,,,,
+12,1.22,1.220238,5.7049,1.235715,15.4772,ok,none,,,,
+13,1.32,1.320037,5.8858,1.335453,15.416,ok,none,,,,
+14,1.42,1.42142,5.7391,1.436914,15.4939,ok,none,,,,
+15,1.52,1.520049,5.744,1.535559,15.5107,ok,none,,,,
+16,1.62,1.620104,5.7445,1.635736,15.6313,ok,none,,,,
+17,1.72,1.720079,5.8058,1.735489,15.41,ok,none,,,,
+18,1.82,1.820058,5.8774,1.835464,15.4068,ok,none,,,,
+19,1.92,1.920051,56.2021,1.935629,15.5782,ok,none,,,,

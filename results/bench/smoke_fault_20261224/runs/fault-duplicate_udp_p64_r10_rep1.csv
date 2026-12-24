@@ -1,0 +1,55 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-duplicate_udp_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: udp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: duplicate
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 54
+# date_start: 2026-12-24T02:15:05
+# date_end: 2026-12-24T02:15:08
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -27
+# b_rssi_dbm_end: -21
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5002}
+# achieved_rate_msg_s: 10
+# n_requests: 20
+# n_ok: 20
+# success_pct: 100
+# rtt_median_ms: 10.039
+# rtt_p95_ms: 17.737
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020042,0.1252,0.033228,13.1863,ok,none,,,,
+1,0.12,0.12005,0.1402,0.137164,17.1138,ok,none,,,,
+2,0.22,0.220039,0.1094,0.232249,12.2099,ok,none,,,,
+3,0.32,0.320035,0.0632,0.32892,8.8846,ok,none,,,,
+4,0.42,0.420037,0.0991,0.4273,7.2633,ok,none,,,,
+5,0.52,0.520041,0.096,0.529095,9.0533,ok,duplicate,,,,
+6,0.62,0.62003,0.0502,0.633967,13.9366,ok,none,,,,
+5,,,,0.620093,,duplicate,,,,,
+7,0.72,0.720047,0.0868,0.736081,16.0335,ok,none,,,,
+8,0.82,0.820056,0.0933,0.827551,7.4942,ok,none,,,,
+9,0.92,0.920048,0.1292,0.933643,13.5949,ok,none,,,,
+10,1.02,1.020039,0.0975,1.027272,7.2339,ok,none,,,,
+11,1.12,1.120051,0.0902,1.127983,7.9315,ok,none,,,,
+12,1.22,1.220063,0.1151,1.229743,9.6803,ok,duplicate,,,,
+13,1.32,1.320039,0.0784,1.328438,8.3996,ok,none,,,,
+12,,,,1.320142,,duplicate,,,,,
+14,1.42,1.420048,0.1061,1.430447,10.3986,ok,none,,,,
+15,1.52,1.520051,0.1065,1.528839,8.7877,ok,none,,,,
+16,1.62,1.620041,0.0898,1.629276,9.2356,ok,none,,,,
+17,1.72,1.720066,0.1151,1.7457,25.634,ok,none,,,,
+18,1.82,1.820048,0.1223,1.837369,17.3212,ok,none,,,,
+19,1.92,1.920049,0.0876,1.93355,13.5011,ok,duplicate,,,,
+19,,,,1.938161,,duplicate,,,,,

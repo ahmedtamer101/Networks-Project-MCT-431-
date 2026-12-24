@@ -1,0 +1,28 @@
+{
+  "fault_first": 5,
+  "fault_every": 7,
+  "deadline_ms": 1000,
+  "protocols": [
+    "serial",
+    "tcp",
+    "udp",
+    "mqtt_qos0",
+    "mqtt_qos1",
+    "modbus"
+  ],
+  "sizes": [
+    64
+  ],
+  "rates": [
+    10
+  ],
+  "reps": 1,
+  "count": 20,
+  "faults": [
+    "omit",
+    "duplicate",
+    "corrupt",
+    "disconnect"
+  ],
+  "preset": "smoke_fault"
+}

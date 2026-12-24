@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-omit_mqtt_qos0_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: mqtt_qos0
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: omit
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 57
+# date_start: 2026-12-24T02:15:13
+# date_end: 2026-12-24T02:15:18
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -20
+# b_rssi_dbm_end: -21
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","mqtt_broker":"127.0.0.1:1883","qos":0,"req_topic":"s7/bench/b/req/q0","resp_topic":"s7/bench/b/resp/q0"}
+# achieved_rate_msg_s: 5.134
+# n_requests: 20
+# n_ok: 17
+# success_pct: 85
+# rtt_median_ms: 15.379
+# rtt_p95_ms: 30.198
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.02004,0.2122,0.034585,14.5449,ok,none,,,,
+1,0.12,0.120036,0.2498,0.133374,13.3379,ok,none,,,,
+2,0.22,0.220062,0.3309,0.231266,11.2039,ok,none,,,,
+3,0.32,0.320045,0.2245,0.331837,11.7924,ok,none,,,,
+4,0.42,0.420054,0.5384,0.437896,17.8418,ok,none,,,,
+5,0.52,0.520047,,,,missing,omit,,,,not sent (omit)
+6,1.52032,1.520373,0.3046,1.531764,11.3907,ok,none,,,,
+7,1.62032,1.620364,0.2255,1.64816,27.7952,ok,none,,,,
+8,1.72032,1.720365,0.2037,1.743177,22.8126,ok,none,,,,
+9,1.82032,1.820348,0.1312,1.83858,18.2329,ok,none,,,,
+10,1.92032,1.920372,0.2323,1.935751,15.3789,ok,none,,,,
+11,2.02032,2.020375,0.2696,2.034178,13.8032,ok,none,,,,
+12,2.12032,2.120402,,,,missing,omit,,,,not sent (omit)
+13,3.12056,3.120617,0.3255,3.133864,13.2468,ok,none,,,,
+14,3.22056,3.220597,0.2803,3.251226,30.6293,ok,none,,,,
+15,3.32056,3.320598,0.2234,3.350689,30.0906,ok,none,,,,
+16,3.42056,3.420618,0.2015,3.437067,16.4491,ok,none,,,,
+17,3.52056,3.52062,0.3283,3.535478,14.8581,ok,none,,,,
+18,3.62056,3.620601,0.2088,3.637859,17.2573,ok,none,,,,
+19,3.72056,3.720606,,,,missing,omit,,,,not sent (omit)

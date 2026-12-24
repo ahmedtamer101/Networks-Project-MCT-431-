@@ -1,0 +1,52 @@
+# S7 benchmark raw data: one row per request (status ok/corrupted/missing) plus one row per
+# extra event (duplicate, late, out_of_order, foreign, bad_frame, disconnect, recovered).
+# Times in s from the start of the run, gateway perf_counter (one clock). See docs/benchmark.md.
+# run_key: fault-omit_tcp_p64_r10_rep1
+# campaign: smoke_fault_20261224
+# protocol: tcp
+# payload_len: 64
+# rate_req_msg_s: 10
+# rep: 1
+# count: 20
+# kind: fault
+# fault: omit
+# fault_first: 5
+# fault_every: 7
+# deadline_ms: 1000
+# test_id: 49
+# date_start: 2026-12-24T02:14:47
+# date_end: 2026-12-24T02:14:53
+# gw_commit: 75c16fa
+# fw_a: 75c16fa
+# fw_b: 75c16fa
+# b_rssi_dbm_start: -29
+# b_rssi_dbm_end: -29
+# b_host: station-b.local
+# conditions: {"python":"3.14.7","os":"Windows-11","b_ip":"192.168.137.132","port":5001}
+# achieved_rate_msg_s: 5.133
+# n_requests: 20
+# n_ok: 17
+# success_pct: 85
+# rtt_median_ms: 8.926
+# rtt_p95_ms: 14.63
+seq,t_sched_s,t_send_s,t_delivery_ms,t_recv_s,rtt_ms,status,fault,nak_status,transactions,recovery_s,note
+0,0.02,0.020044,0.0646,0.027923,7.8787,ok,none,,,,
+1,0.12,0.12004,0.0787,0.131958,11.918,ok,none,,,,
+2,0.22,0.220056,0.0762,0.229898,9.8422,ok,none,,,,
+3,0.32,0.320041,0.0792,0.326767,6.7259,ok,none,,,,
+4,0.42,0.420046,0.0986,0.427901,7.8543,ok,none,,,,
+5,0.52,0.52005,,,,missing,omit,,,,not sent (omit)
+6,1.52097,1.521028,0.1531,1.529056,8.0279,ok,none,,,,
+7,1.62097,1.621326,0.0681,1.628964,7.6376,ok,none,,,,
+8,1.72097,1.721011,0.1192,1.727613,6.6028,ok,none,,,,
+9,1.82097,1.821015,0.7247,1.829942,8.9261,ok,none,,,,
+10,1.92097,1.92104,0.1365,1.932328,11.2878,ok,none,,,,
+11,2.02097,2.021006,0.0925,2.037923,16.9171,ok,none,,,,
+12,2.12097,2.121008,,,,missing,omit,,,,not sent (omit)
+13,3.121856,3.121907,0.1229,3.130271,8.3636,ok,none,,,,
+14,3.221856,3.221902,0.098,3.229591,7.689,ok,none,,,,
+15,3.321856,3.321938,0.1258,3.331234,9.2956,ok,none,,,,
+16,3.421856,3.422102,0.1121,3.43616,14.0581,ok,none,,,,
+17,3.521856,3.521896,0.1048,3.533848,11.9521,ok,none,,,,
+18,3.621856,3.621889,0.0836,3.632657,10.7678,ok,none,,,,
+19,3.721856,3.72189,,,,missing,omit,,,,not sent (omit)
