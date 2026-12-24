@@ -368,7 +368,7 @@ T(["Item", "How we meet it", "Evidence"], [
      "Sections 7-8; `results/bench/main/`"],
     ["M2.4 Fault tests", f"omit, duplicate, corrupt, disconnect on all 6 protocols x {len(FAULT_REPS)} reps; "
      "unauthorised MQTT command", "Section 9; `results/bench/faults*/`"],
-    ["M2.5 Protocol per task", "Recommendation table with our numbers", "Section 10.5"],
+    ["M2.5 Protocol per task", "Recommendation table with our numbers", "Section 10.3"],
     ["Sub 1 Source + config", "Firmware, gateway, harness, scripts, broker config (secrets only as templates)",
      "`firmware/`, `gateway/`, `bench/`, `mosquitto/`"],
     ["Sub 2 Instructions", "README with setup, run and test steps", "`README.md`, `docs/*.md`"],
@@ -505,7 +505,7 @@ P("**Modbus handshake:** a FC16 write with a new REQ_SEQ is only *delivery*. The
 # ================================================================== 6 security
 H("6. Operator interface and MQTT security (Req. X, M2.2)", 1)
 P("The web page (Start / Pause / Resume / Stop, batch size, N, K, cycle time, inspection time, mode, live "
-  "status) is kept from Milestone 1. MQTT adds the same commands on `s7/op/cmd` and status on `s7/gw/status`. "
+  "status) comes from Milestone 1 and was rebuilt here (the Milestone 1 files were not available). MQTT adds the same commands on `s7/op/cmd` and status on `s7/gw/status`. "
   "Security has two layers:")
 B("**Broker (Mosquitto):** `allow_anonymous false`, a password file, and an ACL: only the `operator` user may "
   "publish on `s7/op/cmd`; `viewer` may only read status. A wrong login is refused. A publish to a forbidden "
@@ -520,8 +520,8 @@ P(f"Evidence: `bench/mqtt_operator_test.py` passed {EV['mqtt_operator_test']['pa
   f"{EV['mqtt_operator_test']['total']} steps (`20261224_012756_mqtt_operator_test.json`). The gateway's "
   "reject log of that session holds " + ", ".join(f"{v} x {k}" for k, v in sorted(rej.items())) +
   ". Capture 9 (section 11) shows a wrong-token command rejected by the gateway, a malformed one rejected, and "
-  "a publish refused by the broker. Limits, stated honestly: there is no TLS, so passwords and the token cross "
-  "our own hotspot in clear text, and the web page has no login (a firewall rule limits port 8080 to the "
+  "a publish refused by the broker. Limits, stated honestly: MQTT has no TLS, so passwords and the token cross "
+  "our own hotspot in clear text (the optional encryption in section 15 covers only port 5000, not MQTT), and the web page has no login (a firewall rule limits port 8080 to the "
   "hotspot). This is basic access control, as the PDF asks, not strong security.")
 
 # ================================================================== 7 method
@@ -684,8 +684,9 @@ T(["Protocol", "recoveries", "median (ms)", "mean (ms)", "max (ms)", "what recon
                                                       "correct answer.", bold_first=True)
 P("These are reconnects started by the gateway itself on a working network, so they measure the protocol's "
   f"set-up cost. Real outages (a cable pulled, the hotspot switched off) are in Table {PR_TAB}: there, detection and the "
-  "device's own restart dominate, and TCP's connection state let the gateway see the hotspot loss "
-  f"{n(float(WIFI_TEST['detect_from_last_hb_s']), 2)} s after B's last heartbeat instead of waiting the full 3 s.")
+  "device's own restart dominate. In the one hotspot-off test, Windows reported the TCP connection as broken and the "
+  f"gateway faulted {n(float(WIFI_TEST['detect_from_last_hb_s']), 2)} s after B's last heartbeat. That is one "
+  "test, not a general property: a TCP link that simply goes silent is only caught by the 3 s heartbeat timeout.")
 P("**Unauthorised MQTT command** (the fifth fault test): see section 6 and capture 9. The command with a wrong "
   "token was rejected with reason `unauthorized` and logged, the state stayed Idle, and a user without ACL "
   "rights was refused by the broker.")
@@ -720,9 +721,10 @@ B("**Fewest moving parts:** one direct connection. MQTT puts the broker in the m
   "TCP benchmark run only 3 of 20 answers came in time (`docs/benchmark.md` section 8). The production "
   "TCP link on port 5000 kept working in that test (20 heartbeats in 20 s). Modbus needs polling: at least 2 "
   "transactions per job, and the gateway must poll again for every job's completion.")
-B("**Link loss is seen quickly:** TCP has a connection, so Windows reported the lost link directly. In the "
-  f"hotspot-off test the Fault came {n(float(WIFI_TEST['detect_from_last_hb_s']), 2)} s after B's last "
-  "heartbeat, not after the full 3 s heartbeat timeout.")
+B("**Connection state:** TCP tells the gateway when the connection is closed or reset. In our one hotspot-off "
+  f"test Windows reported the broken link and the Fault came {n(float(WIFI_TEST['detect_from_last_hb_s']), 2)} s "
+  "after B's last heartbeat. We do not claim TCP always detects link loss quickly: a link that just goes silent "
+  "is caught by the 3 s heartbeat timeout, the same as with any protocol.")
 B("**Already proven in production:** job ids, ack (acceptance), result (completion, distinct from transport "
   "success), retries with the same id, duplicate and stale protection all run on this link. They were tested on "
   "the real boards (sections 4 and 11). Moving to Modbus or MQTT would mean re-implementing and re-testing all "
@@ -747,8 +749,8 @@ B("UDP has no delivery guarantee, no retransmission and no ordering. A lost job 
   "benchmark UDP lost nothing, but on a quiet private hotspot, so that proves nothing about a busy network.")
 B("Order matters: `set_rule` must be applied before the first job of a batch. TCP keeps the order on one "
   "connection; UDP does not.")
-B("UDP has no connection state, so a dead B is only noticed by the 3 s heartbeat timeout. With TCP the gateway "
-  "saw the hotspot loss in under half a second (section 10.1).")
+B("UDP has no connection state, so a dead B is only noticed by the 3 s heartbeat timeout. TCP at least reports "
+  "a closed or reset connection; in our one hotspot-off test that came first (section 10.1).")
 B("To make UDP safe we would have to rebuild sequence numbers, retransmission and connection tracking ourselves, "
   "which TCP already does.")
 P("UDP fits where losing a message is harmless and the newest value replaces the old one, for example a "
@@ -759,7 +761,7 @@ T(["Task", "Recommended", "Why, with our numbers", "Not chosen"], [
     ["Commanding an inspection (job -> verdict) and setting the rule N, K",
      "custom TCP, length-prefixed JSON (chosen)",
      f"lowest RTT of the allowed three ({n(med('tcp'))} ms median); near full rate at 50 msg/s; keeps "
-     "set_rule before the jobs; fast link-loss detection",
+     "set_rule before the jobs; connection state (heartbeat timeout as backstop)",
      f"MQTT QoS 1 (+{n(med('mqtt_qos1') - med('tcp'))} ms, broker in the path), Modbus (+"
      f"{n(med('modbus') - med('tcp'))} ms, polling), UDP (no delivery or order)"],
     ["Streaming production counts (A -> gateway part events)", "USB serial with SLIP (wired)",
@@ -818,7 +820,8 @@ B("Benchmark matrix (from `gateway/`): `python -m s7gw.bench --campaign main --p
   "--first-rep 2`.")
 B("Report: `python bench/analyze.py`, `python bench/diagrams.py`, `python docs/report/build_report.py`.")
 P("**Demo plan:** start broker and gateway server (`python -m s7gw.server --serial COM6 --b-host "
-  "station-b.local`), open `http://localhost:8080`, type the examiner's N, K, cycle time and inspection time, "
+  "station-b.local --encrypt-b`; B is flashed with the optional port 5000 encryption on, section 15; without "
+  "it, leave out `--encrypt-b`), open `http://localhost:8080`, type the examiner's N, K, cycle time and inspection time, "
   "start a batch, pause/resume, show the final counts and the verdicts in the log. Then show a duplicate, an "
   "unplugged cable (Fault and recovery), a rejected MQTT command, and one benchmark run in Benchmarking mode.")
 
@@ -837,13 +840,16 @@ B("**Fault runs** use one condition (64 B, 10 msg/s) for all four faults, 3 repe
   "run once each, on firmware e7739ce, before the benchmark firmware 75c16fa.")
 B("**One radio environment:** all Wi-Fi results come from one PC hotspot with B close to it "
   f"({RSSI}). A busy or distant network would give larger tails and maybe losses.")
-B("**Security is basic:** no TLS; the web page has no login.")
+B("**Security is basic:** MQTT and the web page have no TLS and the web page has no login. Only port 5000 "
+  "(production) can be encrypted, as an optional bonus (section 15); its latency was not measured.")
 
 # ================================================================== 14 contribution
 H("14. Contribution table", 1)
 P("Fill in the member names. The PDF asks for each member's specific tasks; percentages are not accepted. "
-  "Milestone 1 was done by a teammate.")
-tasks = ["Milestone 1 application (first version of the production link and operator page)",
+  "Milestone 1 was done by a teammate. Its files were not available, so the parts Milestone 2 needs (SLIP over "
+  "serial, length-prefixed TCP, the production core, HTTP commands + WebSocket status) were rebuilt here.")
+tasks = ["Milestone 1 application (original version, by a teammate; files not available)",
+         "Rebuilding the Milestone 1 parts that Milestone 2 needs",
          "Message specification; CRC, ATR, SLIP and length framing in C++ and Python; parity tests",
          "Station A firmware (production, SLIP link, serial benchmark echo)",
          "Station B firmware (inspection rule, duplicate table, benchmark responders: TCP, UDP, MQTT, Modbus)",
@@ -861,6 +867,48 @@ T(["#", "Task", "Member name(s)"], [[i + 1, t, ""] for i, t in enumerate(tasks)]
   caption="Who did what (names to be filled in).")
 T(["Member name", "Student ID", "Main tasks (numbers from the table above)"], [["", "", ""] for _ in range(5)],
   [6, 3.5, 7.5], size=9, caption="Team members.")
+
+
+# ================================================================== 15 bonus
+H("15. Bonus features (beyond Milestone 2)", 1)
+P("These are extras. They are described only as far as the repo's test records and logs show. **All benchmark "
+  "runs, all fault runs and all captures in section 11 are plaintext and were made on firmware 75c16fa, before any "
+  "of these features existed.** None of the numbers in sections 8-10 depend on them.")
+H("15.1 Operator dashboard", 2)
+P("A larger web page (line state with symbols, batch counts, station cards with STALE age, queue level with a "
+  "'FULL: production blocked' flag, a box per part, event log, benchmark panel). Test record "
+  "(`docs/operator_interface.md`): a real 20-part batch started from the page (N=7, K=3) gave 17 PASS and 3 FAIL, "
+  "parts 4, 11 and 18 as the rule gives, and all 6 checks of `verify_server_log.py` passed "
+  "(`results/logs/20261224_073228_*`). Nobody recorded the browser screen, so the evidence is the gateway log, "
+  "not a picture of the page.")
+H("15.2 Wireless firmware update (OTA) of station B", 2)
+P("ArduinoOTA with a password (challenge-response, the password never crosses the Wi-Fi), image into the other "
+  "flash slot, MD5 check, old firmware kept if anything fails. Test record (`docs/ota.md`, B firmware 0448d83): a "
+  "wrong password was refused and B kept running; a wireless update finished `OK` and B rebooted into `app1`; a "
+  "20-part batch afterwards gave 17 PASS, 3 FAIL, `VERIFY: OK`. Limits: the image is not signed and travels as "
+  "plain TCP; OTA during a running batch was not tested; the benchmark was not re-run on this firmware.")
+H("15.3 Encryption of the production link (AES-128-GCM, port 5000 only)", 2)
+P("Optional, off unless B is built with `PROD_ENCRYPT=1` and the gateway is started with `--encrypt-b`. Every "
+  "frame on TCP port 5000 is sealed with AES-128-GCM (pre-shared key, random nonce, 16-byte tag); a failed frame "
+  "closes the connection. Serial, the benchmark ports (5001, 5002, MQTT, 502) and MQTT to the operator stay "
+  "plaintext. Test record (`docs/bonus_untested/encryption.md` section 4): batches with encryption on gave the "
+  "same 17 PASS / 3 FAIL with `VERIFY: OK`; port 5000 captures held 0 readable JSON frames; a wrong key and a "
+  "missing peer were refused with 0 jobs sent; the dashboard and MQTT start/pause/resume worked with it on. "
+  "**Its latency was not measured**, so no number is claimed for it.")
+H("15.4 Safe idle on station B", 2)
+P("B stops work and refuses old jobs when the gateway link is gone for 3 s or nothing happens for 10 minutes. "
+  "Test record (`docs/bonus_untested/safe_idle.md` section 4): with the gateway killed during an inspection, B "
+  "entered safe idle 3.17 s later and gave no verdict; an old job id and an old `set_rule` id were then rejected; "
+  "the inactivity path worked on a 30 s test build; a hotspot drop and pause/resume were handled. **Not "
+  "tested:** deep sleep (never built or run, switched off), the full 10 minute wait (only 30 s), and "
+  "Benchmarking mode, MQTT or OTA with safe idle on.")
+H("15.5 Two-network prototype (separate, not integrated)", 2)
+P("On branch `two-networks-prototype` only, not merged. A station-A board on a phone hotspot and a laptop on "
+  "another Wi-Fi exchanged ping/reply messages through a public MQTT broker over TLS: one run on 2026-12-24, "
+  "50 of 50 replies (`prototypes/two_networks/results/20261224_083803_rtt.csv` on that branch). It is not "
+  "connected to the gateway, station B, production or benchmark mode, and its round-trip times depend on the "
+  "mobile network and the public broker, so they are not compared with our results. Station A was reflashed "
+  "from `master` afterwards and checked with one batch.")
 
 # ================================================================== appendix
 page_break()
