@@ -72,12 +72,13 @@ Setup: station B over USB flashing (COM5), station A on COM6, Windows hotspot, g
 | 5b | B on, gateway off | **pass**: 0 heartbeats accepted, 0 jobs sent. **Differs from section 3:** B did *not* log its "expected the gateway's hello" line, because this gateway sends nothing before a heartbeat. The line does appear when a plaintext frame is sent to B first | `20261224_075800_crypt_rejects*`, `20261224_075840_crypt_nohello_b_serial.txt` |
 | 6 | Wrong key in B | **pass**: `crypto_fail` "authentication failed" (5 times in the loop), 0 heartbeats accepted, 0 jobs sent | `20261224_075943_crypt_wrongkey*` |
 | 6b | Peer with a wrong key, and plaintext after the hello, sent to B (`bench/crypto_reject_test.py`) | **pass**: B closed both connections, no rule applied | `20261224_075800_crypt_rejects*` |
+| 8 | After the merge: B built from `master` (`2d77f58`) with encryption on, gateway from `master` with `--encrypt-b` | **pass**: 17 PASS, 3 FAIL (parts 4, 11, 18), `VERIFY: OK`; capture 0 readable JSON, 0 marker words | `20261224_080324_crypt_on_master*` |
 | 7 | Latency with and without encryption | **not run**. No number is claimed | |
 
 **Fault found while testing:** with `PROD_ENCRYPT=1` the firmware did not compile: `mbedtls/gcm.h` is private in
 the installed mbedTLS 4. `prodcrypt.cpp` now uses the PSA Crypto API (same AES-128-GCM, same wire format).
 
-Not tested: replayed or reordered frames on the real board (only in the Python unit tests), a long run,
+Not tested: the dashboard server (`python -m s7gw.server --encrypt-b`; all runs above used `python -m s7gw`), replayed or reordered frames on the real board (only in the Python unit tests), a long run,
 encryption together with a benchmark run or an OTA update.
 
 ## 5. Known limits
