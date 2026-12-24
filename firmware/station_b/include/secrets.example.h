@@ -11,3 +11,8 @@
 // #define MQTT_HOST "192.168.137.1"
 // #define MQTT_USER "station_b"
 // #define MQTT_PASS "<made by make_users.py>"
+
+// Wireless update (OTA) password, bonus feature (docs/ota.md). Do not type it by hand:
+//   cd firmware/station_b ; python make_ota_pass.py
+// appends a random 24-character OTA_PASS here. Without OTA_PASS, OTA is simply off.
+// #define OTA_PASS "<made by make_ota_pass.py>"
