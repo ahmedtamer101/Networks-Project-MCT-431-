@@ -22,6 +22,10 @@
 #define MQTT_PORT 1883
 #endif
 
+#if SAFE_IDLE_ENABLE
+volatile uint32_t benchLastMs = 0;  // UNTESTED: see bench.h
+#endif
+
 namespace {
 
 const uint16_t PORT_TCP = 5001;
@@ -341,6 +345,9 @@ void benchTask(void*) {
     did |= mqttTick();
     statusRegsTick();
     countsTick();
+#if SAFE_IDLE_ENABLE
+    if (did) benchLastMs = millis();  // UNTESTED
+#endif
     if (!did) vTaskDelay(1);  // nothing to do: sleep 1 ms (lets production and Wi-Fi run)
   }
 }

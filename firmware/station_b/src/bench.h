@@ -15,3 +15,10 @@ void benchStart();  // call once after Wi-Fi is up
 void logf(const char* fmt, ...);
 extern volatile bool prodRuleSet;  // for the Modbus status registers RULE_SET and BUSY
 extern volatile bool prodBusy;
+
+#include "bonus_config.h"
+#if SAFE_IDLE_ENABLE
+// UNTESTED (branch bonus-untested): millis() of the last benchmark traffic, so deep sleep never
+// cuts a benchmark run. Only exists when SAFE_IDLE_ENABLE=1.
+extern volatile uint32_t benchLastMs;
+#endif

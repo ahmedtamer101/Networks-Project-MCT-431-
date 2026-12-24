@@ -3,7 +3,9 @@
   TcpLink:    Wi-Fi TCP to station B, 2-byte length framing, TCP_NODELAY on.
 Both call  on_message(dict)  for every good JSON message and  on_down()  when the link is lost.
 Junk (frames that are not valid JSON) is counted, never trusted, and logged as a COUNT: at most one
-log line per second per link, with the number of pieces and one sample (see JunkCounter)."""
+log line per second per link, with the number of pieces and one sample (see JunkCounter).
+UNTESTED (branch bonus-untested): TcpLink can encrypt the link to B (crypto_key=..., gateway flag
+--encrypt-b). Without a key it behaves exactly as on master. See docs/bonus_untested/encryption.md"""
 import asyncio
 import json
 import socket
@@ -13,6 +15,24 @@ import time
 import serial
 
 from s7proto import SlipDecoder, LenFrameDecoder, slip_encode, lenframe_encode
+
+from . import prodcrypt
+
+
+class _BadLength(Exception):
+    pass
+
+
+async def _frames(reader, dec):
+    """Yields complete length frames until the peer closes. Raises _BadLength if out of sync."""
+    while True:
+        data = await reader.read(1024)
+        if not data:
+            return
+        for frame in dec.feed(data):
+            yield frame
+        if dec.error:
+            raise _BadLength()
 
 
 def _parse(raw: bytes):
@@ -215,9 +235,12 @@ class SerialLink:
 
 class TcpLink:
     name = "tcp"
+    HELLO_TIMEOUT_S = 3.0  # UNTESTED (encryption): B's hello must arrive this soon after connecting
 
-    def __init__(self, host, port, log, on_message, on_down, on_up=None, retry_s=0.5):
+    def __init__(self, host, port, log, on_message, on_down, on_up=None, retry_s=0.5, crypto_key=None):
         self.host, self.port, self.log = host, port, log
+        self.crypto_key = crypto_key  # UNTESTED: 16-byte key = encrypted link; None = plaintext (master)
+        self._sess = None
         self.retry_s = retry_s  # wait between reconnect attempts
         self.on_message, self.on_down, self.on_up = on_message, on_down, on_up
         self.junkc = JunkCounter("tcp", log)
@@ -255,30 +278,47 @@ class TcpLink:
                 continue
             sock = w.get_extra_info("socket")
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)  # TCP_NODELAY on
-            self._w = w
-            self.up = True
-            self.log.write("tcp", "evt", event="connected", peer=f"{self.host}:{self.port}")
-            if self.on_up:
-                self.on_up()
             dec = LenFrameDecoder(max_len=512)
+            frames = _frames(r, dec)
+            sess = None
             try:
-                while True:
-                    data = await r.read(1024)
-                    if not data:
-                        break
-                    for frame in dec.feed(data):
-                        msg = _parse(frame)
-                        if msg is None:
-                            self.junkc.add(frame, "bad_json")
-                            continue
-                        self.log.write("tcp", "rx", msg=msg)
-                        self.on_message(msg)
-                    if dec.error:  # stream out of sync: close and reconnect
-                        self.log.write("tcp", "evt", event="bad_length")
-                        break
+                if self.crypto_key is not None:  # UNTESTED: hello exchange before the link counts as up
+                    sess = prodcrypt.Session(self.crypto_key, me=b"G", peer=b"B")
+                    w.write(lenframe_encode(sess.hello()))
+                    await w.drain()
+                    async with asyncio.timeout(self.HELLO_TIMEOUT_S):
+                        first = await anext(frames)
+                    sess.take_hello(first)
+                    self.log.write("tcp", "evt", event="encrypted_session_up")
+                self._sess = sess
+                self._w = w
+                self.up = True
+                self.log.write("tcp", "evt", event="connected", peer=f"{self.host}:{self.port}",
+                               encrypted=sess is not None)
+                if self.on_up:
+                    self.on_up()
+                async for frame in frames:
+                    if sess is not None:
+                        frame = sess.open(frame)  # CryptoError -> close and reconnect
+                    msg = _parse(frame)
+                    if msg is None:
+                        self.junkc.add(frame, "bad_json")
+                        continue
+                    self.log.write("tcp", "rx", msg=msg)
+                    self.on_message(msg)
+            except _BadLength:  # stream out of sync: close and reconnect
+                self.log.write("tcp", "evt", event="bad_length")
+            except prodcrypt.CryptoError as e:  # UNTESTED: never trust the connection after this
+                self.log.write("tcp", "evt", event="crypto_fail", why=str(e))
+                self.log.say(f"B link: encryption check failed ({e}): reconnecting")
+            except (TimeoutError, StopAsyncIteration):  # UNTESTED: no hello from B (TimeoutError is an OSError too)
+                if sess is not None and not sess.ready:
+                    self.log.write("tcp", "evt", event="crypto_fail", why="no hello from B (is PROD_ENCRYPT on in B?)")
             except (OSError, asyncio.IncompleteReadError):
                 pass
             finally:
+                await frames.aclose()
+                self._sess = None
                 self.up = False
                 self.junkc.flush(force=True)
                 w.close()
@@ -292,6 +332,11 @@ class TcpLink:
             raise ConnectionError("tcp not connected")
         raw = json.dumps(msg, separators=(",", ":")).encode()
         self.log.write("tcp", "tx", msg=msg)
+        if self._sess is not None:  # UNTESTED: seal + write with no await between, so seq order = wire order
+            try:
+                raw = self._sess.seal(raw)
+            except prodcrypt.CryptoError as e:
+                raise ConnectionError(str(e))
         try:
             self._w.write(lenframe_encode(raw))
             await self._w.drain()
