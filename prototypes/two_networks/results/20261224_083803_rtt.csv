@@ -1,0 +1,60 @@
+# PROTOTYPE, not integrated with the production system
+# date 2026-12-24T08:37:38  commit b07a0d1  broker broker.hivemq.com:8883 (TLS, verified)  QoS 0
+# laptop Wi-Fi: 192.168.1.8/24  gateway 192.168.1.1  network 192.168.1.0/24
+# board  Wi-Fi: 10.97.29.56/24  gateway 10.97.29.210  network 10.97.29.0/24  RSSI -70 dBm
+# IP networks differ: True
+# Wi-Fi names differ (compared, not recorded): True
+# direct ping laptop -> board IP: 0 of 3 answered (control, laptop -> its own gateway: 3 of 3)
+# pings 50, ok 50, missing 0, deadline 5 s, requested 2.0 /s, achieved 2.03 /s
+# RTT ms: mean 225.3  median 159.2  p95 483.0  min 140.4  max 556.3
+seq,status,rtt_ms
+0,ok,391.6
+1,ok,156.617
+2,ok,296.083
+3,ok,176.276
+4,ok,176.128
+5,ok,482.953
+6,ok,151.931
+7,ok,376.654
+8,ok,158.239
+9,ok,159.492
+10,ok,301.565
+11,ok,196.145
+12,ok,478.88
+13,ok,143.525
+14,ok,181.913
+15,ok,197.316
+16,ok,342.081
+17,ok,156.796
+18,ok,165.098
+19,ok,301.144
+20,ok,140.92
+21,ok,151.265
+22,ok,556.297
+23,ok,147.686
+24,ok,171.164
+25,ok,334.649
+26,ok,470.793
+27,ok,146.353
+28,ok,419.676
+29,ok,147.561
+30,ok,141.257
+31,ok,196.92
+32,ok,151.729
+33,ok,161.867
+34,ok,311.356
+35,ok,540.358
+36,ok,148.531
+37,ok,149.177
+38,ok,145.85
+39,ok,158.88
+40,ok,147.431
+41,ok,155.785
+42,ok,147.24
+43,ok,143.534
+44,ok,162.658
+45,ok,142.663
+46,ok,140.412
+47,ok,147.253
+48,ok,142.879
+49,ok,151.644

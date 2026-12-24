@@ -26,9 +26,25 @@ This **replaces station A's firmware**. Flash A again from `firmware/station_a` 
 3. `pio run -d sketch -t upload` (close any serial monitor first).
 4. `python ping_reply.py` (needs `paho-mqtt`, `pyserial`). Results are saved in `results/`.
 
-## Result
+## Result (one run, 2026-12-24 08:37, sketch commit `b07a0d1`)
 
-See the files in `results/`. No result there means it has not been run successfully.
+| Check | Result |
+|---|---|
+| Board's network (phone hotspot) | `10.97.29.0/24` |
+| Laptop's network (its own Wi-Fi) | `192.168.1.0/24` |
+| Wi-Fi names differ (compared, not recorded) | yes |
+| Direct ping laptop -> board IP | 0 of 3 answered (laptop -> its own gateway: 3 of 3) |
+| Ping/reply through the broker, 50 requested at 2 /s | 50 ok, 0 missing, achieved 2.03 /s |
+| Round trip (ms) | median 159.2, mean 225.3, p95 483.0, min 140.4, max 556.3 |
+
+Raw data: `results/20261224_083803_rtt.csv`. Board RSSI to the phone was -70 dBm.
+
+Afterwards station A was erased (the Wi-Fi library stores the hotspot details on the board), flashed again from
+`master` (`6eb23f8`) and checked with one batch: 17 PASS, 3 FAIL, `VERIFY: OK`
+(`results/*_stationA_restored_*`).
+
+This takes a different route from `docs/bonus_untested/two_networks.md` (two adapters on the gateway PC), which
+is still an untested design note.
 
 ## Not done
 
