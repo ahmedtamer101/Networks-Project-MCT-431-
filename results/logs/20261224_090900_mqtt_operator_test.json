@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-24T09:09:04",
+ "broker": "127.0.0.1:1883",
+ "note": "passwords and token not recorded",
+ "passed": 20,
+ "total": 20,
+ "steps": [
+  {
+   "step": "L1 wrong password",
+   "expected": "login refused",
+   "observed": "Not authorized",
+   "pass": true
+  },
+  {
+   "step": "L1 no login (anonymous)",
+   "expected": "login refused",
+   "observed": "Not authorized",
+   "pass": true
+  },
+  {
+   "step": "L1 operator login",
+   "expected": "login accepted",
+   "observed": "Success",
+   "pass": true
+  },
+  {
+   "step": "L1 viewer login",
+   "expected": "login accepted",
+   "observed": "Success",
+   "pass": true
+  },
+  {
+   "step": "L1 viewer may not publish a command (ACL)",
+   "expected": "broker refuses (reason 135) and no ack comes",
+   "observed": "publish reason=Not authorized, ack=none",
+   "pass": true
+  },
+  {
+   "step": "L1 operator may not publish to s7/b/job (ACL)",
+   "expected": "broker refuses (reason 135)",
+   "observed": "publish reason=Not authorized",
+   "pass": true
+  },
+  {
+   "step": "L2 wrong token",
+   "expected": "rejected unauthorized",
+   "observed": "rejected unauthorized",
+   "pass": true
+  },
+  {
+   "step": "L2 no token",
+   "expected": "rejected unauthorized",
+   "observed": "rejected unauthorized",
+   "pass": true
+  },
+  {
+   "step": "L2 not JSON",
+   "expected": "rejected bad_json",
+   "observed": "rejected bad_json",
+   "pass": true
+  },
+  {
+   "step": "L2 N out of range",
+   "expected": "rejected out_of_range",
+   "observed": "rejected out_of_range",
+   "pass": true
+  },
+  {
+   "step": "L2 K wrong type",
+   "expected": "rejected bad_field",
+   "observed": "rejected bad_field",
+   "pass": true
+  },
+  {
+   "step": "L2 field missing",
+   "expected": "rejected bad_field",
+   "observed": "rejected bad_field",
+   "pass": true
+  },
+  {
+   "step": "L2 unknown action",
+   "expected": "rejected bad_type",
+   "observed": "rejected bad_type",
+   "pass": true
+  },
+  {
+   "step": "L2 pause while Idle",
+   "expected": "rejected bad_state",
+   "observed": "rejected bad_state",
+   "pass": true
+  },
+  {
+   "step": "L2 set_mode production",
+   "expected": "accepted",
+   "observed": "accepted",
+   "pass": true
+  },
+  {
+   "step": "L2 same cmd_id again",
+   "expected": "accepted  dup",
+   "observed": "accepted  dup",
+   "pass": true
+  },
+  {
+   "step": "L2 set_mode benchmark",
+   "expected": "accepted",
+   "observed": "accepted",
+   "pass": true
+  },
+  {
+   "step": "L2 start in benchmark mode",
+   "expected": "rejected bad_state",
+   "observed": "rejected bad_state",
+   "pass": true
+  },
+  {
+   "step": "L2 set_mode back to production",
+   "expected": "accepted",
+   "observed": "accepted",
+   "pass": true
+  },
+  {
+   "step": "status is published and retained",
+   "expected": "a status with a state",
+   "observed": "Idle",
+   "pass": true
+  }
+ ]
+}
