@@ -1,0 +1,10 @@
+{"t":0.011792,"wall":"2026-12-30T14:36:06.893","link":"gw","dir":"evt","event":"run_config","args":{"serial":"COM6","b_host":"station-b.local","b_port":5000,"http_host":"0.0.0.0","http_port":8080,"queue_cap":16,"secrets":null,"mqtt_host":null,"mqtt_port":null,"no_mqtt":false,"no_devices":false,"log_dir":null,"encrypt_b":true,"modbus_poll_ms":10.0},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5}}
+{"t":0.011975,"wall":"2026-12-30T14:36:06.893","link":"gw","dir":"info","text":"gateway log: D:\\s7\\networks\\project\\results\\logs\\20261230_143606_gateway.jsonl"}
+{"t":0.012188,"wall":"2026-12-30T14:36:06.894","link":"gw","dir":"info","text":"operator command log (accepted + rejected): D:\\s7\\networks\\project\\results\\logs\\20261230_143606_operator_cmds.jsonl"}
+{"t":0.025267,"wall":"2026-12-30T14:36:06.907","link":"gw","dir":"info","text":"production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext."}
+{"t":0.029428,"wall":"2026-12-30T14:36:06.911","link":"gw","dir":"info","text":"web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)"}
+{"t":14.212403,"wall":"2026-12-30T14:36:21.093","link":"gw","dir":"info","text":"WebSocket client connected (127.0.0.1), 1 now"}
+{"t":52.230575,"wall":"2026-12-30T14:36:59.110","link":"gw","dir":"info","text":"operator command REJECTED (http, 127.0.0.1): action=start reason=device_not_ready devices not ready: A=False B=False"}
+{"t":72.24148,"wall":"2026-12-30T14:37:19.120","link":"gw","dir":"info","text":"operator command REJECTED (http, 127.0.0.1): action=start reason=device_not_ready devices not ready: A=False B=False"}
+{"t":92.26341,"wall":"2026-12-30T14:37:39.142","link":"gw","dir":"info","text":"operator command REJECTED (http, 127.0.0.1): action=start reason=device_not_ready devices not ready: A=False B=False"}
+{"t":92.265066,"wall":"2026-12-30T14:37:39.143","link":"gw","dir":"info","text":"operator command accepted (http): action=set_mode cmd_id=None"}

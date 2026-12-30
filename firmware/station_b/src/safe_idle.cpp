@@ -1,4 +1,4 @@
-// UNTESTED. Safe idle + optional deep sleep for station B (branch bonus-untested). Never built or run.
+// Safe idle (tested: docs/bonus_untested/safe_idle.md section 4) + optional deep sleep (UNTESTED) for station B.
 // See safe_idle.h and docs/bonus_untested/safe_idle.md
 #include "bonus_config.h"
 #if SAFE_IDLE_ENABLE
@@ -26,7 +26,7 @@ void begin() {
     logf("SAFEIDLE woke from deep sleep by timer (sleep #%lu). RAM was lost: no rule, no id tables.",
          (unsigned long)sleepCount);
   else
-    logf("SAFEIDLE enabled (UNTESTED). link grace %lu ms, inactivity %lu ms, deep sleep %s",
+    logf("SAFEIDLE enabled. link grace %lu ms, inactivity %lu ms, deep sleep %s",
          (unsigned long)SAFE_IDLE_LINK_GRACE_MS, (unsigned long)SAFE_IDLE_INACTIVE_MS,
          SAFE_IDLE_DEEP_SLEEP ? "ON" : "off");
   lastActivity = millis();

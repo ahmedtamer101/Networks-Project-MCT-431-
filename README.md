@@ -17,7 +17,7 @@ The project brief is [docs/MCT431 Project Fall 26.pdf](docs/MCT431%20Project%20F
 | 2 x ESP32 dev boards (A on COM6, B on COM5; check with `pio device list`) | ESP32-D0WD-V3 |
 | PlatformIO (Arduino framework) | |
 | Python | 3.14 |
-| Python packages | `python -m pip install pyserial aiohttp paho-mqtt pymodbus` (3.5, 3.14.5, 2.2.0, 3.17.0) |
+| Python packages | `python -m pip install pyserial aiohttp paho-mqtt pymodbus cryptography` (3.5, 3.14.5, 2.2.0, 3.17.0, 50.0.1) |
 | For the report only | `python -m pip install matplotlib python-docx` (3.11.2, 1.2.0) |
 | Mosquitto (already at `C:\Program Files\mosquitto`, not on PATH) | 2.1.4 |
 | Wireshark (for captures only) | |
@@ -53,6 +53,12 @@ The project brief is [docs/MCT431 Project Fall 26.pdf](docs/MCT431%20Project%20F
    cd firmware/station_a ; pio run -t upload
    cd ../station_b ; pio run -t upload
    ```
+6. **Encrypt the link to B** (used for the demo). From the repo root:
+   ```
+   python gateway/make_prod_key.py
+   $env:PLATFORMIO_BUILD_FLAGS="-DPROD_ENCRYPT=1"; pio run -d firmware/station_b -t upload; Remove-Item Env:PLATFORMIO_BUILD_FLAGS
+   ```
+   The first command writes a key into the two git-ignored secrets files without printing it (it changes nothing if a key exists). Any later flash of B **without** that variable, USB or OTA, puts plaintext firmware back on it.
 
 ## Run it
 
@@ -62,13 +68,16 @@ Open PowerShell windows in the repo root.
    ```
    & "C:\Program Files\mosquitto\mosquitto.exe" -c mosquitto/mosquitto.conf -v
    ```
-2. **Gateway server** (operator page + MQTT):
+2. **Gateway server** (operator page + MQTT). This is the **demo command**, for B flashed with encryption (setup step 6):
    ```
    cd gateway
-   python -m s7gw.server --serial COM6 --b-host station-b.local
+   python -m s7gw.server --serial COM6 --b-host station-b.local --encrypt-b
    ```
-   Expected: `web page: http://localhost:8080`, `MQTT: connected ...`, `A connected (heartbeat OK)`, `B connected (heartbeat OK)`.
-3. Open `http://localhost:8080`. Type batch size, cycle time, inspection time, N and K, and press **Start**. Switch to **Benchmarking** mode to run benchmarks from the page.
+   Expected: `production link to B: ENCRYPTED (AES-128-GCM)`, `web page: http://localhost:8080`, `MQTT: connected ...`, `A connected (heartbeat OK)`, `B connected (heartbeat OK)`.
+   The flag and B's firmware must match: with plaintext firmware on B, leave out `--encrypt-b`. If they differ, B never connects.
+3. Open `http://localhost:8080`. Type batch size, cycle time, inspection time, N and K, and press **Start**. Switch to **Benchmarking** mode to run benchmarks from the page (this also works with `--encrypt-b`; the benchmark ports themselves stay plaintext).
+
+**Safe idle on B** (on, [docs/bonus_untested/safe_idle.md](docs/bonus_untested/safe_idle.md)): after a network drop, or 10 minutes without work, B forgets N and K. The next **Start** sends them again. After a network drop during a batch, or a pause longer than 10 minutes, the gateway goes to Fault: press **Stop**, then **Start** a new batch.
 
 Behaviour (states, full-queue policy, safe state): [docs/policies.md](docs/policies.md). Message formats, MQTT topics and the Modbus register map: [docs/messages.md](docs/messages.md).
 
@@ -83,11 +92,13 @@ Behaviour (states, full-queue policy, safe state): [docs/policies.md](docs/polic
 | Unplug A / unplug B / hotspot off | `python bench/prod_fault_test.py --scenario unplug_a` (or `unplug_b`, `wifi`) | Fault, recovery batch ok |
 | Check a production log | `python bench/verify_run.py results/logs/<time>_gateway.jsonl` | `OK` |
 
-More in [docs/production_link.md](docs/production_link.md) and [docs/operator_interface.md](docs/operator_interface.md).
+`prod_fault_test.py` and `b_dup_stale_test.py` speak plaintext to B only: flash B **without** encryption to run them (they have not been run with safe idle on).
+
+More in [docs/production_link.md](docs/production_link.md) and [docs/operator_interface.md](docs/operator_interface.md). The optional encryption and its test record: [docs/bonus_untested/encryption.md](docs/bonus_untested/encryption.md) (the folder name is historical).
 
 ## Benchmark
 
-Gateway server **stopped**, broker **running**, from the `gateway` folder:
+Gateway server **stopped**, broker **running**, B flashed **without** encryption (`python -m s7gw.bench` has no `--encrypt-b`; the published results were measured that way). From the `gateway` folder:
 
 ```
 python -m s7gw.bench --campaign smoke_1 --preset smoke                              # quick check, ~20 s

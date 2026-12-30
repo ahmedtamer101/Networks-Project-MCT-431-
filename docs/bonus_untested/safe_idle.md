@@ -1,7 +1,7 @@
 # Safe idle and optional deep sleep (station B)
 
-> **UNTESTED.** Written on branch `bonus-untested`, never compiled, never flashed, never run. No results exist.
-> Off by default. Not a working feature of Milestone 2 and must not be reported as one.
+> **Safe idle: tested on the boards on 2026-12-24** (section 4) and switched **on** for station B.
+> **Deep sleep: UNTESTED**, never built or run, switched off. Optional bonus, not part of the Milestone 2 report.
 
 ## 1. What it does
 
@@ -43,31 +43,42 @@ Only when `SAFE_IDLE_DEEP_SLEEP=1`. B goes to deep sleep only when **all** of th
 
 It sleeps `DEEP_SLEEP_S` (60 s). The timer wakes it, and a wake is a **full reboot**: Wi-Fi joins again, the rule and the duplicate tables are empty. The gateway notices the reboot (uptime goes backwards) and goes to Fault if a batch was active. That is its existing behaviour.
 
-## 3. How to turn it on
+## 3. How to turn it on or off
 
-In `firmware/station_b/platformio.ini`, add lines under `build_flags` (do not change `bonus_config.h`):
+Safe idle is **on**: `firmware/station_b/platformio.ini` has `-DSAFE_IDLE_ENABLE=1` under `build_flags`.
+To turn it off, remove that line and flash B. Do not change `bonus_config.h`.
+
+Extra switches, for testing only (deep sleep has never been built or run):
 
 ```ini
-build_flags =
-  !python ../git_rev.py
-  -DSAFE_IDLE_ENABLE=1
-  ; optional:
   -DSAFE_IDLE_DEEP_SLEEP=1
-  ; shorter times for testing (example):
   -DSAFE_IDLE_INACTIVE_MS=30000UL
 ```
 
-## 4. Test plan (not done yet)
+## 4. Test record (2026-12-24)
 
-| # | Test | Expected (to be checked) | Result |
-|---|---|---|---|
-| 1 | Build B with everything off and compare behaviour with master (one 20-part batch, N=7 K=3, `bench/verify_run.py`) | same as master | not run |
-| 2 | ON: stop the gateway during a long inspection (`inspect_ms` 5000) | B log `SAFEIDLE enter (link_lost)` after about 3 s, `job=… stopped before its verdict`, no `VERDICT` line for it | not run |
-| 3 | ON: restart the gateway, send the old job id again | ack `rejected`, reason `aborted` | not run |
-| 4 | ON: start a new batch | `SAFEIDLE leave`, batch completes normally | not run |
-| 5 | ON with `SAFE_IDLE_INACTIVE_MS=30000`: leave the gateway idle 30 s | heartbeat `state: SafeIdle`, `safe_idle: inactive` | not run |
-| 6 | Deep sleep ON with short times: switch the hotspot off | `deep sleep #1` in the log, reboot after `DEEP_SLEEP_S`, sleeps again after the awake window | not run |
-| 7 | Deep sleep ON: run a benchmark with the production link closed | B never sleeps during the benchmark | not run |
+Station B with encryption and OTA on, gateway with `--encrypt-b`, N=7, K=3. Driver: `bench/safe_idle_tests.py`
+(it ran from a scratch folder; only its repo path setting changed when it was copied). Logs: `results/logs/*safeidle*`
+and the `*_gateway.jsonl` / `*_operator_cmds.jsonl` files of the same times.
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Safe idle off, 20-part batch, `verify_run.py` (firmware `2d77f58`, encryption on) | **pass**: 17 PASS, 3 FAIL, `VERIFY: OK` (`*_safeidle_t1_off*`) |
+| 2 | Gateway server killed during a 5000 ms inspection | **pass**: B entered safe idle (`link_lost`) **3.17 s** after the kill (PC clock), job stopped before its verdict, no `VERDICT` line (`*_safeidle_2*`). The first run's timing check failed for a test-script reason: B did not print `Gateway disconnected`, which the script measured from |
+| 3 | The old job id and the old `set_rule` id sent again | **pass**: job `rejected` `aborted`; `set_rule` `rejected` `safe_idle`. Sent by a test client with the real key (the real gateway never reuses an id) |
+| 4 | Restart the server, start a new batch | **pass**: `SAFEIDLE leave`, 17 PASS, 3 FAIL |
+| 5 | Built with `SAFE_IDLE_INACTIVE_MS=30000`, gateway left idle | **pass**: safe idle 30.0 s after the last job (B's clock); heartbeat `SafeIdle` / `inactive`, `rule_set` false |
+| 6 | Deep sleep: hotspot off | **not run** (deep sleep off) |
+| 7 | Deep sleep: benchmark with the production link closed | **not run** (deep sleep off) |
+| N | Network drop: Windows hotspot switched off and on during a batch | **pass**: gateway Fault (`B link down`), B safe idle, B healthy again 13.5 s after the hotspot-on command returned (one measurement); Stop, new batch 17 PASS, 3 FAIL. The faulted batch counted 8 of 20 parts |
+| P | Pause 8 s, Resume | **pass**: batch continued, 17 PASS, 3 FAIL, no safe idle |
+| L | Pause 35 s on the 30 s build, Resume | **pass, as section 1 describes**: B refused the next job (`safe_idle`), gateway Fault; Stop, new batch 17 PASS, 3 FAIL |
+| F | Default time again (firmware `fd30584`, labels only differ): boot log and a dashboard batch | **pass**: `inactivity 600000 ms, deep sleep off`; 17 PASS, 3 FAIL (`*_safeidle_boot*`, `*_safeidle_F*`) |
+
+Tests 2-5, N, P and L ran on firmware `0a4bd77` (test 5 and L built with the 30 s time).
+
+Not tested: the 10 minute default itself (only 30 s), deep sleep, a benchmark or an OTA update with safe idle on.
+The operator page does not show `SafeIdle`.
 
 ## 5. Known limits (by design, not measured)
 

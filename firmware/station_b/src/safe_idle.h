@@ -1,4 +1,4 @@
-// UNTESTED. Safe idle + optional deep sleep for station B (branch bonus-untested). Never built or run.
+// Safe idle (tested: docs/bonus_untested/safe_idle.md section 4) + optional deep sleep (UNTESTED) for station B.
 // Compiled only when SAFE_IDLE_ENABLE=1 (include/bonus_config.h). Doc: docs/bonus_untested/safe_idle.md
 //
 // This module only DECIDES. main.cpp does the safe actions when tick() says "enter now":

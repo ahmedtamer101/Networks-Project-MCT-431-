@@ -1,0 +1,33 @@
+[   0.009] gateway log: D:\s7\networks\project\results\logs\20261224_082559_gateway.jsonl
+[   0.010] operator command log (accepted + rejected): D:\s7\networks\project\results\logs\20261224_082559_operator_cmds.jsonl
+[   0.010] production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext.
+[   0.014] web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)
+[   0.023] MQTT: connected to 127.0.0.1:1883, listening on s7/op/cmd
+[   0.275] A connected (heartbeat OK)
+[   0.343] WebSocket client connected (127.0.0.1), 1 now
+[   4.108] B connected (heartbeat OK)
+[   6.142] STATE Idle -> Running
+[   6.142] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6665..6684
+[   6.161] operator command accepted (http): action=start cmd_id=None
+[   6.989] part 1 (job 6665): PASS   [1/20]
+[   7.477] part 2 (job 6666): PASS   [2/20]
+[   7.978] part 3 (job 6667): PASS   [3/20]
+[   8.480] part 4 (job 6668): FAIL   [4/20]
+[   8.977] part 5 (job 6669): PASS   [5/20]
+[   9.479] part 6 (job 6670): PASS   [6/20]
+[   9.975] part 7 (job 6671): PASS   [7/20]
+[  10.482] part 8 (job 6672): PASS   [8/20]
+[  10.992] part 9 (job 6673): PASS   [9/20]
+[  11.479] part 10 (job 6674): PASS   [10/20]
+[  11.980] part 11 (job 6675): FAIL   [11/20]
+[  12.489] part 12 (job 6676): PASS   [12/20]
+[  12.975] part 13 (job 6677): PASS   [13/20]
+[  13.479] part 14 (job 6678): PASS   [14/20]
+[  13.980] part 15 (job 6679): PASS   [15/20]
+[  14.486] part 16 (job 6680): PASS   [16/20]
+[  14.988] part 17 (job 6681): PASS   [17/20]
+[  15.477] part 18 (job 6682): FAIL   [18/20]
+[  15.984] part 19 (job 6683): PASS   [19/20]
+[  16.483] part 20 (job 6684): PASS   [20/20]
+[  16.483] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  16.483] STATE Running -> Idle

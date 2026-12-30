@@ -1,0 +1,14 @@
+[PASS] server up, A and B heartbeats  
+[PASS] 1. switch to Benchmarking mode  accepted
+[PASS] 1. benchmark start accepted  accepted campaign single_20261224_080835
+[PASS] 1. benchmark run finished and saved  finished: 1 runs saved, 0 failed, 0 were already done, 0 still to do
+   result: {"key": "normal_tcp_p64_r50_rep1", "ok": 500, "n": 500, "missing": 0, "corrupted": 0, "duplicate": 0, "late": 0, "rtt_median_ms": 11.201, "rtt_p95_ms": 23.072, "achieved_rate_msg_s": 48.856, "recovery_mean_s": null}
+[PASS] 1. every request got a valid response  ok 500/500 missing 0 corrupted 0
+[PASS] 1. back to Production mode  accepted
+[PASS] 2. MQTT operator login  
+[PASS] 2. wrong-token start rejected  rejected unauthorized, state Idle
+[PASS] 2. MQTT start accepted  accepted 
+[PASS] 2. MQTT pause: state Paused, production stopped  accepted, state Paused, produced 6 then 6
+[PASS] 2. MQTT resume: Running again, production continues  accepted, state Running, produced 9
+[PASS] 2. batch complete N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3
+12/12 checks passed

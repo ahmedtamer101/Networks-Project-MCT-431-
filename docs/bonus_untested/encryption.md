@@ -1,8 +1,8 @@
 # Optional encryption of the production link B <-> gateway
 
 > **Tested on the boards on 2026-12-24** (section 4), firmware commit `fa72432`. Optional bonus feature, **off by
-> default**. No latency or throughput comparison was made. This says nothing about safe idle / deep sleep, which
-> is still untested.
+> default**. No latency or throughput comparison was made. Safe idle has its own
+> record in [safe_idle.md](safe_idle.md); deep sleep is untested.
 
 ## 1. Scope
 
@@ -72,6 +72,10 @@ Setup: station B over USB flashing (COM5), station A on COM6, Windows hotspot, g
 | 5b | B on, gateway off | **pass**: 0 heartbeats accepted, 0 jobs sent. **Differs from section 3:** B did *not* log its "expected the gateway's hello" line, because this gateway sends nothing before a heartbeat. The line does appear when a plaintext frame is sent to B first | `20261224_075800_crypt_rejects*`, `20261224_075840_crypt_nohello_b_serial.txt` |
 | 6 | Wrong key in B | **pass**: `crypto_fail` "authentication failed" (5 times in the loop), 0 heartbeats accepted, 0 jobs sent | `20261224_075943_crypt_wrongkey*` |
 | 6b | Peer with a wrong key, and plaintext after the hello, sent to B (`bench/crypto_reject_test.py`) | **pass**: B closed both connections, no rule applied | `20261224_075800_crypt_rejects*` |
+| 8 | After the merge: B built from `master` (`2d77f58`) with encryption on, gateway from `master` with `--encrypt-b` | **pass**: 17 PASS, 3 FAIL (parts 4, 11, 18), `VERIFY: OK`; capture 0 readable JSON, 0 marker words | `20261224_080324_crypt_on_master*` |
+| 9 | Dashboard: `python -m s7gw.server --encrypt-b` (broker running), batch started with `POST /api/start`, results read from the WebSocket | **pass**: 17 PASS, 3 FAIL (parts 4, 11, 18), 20 part results pushed; log `VERIFY: OK` (N and K added to a copy of the log, the server does not write them in its header); capture 0 readable JSON | `20261224_080613_*`, `20261224_080610_crypt_dashboard.pcapng` |
+| 10 | Dashboard with `--encrypt-b`, Benchmarking mode: one run, TCP, 64 B, 500 messages, 50 msg/s requested, B's benchmark port is plaintext | **pass**: 500/500 ok, 0 missing, 0 corrupted; achieved 48.856 msg/s, RTT median 11.201 ms, p95 23.072 ms. One run: not a comparison with anything | `results/bench/single_20261224_080835/`, `20261224_080830_*` |
+| 11 | MQTT on the same server: wrong-token start, then start / pause / resume | **pass**: wrong token `rejected unauthorized` and logged (token shown as `***`); Paused at 6 parts produced and stayed at 6; resumed; 17 PASS, 3 FAIL, `VERIFY: OK` | `20261224_080830_*` |
 | 7 | Latency with and without encryption | **not run**. No number is claimed | |
 
 **Fault found while testing:** with `PROD_ENCRYPT=1` the firmware did not compile: `mbedtls/gcm.h` is private in

@@ -1,0 +1,33 @@
+08:18:03 phase A
+08:18:07 [PASS] server up, A and B healthy (safe idle firmware)  
+08:18:07 [PASS]    B says safe idle is enabled or is in safe idle after boot  heartbeat state SafeIdle before the first set_rule (boot with no gateway)
+08:18:10 [PASS] 2. long-inspection batch started  accepted
+08:18:12    gateway server killed during the inspection
+08:18:21 [FAIL] 2. B entered safe idle (link_lost)  None s after B saw the gateway disconnect (B's clock)
+08:18:21 [PASS] 2. job stopped before its verdict  [19834] SAFEIDLE job=6513 part=1 stopped before its verdict
+08:18:21 [PASS] 2. no VERDICT for it  
+08:18:24 [PASS] 3. old job id refused  rejected aborted dup=True
+08:18:24 [PASS] 3. old set_rule does not re-arm B  rejected safe_idle
+08:18:24 [PASS] 3. still no VERDICT for that job  
+08:18:26 [PASS] 4. restarted server, A and B healthy  
+08:18:28 [PASS] 4. new batch accepted  accepted 
+08:18:28 [PASS] 4. B left safe idle  
+08:18:40 [PASS] 4. batch completes N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:18:42 [PASS] N. batch started  
+08:18:48    hotspot off: result: Success state: Off 
+08:18:48 [PASS] N. hotspot switched off  
+08:18:50 [PASS] N. gateway went to Fault  job 6547 (part 9) not completed: B link down
+08:18:50 [PASS] N. B entered safe idle  [54076] SAFEIDLE enter (link_lost): job stopped, rule forgotten, new jobs rejected until a NEW set_rule
+08:18:52    hotspot on: result: Success state: On 
+08:19:06 [PASS] N. B back after the hotspot returned  13.5 s after the hotspot-on command returned
+08:19:08 [PASS] N. operator stop: Fault -> Idle  accepted Idle
+08:19:08    parts counted in the faulted batch: 8 of 20 (unfinished ones are not counted)
+08:19:12 [PASS] N. next batch accepted  accepted 
+08:19:12 [PASS] N. B left safe idle  
+08:19:23 [PASS] N. recovery batch N=7 K=3  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:19:25 [PASS] P. batch started  
+08:19:30 [PASS] P. pause  Paused
+08:19:40 [PASS] P. resume  Running
+08:19:47 [PASS] P. batch continues and completes  state Idle, inspected 20, PASS 17, FAIL 3, B VERDICT lines 20
+08:19:47 [PASS] P. no safe idle during an 8 s pause  
+08:19:47 26/27 checks passed

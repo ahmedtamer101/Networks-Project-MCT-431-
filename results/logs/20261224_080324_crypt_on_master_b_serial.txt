@@ -1,0 +1,101 @@
+[18296] Gateway connected from 192.168.137.1
+[18314] ENCRYPT session up
+[19298] TX {"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":19296,"state":"Idle","rule_set":false,"busy":false,"fw":"2d77f58","rssi":-13}
+[19367] RX {"v":1,"type":"set_rule","cmd_id":102,"N":7,"K":3}
+[19369] TX {"v":1,"type":"ack","cmd_id":102,"status":"accepted"}
+[19372] RULE applied N=7 K=3
+[19374] TX {"v":1,"type":"done","cmd_id":102,"result":"applied"}
+[19406] RX {"v":1,"type":"set_inspect_ms","cmd_id":103,"ms":300}
+[19408] TX {"v":1,"type":"ack","cmd_id":103,"status":"accepted"}
+[19411] INSPECT time set to 300 ms
+[19413] TX {"v":1,"type":"done","cmd_id":103,"result":"applied"}
+[19987] RX {"v":1,"type":"job","job_id":6433,"part_id":1}
+[19989] TX {"v":1,"type":"ack","job_id":6433,"status":"accepted"}
+[20290] VERDICT job=6433 part=1 N=7 K=3 -> PASS
+[20291] TX {"v":1,"type":"result","job_id":6433,"part_id":1,"verdict":"PASS","N":7,"K":3}
+[20298] TX {"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":20296,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[20473] RX {"v":1,"type":"job","job_id":6434,"part_id":2}
+[20475] TX {"v":1,"type":"ack","job_id":6434,"status":"accepted"}
+[20776] VERDICT job=6434 part=2 N=7 K=3 -> PASS
+[20777] TX {"v":1,"type":"result","job_id":6434,"part_id":2,"verdict":"PASS","N":7,"K":3}
+[20973] RX {"v":1,"type":"job","job_id":6435,"part_id":3}
+[20975] TX {"v":1,"type":"ack","job_id":6435,"status":"accepted"}
+[21275] VERDICT job=6435 part=3 N=7 K=3 -> PASS
+[21277] TX {"v":1,"type":"result","job_id":6435,"part_id":3,"verdict":"PASS","N":7,"K":3}
+[21299] TX {"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":21296,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[21487] RX {"v":1,"type":"job","job_id":6436,"part_id":4}
+[21489] TX {"v":1,"type":"ack","job_id":6436,"status":"accepted"}
+[21789] VERDICT job=6436 part=4 N=7 K=3 -> FAIL
+[21790] TX {"v":1,"type":"result","job_id":6436,"part_id":4,"verdict":"FAIL","N":7,"K":3}
+[21986] RX {"v":1,"type":"job","job_id":6437,"part_id":5}
+[21988] TX {"v":1,"type":"ack","job_id":6437,"status":"accepted"}
+[22289] VERDICT job=6437 part=5 N=7 K=3 -> PASS
+[22290] TX {"v":1,"type":"result","job_id":6437,"part_id":5,"verdict":"PASS","N":7,"K":3}
+[22299] TX {"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":22297,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[22476] RX {"v":1,"type":"job","job_id":6438,"part_id":6}
+[22478] TX {"v":1,"type":"ack","job_id":6438,"status":"accepted"}
+[22779] VERDICT job=6438 part=6 N=7 K=3 -> PASS
+[22780] TX {"v":1,"type":"result","job_id":6438,"part_id":6,"verdict":"PASS","N":7,"K":3}
+[22974] RX {"v":1,"type":"job","job_id":6439,"part_id":7}
+[22976] TX {"v":1,"type":"ack","job_id":6439,"status":"accepted"}
+[23276] VERDICT job=6439 part=7 N=7 K=3 -> PASS
+[23277] TX {"v":1,"type":"result","job_id":6439,"part_id":7,"verdict":"PASS","N":7,"K":3}
+[23300] TX {"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":23297,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-15}
+[23474] RX {"v":1,"type":"job","job_id":6440,"part_id":8}
+[23476] TX {"v":1,"type":"ack","job_id":6440,"status":"accepted"}
+[23777] VERDICT job=6440 part=8 N=7 K=3 -> PASS
+[23778] TX {"v":1,"type":"result","job_id":6440,"part_id":8,"verdict":"PASS","N":7,"K":3}
+[23974] RX {"v":1,"type":"job","job_id":6441,"part_id":9}
+[23976] TX {"v":1,"type":"ack","job_id":6441,"status":"accepted"}
+[24276] VERDICT job=6441 part=9 N=7 K=3 -> PASS
+[24278] TX {"v":1,"type":"result","job_id":6441,"part_id":9,"verdict":"PASS","N":7,"K":3}
+[24300] TX {"v":1,"type":"hb","dev":"station_b","seq":5,"up_ms":24297,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-16}
+[24473] RX {"v":1,"type":"job","job_id":6442,"part_id":10}
+[24475] TX {"v":1,"type":"ack","job_id":6442,"status":"accepted"}
+[24775] VERDICT job=6442 part=10 N=7 K=3 -> PASS
+[24776] TX {"v":1,"type":"result","job_id":6442,"part_id":10,"verdict":"PASS","N":7,"K":3}
+[24974] RX {"v":1,"type":"job","job_id":6443,"part_id":11}
+[24976] TX {"v":1,"type":"ack","job_id":6443,"status":"accepted"}
+[25277] VERDICT job=6443 part=11 N=7 K=3 -> FAIL
+[25278] TX {"v":1,"type":"result","job_id":6443,"part_id":11,"verdict":"FAIL","N":7,"K":3}
+[25301] TX {"v":1,"type":"hb","dev":"station_b","seq":6,"up_ms":25298,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[25474] RX {"v":1,"type":"job","job_id":6444,"part_id":12}
+[25476] TX {"v":1,"type":"ack","job_id":6444,"status":"accepted"}
+[25777] VERDICT job=6444 part=12 N=7 K=3 -> PASS
+[25778] TX {"v":1,"type":"result","job_id":6444,"part_id":12,"verdict":"PASS","N":7,"K":3}
+[25974] RX {"v":1,"type":"job","job_id":6445,"part_id":13}
+[25976] TX {"v":1,"type":"ack","job_id":6445,"status":"accepted"}
+[26277] VERDICT job=6445 part=13 N=7 K=3 -> PASS
+[26278] TX {"v":1,"type":"result","job_id":6445,"part_id":13,"verdict":"PASS","N":7,"K":3}
+[26301] TX {"v":1,"type":"hb","dev":"station_b","seq":7,"up_ms":26298,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[26474] RX {"v":1,"type":"job","job_id":6446,"part_id":14}
+[26477] TX {"v":1,"type":"ack","job_id":6446,"status":"accepted"}
+[26776] VERDICT job=6446 part=14 N=7 K=3 -> PASS
+[26777] TX {"v":1,"type":"result","job_id":6446,"part_id":14,"verdict":"PASS","N":7,"K":3}
+[26985] RX {"v":1,"type":"job","job_id":6447,"part_id":15}
+[26987] TX {"v":1,"type":"ack","job_id":6447,"status":"accepted"}
+[27287] VERDICT job=6447 part=15 N=7 K=3 -> PASS
+[27289] TX {"v":1,"type":"result","job_id":6447,"part_id":15,"verdict":"PASS","N":7,"K":3}
+[27301] TX {"v":1,"type":"hb","dev":"station_b","seq":8,"up_ms":27298,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[27489] RX {"v":1,"type":"job","job_id":6448,"part_id":16}
+[27491] TX {"v":1,"type":"ack","job_id":6448,"status":"accepted"}
+[27792] VERDICT job=6448 part=16 N=7 K=3 -> PASS
+[27794] TX {"v":1,"type":"result","job_id":6448,"part_id":16,"verdict":"PASS","N":7,"K":3}
+[27975] RX {"v":1,"type":"job","job_id":6449,"part_id":17}
+[27977] TX {"v":1,"type":"ack","job_id":6449,"status":"accepted"}
+[28278] VERDICT job=6449 part=17 N=7 K=3 -> PASS
+[28279] TX {"v":1,"type":"result","job_id":6449,"part_id":17,"verdict":"PASS","N":7,"K":3}
+[28302] TX {"v":1,"type":"hb","dev":"station_b","seq":9,"up_ms":28299,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-13}
+[28483] RX {"v":1,"type":"job","job_id":6450,"part_id":18}
+[28485] TX {"v":1,"type":"ack","job_id":6450,"status":"accepted"}
+[28786] VERDICT job=6450 part=18 N=7 K=3 -> FAIL
+[28787] TX {"v":1,"type":"result","job_id":6450,"part_id":18,"verdict":"FAIL","N":7,"K":3}
+[28973] RX {"v":1,"type":"job","job_id":6451,"part_id":19}
+[28975] TX {"v":1,"type":"ack","job_id":6451,"status":"accepted"}
+[29275] VERDICT job=6451 part=19 N=7 K=3 -> PASS
+[29276] TX {"v":1,"type":"result","job_id":6451,"part_id":19,"verdict":"PASS","N":7,"K":3}
+[29303] TX {"v":1,"type":"hb","dev":"station_b","seq":10,"up_ms":29300,"state":"Idle","rule_set":true,"busy":false,"fw":"2d77f58","rssi":-14}
+[29473] RX {"v":1,"type":"job","job_id":6452,"part_id":20}
+[29475] TX {"v":1,"type":"ack","job_id":6452,"status":"accepted"}
+[29775] VERDICT job=6452 part=20 N=7 K=3 -> PASS
+[29776] TX {"v":1,"type":"result","job_id":6452,"part_id":20,"verdict":"PASS","N":7,"K":3}

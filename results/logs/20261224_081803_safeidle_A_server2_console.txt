@@ -1,0 +1,106 @@
+[   0.013] gateway log: D:\s7\networks\project\results\logs\20261224_081824_gateway.jsonl
+[   0.014] operator command log (accepted + rejected): D:\s7\networks\project\results\logs\20261224_081824_operator_cmds.jsonl
+[   0.014] production link to B: ENCRYPTED (AES-128-GCM). Benchmark ports stay plaintext.
+[   0.018] web page: http://localhost:8080  (other laptops: http://<this PC's hotspot IP>:8080)
+[   0.048] MQTT: connected to 127.0.0.1:1883, listening on s7/op/cmd
+[   0.222] WebSocket client connected (127.0.0.1), 1 now
+[   1.045] A connected (heartbeat OK)
+[   1.310] B connected (heartbeat OK)
+[   3.682] A reports Fault: sending stop first
+[   3.798] STATE Idle -> Running
+[   3.798] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6519..6538
+[   3.816] operator command accepted (http): action=start cmd_id=None
+[   4.634] part 1 (job 6519): PASS   [1/20]
+[   5.137] part 2 (job 6520): PASS   [2/20]
+[   5.638] part 3 (job 6521): PASS   [3/20]
+[   6.135] part 4 (job 6522): FAIL   [4/20]
+[   6.643] part 5 (job 6523): PASS   [5/20]
+[   7.138] part 6 (job 6524): PASS   [6/20]
+[   7.642] part 7 (job 6525): PASS   [7/20]
+[   8.141] part 8 (job 6526): PASS   [8/20]
+[   8.641] part 9 (job 6527): PASS   [9/20]
+[   9.142] part 10 (job 6528): PASS   [10/20]
+[   9.638] part 11 (job 6529): FAIL   [11/20]
+[  10.144] part 12 (job 6530): PASS   [12/20]
+[  10.642] part 13 (job 6531): PASS   [13/20]
+[  11.158] part 14 (job 6532): PASS   [14/20]
+[  11.642] part 15 (job 6533): PASS   [15/20]
+[  12.137] part 16 (job 6534): PASS   [16/20]
+[  12.652] part 17 (job 6535): PASS   [17/20]
+[  13.134] part 18 (job 6536): FAIL   [18/20]
+[  13.636] part 19 (job 6537): PASS   [19/20]
+[  14.138] part 20 (job 6538): PASS   [20/20]
+[  14.138] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  14.138] STATE Running -> Idle
+[  17.218] STATE Idle -> Running
+[  17.218] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6539..6558
+[  17.236] operator command accepted (http): action=start cmd_id=None
+[  18.057] part 1 (job 6539): PASS   [1/20]
+[  18.559] part 2 (job 6540): PASS   [2/20]
+[  19.064] part 3 (job 6541): PASS   [3/20]
+[  19.565] part 4 (job 6542): FAIL   [4/20]
+[  20.059] part 5 (job 6543): PASS   [5/20]
+[  20.573] part 6 (job 6544): PASS   [6/20]
+[  21.063] part 7 (job 6545): PASS   [7/20]
+[  21.566] part 8 (job 6546): PASS   [8/20]
+[  21.892] FAULT: job 6547 (part 9) not completed: B link down
+[  21.892] STATE Running -> Fault
+[  22.024] B DISCONNECTED (no heartbeat for 3s or link lost)
+[  41.412] B connected (heartbeat OK)
+[  43.234] STATE Fault -> Idle
+[  43.246] STOP from Fault: A was already stopped (bad_state)
+[  43.248] operator command accepted (http): action=stop cmd_id=None
+[  47.448] STATE Idle -> Running
+[  47.448] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6559..6578
+[  47.466] operator command accepted (http): action=start cmd_id=None
+[  48.287] part 1 (job 6559): PASS   [1/20]
+[  48.789] part 2 (job 6560): PASS   [2/20]
+[  49.297] part 3 (job 6561): PASS   [3/20]
+[  49.791] part 4 (job 6562): FAIL   [4/20]
+[  50.283] part 5 (job 6563): PASS   [5/20]
+[  50.788] part 6 (job 6564): PASS   [6/20]
+[  51.291] part 7 (job 6565): PASS   [7/20]
+[  51.789] part 8 (job 6566): PASS   [8/20]
+[  52.289] part 9 (job 6567): PASS   [9/20]
+[  52.789] part 10 (job 6568): PASS   [10/20]
+[  53.295] part 11 (job 6569): FAIL   [11/20]
+[  53.789] part 12 (job 6570): PASS   [12/20]
+[  54.293] part 13 (job 6571): PASS   [13/20]
+[  54.787] part 14 (job 6572): PASS   [14/20]
+[  55.298] part 15 (job 6573): PASS   [15/20]
+[  55.790] part 16 (job 6574): PASS   [16/20]
+[  56.295] part 17 (job 6575): PASS   [17/20]
+[  56.785] part 18 (job 6576): FAIL   [18/20]
+[  57.285] part 19 (job 6577): PASS   [19/20]
+[  57.790] part 20 (job 6578): PASS   [20/20]
+[  57.790] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  57.790] STATE Running -> Idle
+[  60.871] STATE Idle -> Running
+[  60.871] BATCH START target=20 cycle=500ms inspect=300ms N=7 K=3 job_ids 6579..6598
+[  60.889] operator command accepted (http): action=start cmd_id=None
+[  61.712] part 1 (job 6579): PASS   [1/20]
+[  62.210] part 2 (job 6580): PASS   [2/20]
+[  62.710] part 3 (job 6581): PASS   [3/20]
+[  63.212] part 4 (job 6582): FAIL   [4/20]
+[  63.722] part 5 (job 6583): PASS   [5/20]
+[  64.214] part 6 (job 6584): PASS   [6/20]
+[  64.722] part 7 (job 6585): PASS   [7/20]
+[  65.216] part 8 (job 6586): PASS   [8/20]
+[  65.715] part 9 (job 6587): PASS   [9/20]
+[  65.916] STATE Running -> Paused
+[  65.932] operator command accepted (http): action=pause cmd_id=None
+[  66.241] part 10 (job 6588): PASS   [10/20]
+[  75.986] STATE Paused -> Running
+[  75.986] operator command accepted (http): action=resume cmd_id=None
+[  76.313] part 11 (job 6589): FAIL   [11/20]
+[  76.806] part 12 (job 6590): PASS   [12/20]
+[  77.312] part 13 (job 6591): PASS   [13/20]
+[  77.818] part 14 (job 6592): PASS   [14/20]
+[  78.308] part 15 (job 6593): PASS   [15/20]
+[  78.808] part 16 (job 6594): PASS   [16/20]
+[  79.304] part 17 (job 6595): PASS   [17/20]
+[  79.818] part 18 (job 6596): FAIL   [18/20]
+[  80.305] part 19 (job 6597): PASS   [19/20]
+[  80.819] part 20 (job 6598): PASS   [20/20]
+[  80.819] BATCH COMPLETE: target=20 inspected=20 accepted=17 rejected=3
+[  80.819] STATE Running -> Idle
