@@ -209,16 +209,17 @@ The broker runs with `set_tcp_nodelay true` (`mosquitto/mosquitto.conf`). Withou
 | `s7/gw/status` | gateway -> all | 1 | **yes** | state, batch counts, queue, device connectivity |
 | `s7/gw/online` | gateway -> all | 1 | **yes** | `online`; Last Will `offline` |
 | `s7/gw/event` | gateway -> all | 0 | no | one JSON per completed part and per fault |
-| `s7/b/job` | gateway -> B | 1 | no | `job` |
-| `s7/b/cmd` | gateway -> B | 1 | no | `set_rule`, `set_inspect_ms` |
-| `s7/b/ack` | B -> gateway | 1 | no | `ack` (acceptance) |
-| `s7/b/result` | B -> gateway | 1 | no | `result` / `done` (completion) |
-| `s7/b/hb` | B -> gateway | 0 | no | `hb` every 1 s; Last Will on `s7/b/online` |
-| `s7/b/online` | B -> all | 1 | **yes** | `online`; Last Will `offline` |
+| `s7/b/job` | gateway -> B | 1 | no | `job` (designed, **not used**: production stays on TCP) |
+| `s7/b/cmd` | gateway -> B | 1 | no | `set_rule`, `set_inspect_ms` (designed, **not used**) |
+| `s7/b/ack` | B -> gateway | 1 | no | `ack` (acceptance) (designed, **not used**) |
+| `s7/b/result` | B -> gateway | 1 | no | `result` / `done` (completion) (designed, **not used**) |
+| `s7/b/hb` | B -> gateway | 0 | no | `hb` every 1 s (designed, **not used**: B's heartbeat goes over TCP) |
 | `s7/a/cmd`, `s7/a/part`, `s7/a/ack`, `s7/a/hb`, `s7/a/online` | same pattern for A | | | only if A uses MQTT |
 | `s7/bench/b/req/q0`, `s7/bench/b/req/q1` | gateway -> B | 0 / 1 | no | raw ATR bytes (benchmark) |
 | `s7/bench/b/resp/q0`, `s7/bench/b/resp/q1` | B -> gateway | 0 / 1 | no | raw ATR echo or NAK bytes |
-| `s7/b/online` | B -> all | 1 | **yes** | `online`; Last Will `offline` (B's MQTT session) |
+| `s7/b/online` | B -> all | 1 | **yes** | `online`; Last Will `offline` (B's MQTT session, used by the MQTT benchmark) |
+
+**Production link decision (Milestone 2):** jobs, commands and B's heartbeat stay on the custom TCP link (port 5000). The `s7/b/job`, `cmd`, `ack`, `result`, `hb` and `s7/a/*` topics were designed so the ACL is complete, but they are not used. The justification with our benchmark data is in the report (`docs/report/MCT431_M2_Report.docx`, section 10).
 
 For the benchmark, publisher and subscriber both use the QoS under test (the delivered QoS is the lower of the two). There is one topic pair per QoS because the ESP32 MQTT library does not tell B the QoS of a received message; B answers `.../q1` at QoS 1 and `.../q0` at QoS 0. The response time is measured when the **gateway application** receives B's answer, with `time.perf_counter`; the broker's PUBACK is not used as the response (it is recorded separately as "delivery").
 
@@ -264,7 +265,7 @@ Limits to state honestly: MQTT here runs without TLS, so the password and token 
 
 ## 10. Modbus TCP register map (ESP32 B is the server, unit id 1)
 
-Used for the production link only if the benchmark shows it is the right choice; the benchmark always uses it. Gateway = client. Addresses are 0-based protocol addresses. Each register is 16 bits; 32-bit values use two registers, **high word first**.
+Used by the benchmark. **Not used for production:** the benchmark showed that the custom TCP link is the better production link (report, section 10). The production part of this map (types 1-3) is the design we would use; it is not implemented on B. Gateway = client. Addresses are 0-based protocol addresses. Each register is 16 bits; 32-bit values use two registers, **high word first**.
 The server (ESP32 B) looks at the request block in its main loop, one request at a time, so a single "write multiple registers" request is seen as a whole (no half-written block).
 
 ### 10.1 Holding registers (gateway writes, function 16; B may be read with function 3)
@@ -313,7 +314,7 @@ A JOB/command is sent with one FC16 write of registers 0..8. A benchmark request
 5. Next request uses `REQ_SEQ + 1` (wrapping 65535 -> 1). `job_id` still keeps being unique even after the sequence wraps.
 6. Poll rate while waiting: about every 10 ms *(default)*; each read counts as one transaction in the benchmark's transaction count.
 
-**Implemented on B so far:** REQ_TYPE 4 (BENCH) only. Types 1-3 are answered with acceptance *rejected*, `REJECT_REASON` 2 (`bad_type`): production jobs use the TCP link until the production-link choice is made. A wrong `REQ_CRC` gives reason 1, a wrong `BENCH_LEN` reason 3.
+**Implemented on B so far:** REQ_TYPE 4 (BENCH) only. Types 1-3 are answered with acceptance *rejected*, `REJECT_REASON` 2 (`bad_type`): production jobs use the TCP link, which was chosen for production (report, section 10). A wrong `REQ_CRC` gives reason 1, a wrong `BENCH_LEN` reason 3.
 **Gateway side:** before its first request on a new connection, the gateway reads `ACK_SEQ` and `DONE_SEQ` and starts at the next number, so its first `REQ_SEQ` can never equal one B has already answered (B would treat it as a duplicate and leave the old answer in place). The benchmark client is pymodbus 3.17's `ModbusTcpClient` switched to its plain-socket code path (`_run_async = False`): the default path runs an async client on a hidden thread, which would put a thread hand-off inside every measured transaction and does not expose the socket for TCP_NODELAY.
 
 For the benchmark (`REQ_TYPE` 4): B checks the ATR (section 2), writes the echo (or NAK) to `RESP_DATA`/`RESP_LEN`, then sets `ACK_SEQ`, `ACK_STATUS` and finally `DONE_SEQ` last. The gateway reads RESP_LEN + RESP_DATA after `DONE_SEQ == REQ_SEQ`, and measures the time from just before the write to the end of the read that returned the matching response.

@@ -1,0 +1,29 @@
+{
+  "fault_first": 25,
+  "fault_every": 50,
+  "deadline_ms": 1000,
+  "protocols": [
+    "serial",
+    "tcp",
+    "udp",
+    "mqtt_qos0",
+    "mqtt_qos1",
+    "modbus"
+  ],
+  "sizes": [
+    64
+  ],
+  "rates": [
+    10
+  ],
+  "reps": 3,
+  "count": 500,
+  "faults": [
+    "omit",
+    "duplicate",
+    "corrupt",
+    "disconnect"
+  ],
+  "preset": "fault",
+  "first_rep": 2
+}

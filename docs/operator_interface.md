@@ -124,6 +124,15 @@ Everything below ran once, with the page driven by hand. Files are in `results/l
 
 What the page tests do **not** prove: nobody recorded the browser screen, so what the page looked like is not in the evidence; only what the gateway received and did is.
 
+### New dashboard, real batch (2026-12-24 07:34, real boards, real broker, hotspot)
+Page from the `bonus-dashboard` merge (`b48f4a7`); firmware `75c16fa` on A and B (from their heartbeats). Started by hand from the page in the browser on this PC (`who` = 127.0.0.1); a second browser (192.168.137.216) was also connected.
+
+| Test | Result | Evidence |
+|---|---|---|
+| 20 parts, cycle 500 ms, inspection 300 ms, N=7, K=3 | 17 PASS, 3 FAIL. **FAIL = parts 4, 11, 18** (jobs 6396, 6403, 6410), as the rule gives. Job ids 6393..6412. Took 10.35 s. `verify_server_log.py`: all 6 checks OK (one result per job, every verdict matches the rule with B's own N/K echo, counts add up, delivery + acceptance + completion once per job with no retry, no duplicate results). | `results/logs/20261224_073228_gateway.jsonl`, `..._operator_cmds.jsonl`, `..._server_verify.json`, `..._server_console.txt` |
+
+Found in this test and fixed: a page opened **after** a batch shows the counts correctly but cannot know the individual results (they are only pushed live). It said "Rejected part ids: none yet" next to 3 rejected parts. It now says the ids are not known on that page and points to the count. Again, nobody recorded the operator's screen; the gateway log is the evidence.
+
 ### Fixed (2026-12-24, see `docs/benchmark.md`): junk bytes when the USB serial port is opened
 The gateway now throws away what the port holds right after opening (plus anything arriving in the first 0.1 s) and logs how many bytes that was (`port_open` event, `discarded_bytes`). Junk that still arrives is logged as a **count**: at most one `junk` line per second with the number of pieces, the reasons and one sample, instead of one line per piece. The original description, kept for the record:
 Both gateway starts today (and the committed pause test `20261224_011111_prod_pause.jsonl`) logged thousands of `serial junk` records within the first 0.57 s after COM6 opened: 6,151 copies of the 17 bytes `,"state":"Idle"}` and 49 copies of the first 32 bytes of A's heartbeat, 6,200 records in all, before any real heartbeat arrived. That is about 100 KB in half a second, which a 115200-baud line cannot carry (about 11 KB/s), so it is not data from A. A plain read of the same port (A sends one clean 81-byte heartbeat per second) showed no junk, and 8 later opens of the gateway's serial code showed none either. So it happens only sometimes. Likely cause (not proven): the Windows driver of the CP210x USB bridge returns stale buffer contents right after the port opens. Effect: none on results. Every piece failed the JSON check, was counted as junk and never trusted. Side effect: it makes the gateway log about 90% junk. Not fixed yet.

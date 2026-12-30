@@ -2,7 +2,8 @@
 
 Example:
   python -m s7gw --serial COM6 --b-host station-b.local --target 20 --cycle-ms 500 --inspect-ms 300 --N 7 --K 3
-Run it from the gateway/ folder (so Python finds s7gw and s7proto)."""
+Run it from the gateway/ folder (so Python finds s7gw and s7proto).
+Bonus: --encrypt-b encrypts the production link to B (off by default)."""
 import argparse
 import asyncio
 import os
@@ -10,6 +11,7 @@ import sys
 import time
 from datetime import datetime
 
+from . import prodcrypt, secrets_file
 from .config import Config
 from .core import Gateway, Rejected, LinkDown, NoAck, NoCompletion, FAULT, RUNNING, PAUSED
 from .eventlog import EventLog
@@ -32,6 +34,8 @@ def parse_args():
     p.add_argument("--pause-at", type=float, default=None, help="test: pause after this many seconds")
     p.add_argument("--resume-after", type=float, default=3.0, help="test: resume this long after the pause")
     p.add_argument("--max-seconds", type=float, default=600)
+    p.add_argument("--encrypt-b", action="store_true",
+                   help="encrypt the production link to B (needs prod_key in secrets.json and PROD_ENCRYPT=1 in B)")
     return p.parse_args()
 
 
@@ -48,7 +52,17 @@ async def main():
     log.say(f"log file: {log_path}")
 
     gw.a.link = SerialLink(a.serial, cfg.serial_baud, log, gw.a.on_msg, gw.a.link_down, retry_s=cfg.serial_retry_s)
-    gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down, retry_s=cfg.tcp_retry_s)
+    b_key = None
+    if a.encrypt_b:  # Stop rather than silently fall back to plaintext.
+        try:
+            b_key = prodcrypt.load_key(secrets_file.load())
+        except ValueError as e:
+            log.say(f"--encrypt-b: {e}")
+            log.close()
+            return 2
+        log.say("production link to B: ENCRYPTED (AES-128-GCM)")
+    gw.b.link = TcpLink(a.b_host, a.b_port, log, gw.b.on_msg, gw.b.link_down, retry_s=cfg.tcp_retry_s,
+                        crypto_key=b_key)
     await gw.a.link.start()
     await gw.b.link.start()
     bg = [asyncio.create_task(gw.monitor()), asyncio.create_task(gw.dispatcher())]

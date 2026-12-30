@@ -11,3 +11,13 @@
 // #define MQTT_HOST "192.168.137.1"
 // #define MQTT_USER "station_b"
 // #define MQTT_PASS "<made by make_users.py>"
+
+// Optional encryption of the production link (bonus, off by default).
+// Do not type it by hand:  python gateway/make_prod_key.py  appends this line to your secrets.h.
+// Used only when B is built with -DPROD_ENCRYPT=1 (see include/bonus_config.h).
+// #define PROD_KEY_HEX "<32 hex characters, made by make_prod_key.py>"
+
+// Wireless update (OTA) password, bonus feature (docs/ota.md). Do not type it by hand:
+//   cd firmware/station_b ; python make_ota_pass.py
+// appends a random 24-character OTA_PASS here. Without OTA_PASS, OTA is simply off.
+// #define OTA_PASS "<made by make_ota_pass.py>"

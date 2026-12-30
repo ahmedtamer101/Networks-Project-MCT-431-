@@ -105,6 +105,7 @@ Skip anything else from M1.
 - `bench/`: test scripts, fault tests, analysis scripts. The benchmark harness itself (six transports, runner, fault injection, resumable campaigns) is `gateway/s7gw/bench/`, because the gateway runs it; see `docs/benchmark.md`.
 - `results/`: raw CSVs and captures from real runs only.
 - `docs/`: project PDF, diagrams, message specs, MQTT topics, Modbus register map, justification.
+- `docs/report/`: the Milestone 2 Word report, built by `docs/report/build_report.py` from `docs/report/figures/` (made by `bench/analyze.py` and `bench/diagrams.py` from `results/`). Production link chosen: retained custom TCP.
 - Mosquitto config in `mosquitto/` (`mosquitto.conf`, `acl` committed; password file git-ignored).
 
 ## Working style

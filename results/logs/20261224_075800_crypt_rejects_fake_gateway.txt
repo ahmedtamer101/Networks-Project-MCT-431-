@@ -1,0 +1,4 @@
+[wrong key] got B's hello
+[wrong key] B closed the connection: True after 0.01 s; frames from B after ours: 0
+[plaintext after hello] got B's hello
+[plaintext after hello] B closed the connection: True after 0.01 s; frames from B after ours: 0

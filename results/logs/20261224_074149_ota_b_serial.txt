@@ -1,0 +1,269 @@
+# serial log of COM5 @115200, started 2026-12-24T07:41:52 (reset at start)
+2026-12-24T07:41:52.622 �xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�x�xx�xets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.624 
+2026-12-24T07:41:52.625 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.625 
+2026-12-24T07:41:52.626 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.626 
+2026-12-24T07:41:52.626 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.626 
+2026-12-24T07:41:52.626 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.626 
+2026-12-24T07:41:52.627 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.627 
+2026-12-24T07:41:52.627 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.627 
+2026-12-24T07:41:52.628 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.628 
+2026-12-24T07:41:52.628 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.628 
+2026-12-24T07:41:52.628 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.629 
+2026-12-24T07:41:52.629 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.629 
+2026-12-24T07:41:52.630 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.630 
+2026-12-24T07:41:52.630 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.630 
+2026-12-24T07:41:52.631 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.631 
+2026-12-24T07:41:52.631 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.631 
+2026-12-24T07:41:52.632 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.632 
+2026-12-24T07:41:52.632 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.632 
+2026-12-24T07:41:52.633 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.633 
+2026-12-24T07:41:52.633 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.633 
+2026-12-24T07:41:52.634 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.634 
+2026-12-24T07:41:52.634 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.634 
+2026-12-24T07:41:52.635 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.635 
+2026-12-24T07:41:52.635 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.635 
+2026-12-24T07:41:52.635 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.635 
+2026-12-24T07:41:52.636 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.636 
+2026-12-24T07:41:52.636 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.636 
+2026-12-24T07:41:52.637 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.637 
+2026-12-24T07:41:52.637 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.637 
+2026-12-24T07:41:52.637 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.637 
+2026-12-24T07:41:52.638 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.638 
+2026-12-24T07:41:52.638 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.638 
+2026-12-24T07:41:52.639 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.639 
+2026-12-24T07:41:52.639 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.639 
+2026-12-24T07:41:52.640 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.640 
+2026-12-24T07:41:52.640 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.640 
+2026-12-24T07:41:52.641 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.641 
+2026-12-24T07:41:52.641 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.641 
+2026-12-24T07:41:52.641 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.641 
+2026-12-24T07:41:52.642 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.642 
+2026-12-24T07:41:52.642 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.642 
+2026-12-24T07:41:52.643 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.643 
+2026-12-24T07:41:52.643 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.643 
+2026-12-24T07:41:52.643 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.643 
+2026-12-24T07:41:52.644 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.644 
+2026-12-24T07:41:52.644 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.644 
+2026-12-24T07:41:52.645 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.645 
+2026-12-24T07:41:52.645 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.645 
+2026-12-24T07:41:52.645 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.645 
+2026-12-24T07:41:52.646 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.646 
+2026-12-24T07:41:52.646 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.646 
+2026-12-24T07:41:52.647 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.647 
+2026-12-24T07:41:52.647 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.647 
+2026-12-24T07:41:52.648 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.648 
+2026-12-24T07:41:52.648 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.648 
+2026-12-24T07:41:52.648 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.648 
+2026-12-24T07:41:52.649 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.649 
+2026-12-24T07:41:52.649 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.649 
+2026-12-24T07:41:52.650 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.650 
+2026-12-24T07:41:52.650 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.650 
+2026-12-24T07:41:52.650 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.650 
+2026-12-24T07:41:52.651 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.651 
+2026-12-24T07:41:52.651 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.651 
+2026-12-24T07:41:52.652 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.652 
+2026-12-24T07:41:52.652 rst:0x1 (POWERON_RESET),boot:0x13 ets Jul 29 2019 12:21:46
+2026-12-24T07:41:52.652 
+2026-12-24T07:41:52.653 rst:0x1 (POWERON_RESET),boot:0x13                                                               q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-24T07:41:52.653 mode:DIO, clock div:2
+2026-12-24T07:41:52.653 load:0x3fff0040,len:4632
+2026-12-24T07:41:52.653 load:0x40078000,len:15612
+2026-12-24T07:41:52.654 ho 0 tail 12 room 4
+2026-12-24T07:41:52.654 load:0x40080400,len:3248
+2026-12-24T07:41:52.654 entry 0x4008059c
+2026-12-24T07:41:53.255  
+2026-12-24T07:41:53.550 [531] station_b boot, firmware 0448d83
+2026-12-24T07:41:53.664 [643] Joining Wi-Fi (network name from secrets.h, not printed) ...
+2026-12-24T07:41:55.173 [2153] Wi-Fi OK. IP=192.168.137.132 RSSI=-13 dBm
+2026-12-24T07:41:55.178 [2157] mDNS name: station-b.local
+2026-12-24T07:41:55.179 [2159] TCP server listening on port 5000
+2026-12-24T07:41:55.192 [2167] OTA: on, UDP port 3232, password required, running from app0
+2026-12-24T07:41:55.196 [2169] BENCH responders up: TCP 5001, UDP 5002, Modbus 502, MQTT broker 192.168.137.1:1883
+2026-12-24T07:41:59.034 [6008] BENCH mqtt: cannot connect to 192.168.137.1:1883 (lastError -3, returnCode 0). Is the broker running? Retrying.
+2026-12-24T07:42:20.106 [27085] OTA: REJECTED, wrong password. Ignoring OTA for 5 s
+2026-12-24T07:42:26.607 [33587] OTA: REJECTED, wrong password. Ignoring OTA for 5 s
+2026-12-24T07:42:41.730 [48711] OTA: update started, production stopped
+2026-12-24T07:42:59.800 [66781] OTA: update received and checked, rebooting
+2026-12-24T07:42:59.975 ets Jul 29 2019 12:21:46
+2026-12-24T07:42:59.975 
+2026-12-24T07:42:59.981 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-12-24T07:42:59.981 configsip: 0, SPIWP:0xee
+2026-12-24T07:42:59.986 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-12-24T07:42:59.991 mode:DIO, clock div:2
+2026-12-24T07:42:59.992 load:0x3fff0040,len:4632
+2026-12-24T07:42:59.997 load:0x40078000,len:15612
+2026-12-24T07:42:59.997 ho 0 tail 12 room 4
+2026-12-24T07:42:59.997 load:0x40080400,len:3248
+2026-12-24T07:42:59.998 entry 0x4008059c
+2026-12-24T07:43:00.678  
+2026-12-24T07:43:00.964 [542] station_b boot, firmware 0448d83
+2026-12-24T07:43:01.070 [646] Joining Wi-Fi (network name from secrets.h, not printed) ...
+2026-12-24T07:43:02.579 [2156] Wi-Fi OK. IP=192.168.137.132 RSSI=-14 dBm
+2026-12-24T07:43:02.589 [2161] mDNS name: station-b.local
+2026-12-24T07:43:02.592 [2163] TCP server listening on port 5000
+2026-12-24T07:43:02.597 [2169] BENCH responders up: TCP 5001, UDP 5002, Modbus 502, MQTT broker 192.168.137.1:1883
+2026-12-24T07:43:02.602 [2172] OTA: on, UDP port 3232, password required, running from app1
+2026-12-24T07:43:06.436 [6008] BENCH mqtt: cannot connect to 192.168.137.1:1883 (lastError -3, returnCode 0). Is the broker running? Retrying.
+2026-12-24T07:43:31.111 [30689] Gateway connected from 192.168.137.1
+2026-12-24T07:43:32.120 [31690] TX {"v":1,"type":"hb","dev":"station_b","seq":0,"up_ms":31689,"state":"Idle","rule_set":false,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:32.174 [31751] RX {"v":1,"type":"set_rule","cmd_id":98,"N":7,"K":3}
+2026-12-24T07:43:32.185 [31753] TX {"v":1,"type":"ack","cmd_id":98,"status":"accepted"}
+2026-12-24T07:43:32.185 [31755] RULE applied N=7 K=3
+2026-12-24T07:43:32.188 [31757] TX {"v":1,"type":"done","cmd_id":98,"result":"applied"}
+2026-12-24T07:43:32.206 [31777] RX {"v":1,"type":"set_inspect_ms","cmd_id":99,"ms":300}
+2026-12-24T07:43:32.211 [31779] TX {"v":1,"type":"ack","cmd_id":99,"status":"accepted"}
+2026-12-24T07:43:32.211 [31781] INSPECT time set to 300 ms
+2026-12-24T07:43:32.215 [31783] TX {"v":1,"type":"done","cmd_id":99,"result":"applied"}
+2026-12-24T07:43:32.772 [32349] RX {"v":1,"type":"job","job_id":6413,"part_id":1}
+2026-12-24T07:43:32.777 [32350] TX {"v":1,"type":"ack","job_id":6413,"status":"accepted"}
+2026-12-24T07:43:33.074 [32651] VERDICT job=6413 part=1 N=7 K=3 -> PASS
+2026-12-24T07:43:33.080 [32651] TX {"v":1,"type":"result","job_id":6413,"part_id":1,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:33.120 [32690] TX {"v":1,"type":"hb","dev":"station_b","seq":1,"up_ms":32689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-15}
+2026-12-24T07:43:33.274 [32851] RX {"v":1,"type":"job","job_id":6414,"part_id":2}
+2026-12-24T07:43:33.280 [32852] TX {"v":1,"type":"ack","job_id":6414,"status":"accepted"}
+2026-12-24T07:43:33.576 [33153] VERDICT job=6414 part=2 N=7 K=3 -> PASS
+2026-12-24T07:43:33.582 [33154] TX {"v":1,"type":"result","job_id":6414,"part_id":2,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:33.778 [33355] RX {"v":1,"type":"job","job_id":6415,"part_id":3}
+2026-12-24T07:43:33.783 [33356] TX {"v":1,"type":"ack","job_id":6415,"status":"accepted"}
+2026-12-24T07:43:34.080 [33657] VERDICT job=6415 part=3 N=7 K=3 -> PASS
+2026-12-24T07:43:34.086 [33657] TX {"v":1,"type":"result","job_id":6415,"part_id":3,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:34.120 [33690] TX {"v":1,"type":"hb","dev":"station_b","seq":2,"up_ms":33689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-15}
+2026-12-24T07:43:34.283 [33859] RX {"v":1,"type":"job","job_id":6416,"part_id":4}
+2026-12-24T07:43:34.288 [33861] TX {"v":1,"type":"ack","job_id":6416,"status":"accepted"}
+2026-12-24T07:43:34.584 [34161] VERDICT job=6416 part=4 N=7 K=3 -> FAIL
+2026-12-24T07:43:34.590 [34161] TX {"v":1,"type":"result","job_id":6416,"part_id":4,"verdict":"FAIL","N":7,"K":3}
+2026-12-24T07:43:34.759 [34336] RX {"v":1,"type":"job","job_id":6417,"part_id":5}
+2026-12-24T07:43:34.764 [34337] TX {"v":1,"type":"ack","job_id":6417,"status":"accepted"}
+2026-12-24T07:43:35.060 [34637] VERDICT job=6417 part=5 N=7 K=3 -> PASS
+2026-12-24T07:43:35.066 [34637] TX {"v":1,"type":"result","job_id":6417,"part_id":5,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:35.120 [34690] TX {"v":1,"type":"hb","dev":"station_b","seq":3,"up_ms":34689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-13}
+2026-12-24T07:43:35.260 [34837] RX {"v":1,"type":"job","job_id":6418,"part_id":6}
+2026-12-24T07:43:35.265 [34838] TX {"v":1,"type":"ack","job_id":6418,"status":"accepted"}
+2026-12-24T07:43:35.562 [35139] VERDICT job=6418 part=6 N=7 K=3 -> PASS
+2026-12-24T07:43:35.568 [35139] TX {"v":1,"type":"result","job_id":6418,"part_id":6,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:35.760 [35337] RX {"v":1,"type":"job","job_id":6419,"part_id":7}
+2026-12-24T07:43:35.765 [35338] TX {"v":1,"type":"ack","job_id":6419,"status":"accepted"}
+2026-12-24T07:43:36.061 [35638] VERDICT job=6419 part=7 N=7 K=3 -> PASS
+2026-12-24T07:43:36.067 [35638] TX {"v":1,"type":"result","job_id":6419,"part_id":7,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:36.121 [35691] TX {"v":1,"type":"hb","dev":"station_b","seq":4,"up_ms":35689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:36.260 [35837] RX {"v":1,"type":"job","job_id":6420,"part_id":8}
+2026-12-24T07:43:36.266 [35839] TX {"v":1,"type":"ack","job_id":6420,"status":"accepted"}
+2026-12-24T07:43:36.562 [36139] VERDICT job=6420 part=8 N=7 K=3 -> PASS
+2026-12-24T07:43:36.568 [36140] TX {"v":1,"type":"result","job_id":6420,"part_id":8,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:36.760 [36337] RX {"v":1,"type":"job","job_id":6421,"part_id":9}
+2026-12-24T07:43:36.765 [36338] TX {"v":1,"type":"ack","job_id":6421,"status":"accepted"}
+2026-12-24T07:43:37.062 [36639] VERDICT job=6421 part=9 N=7 K=3 -> PASS
+2026-12-24T07:43:37.068 [36639] TX {"v":1,"type":"result","job_id":6421,"part_id":9,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:37.120 [36690] TX {"v":1,"type":"hb","dev":"station_b","seq":5,"up_ms":36689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:37.260 [36837] RX {"v":1,"type":"job","job_id":6422,"part_id":10}
+2026-12-24T07:43:37.266 [36838] TX {"v":1,"type":"ack","job_id":6422,"status":"accepted"}
+2026-12-24T07:43:37.561 [37139] VERDICT job=6422 part=10 N=7 K=3 -> PASS
+2026-12-24T07:43:37.568 [37139] TX {"v":1,"type":"result","job_id":6422,"part_id":10,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:37.759 [37336] RX {"v":1,"type":"job","job_id":6423,"part_id":11}
+2026-12-24T07:43:37.764 [37337] TX {"v":1,"type":"ack","job_id":6423,"status":"accepted"}
+2026-12-24T07:43:38.061 [37638] VERDICT job=6423 part=11 N=7 K=3 -> FAIL
+2026-12-24T07:43:38.067 [37638] TX {"v":1,"type":"result","job_id":6423,"part_id":11,"verdict":"FAIL","N":7,"K":3}
+2026-12-24T07:43:38.119 [37690] TX {"v":1,"type":"hb","dev":"station_b","seq":6,"up_ms":37689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:38.260 [37837] RX {"v":1,"type":"job","job_id":6424,"part_id":12}
+2026-12-24T07:43:38.265 [37838] TX {"v":1,"type":"ack","job_id":6424,"status":"accepted"}
+2026-12-24T07:43:38.562 [38139] VERDICT job=6424 part=12 N=7 K=3 -> PASS
+2026-12-24T07:43:38.569 [38139] TX {"v":1,"type":"result","job_id":6424,"part_id":12,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:38.762 [38339] RX {"v":1,"type":"job","job_id":6425,"part_id":13}
+2026-12-24T07:43:38.767 [38340] TX {"v":1,"type":"ack","job_id":6425,"status":"accepted"}
+2026-12-24T07:43:39.064 [38641] VERDICT job=6425 part=13 N=7 K=3 -> PASS
+2026-12-24T07:43:39.070 [38641] TX {"v":1,"type":"result","job_id":6425,"part_id":13,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:39.119 [38690] TX {"v":1,"type":"hb","dev":"station_b","seq":7,"up_ms":38689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:39.260 [38837] RX {"v":1,"type":"job","job_id":6426,"part_id":14}
+2026-12-24T07:43:39.265 [38838] TX {"v":1,"type":"ack","job_id":6426,"status":"accepted"}
+2026-12-24T07:43:39.562 [39139] VERDICT job=6426 part=14 N=7 K=3 -> PASS
+2026-12-24T07:43:39.568 [39140] TX {"v":1,"type":"result","job_id":6426,"part_id":14,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:39.774 [39350] RX {"v":1,"type":"job","job_id":6427,"part_id":15}
+2026-12-24T07:43:39.779 [39352] TX {"v":1,"type":"ack","job_id":6427,"status":"accepted"}
+2026-12-24T07:43:40.075 [39652] VERDICT job=6427 part=15 N=7 K=3 -> PASS
+2026-12-24T07:43:40.081 [39652] TX {"v":1,"type":"result","job_id":6427,"part_id":15,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:40.120 [39690] TX {"v":1,"type":"hb","dev":"station_b","seq":8,"up_ms":39689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:40.272 [39849] RX {"v":1,"type":"job","job_id":6428,"part_id":16}
+2026-12-24T07:43:40.278 [39850] TX {"v":1,"type":"ack","job_id":6428,"status":"accepted"}
+2026-12-24T07:43:40.574 [40151] VERDICT job=6428 part=16 N=7 K=3 -> PASS
+2026-12-24T07:43:40.580 [40151] TX {"v":1,"type":"result","job_id":6428,"part_id":16,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:40.760 [40337] RX {"v":1,"type":"job","job_id":6429,"part_id":17}
+2026-12-24T07:43:40.765 [40338] TX {"v":1,"type":"ack","job_id":6429,"status":"accepted"}
+2026-12-24T07:43:41.062 [40639] VERDICT job=6429 part=17 N=7 K=3 -> PASS
+2026-12-24T07:43:41.068 [40639] TX {"v":1,"type":"result","job_id":6429,"part_id":17,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:41.120 [40690] TX {"v":1,"type":"hb","dev":"station_b","seq":9,"up_ms":40689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:41.260 [40837] RX {"v":1,"type":"job","job_id":6430,"part_id":18}
+2026-12-24T07:43:41.265 [40838] TX {"v":1,"type":"ack","job_id":6430,"status":"accepted"}
+2026-12-24T07:43:41.562 [41139] VERDICT job=6430 part=18 N=7 K=3 -> FAIL
+2026-12-24T07:43:41.568 [41139] TX {"v":1,"type":"result","job_id":6430,"part_id":18,"verdict":"FAIL","N":7,"K":3}
+2026-12-24T07:43:41.760 [41337] RX {"v":1,"type":"job","job_id":6431,"part_id":19}
+2026-12-24T07:43:41.765 [41338] TX {"v":1,"type":"ack","job_id":6431,"status":"accepted"}
+2026-12-24T07:43:42.061 [41639] VERDICT job=6431 part=19 N=7 K=3 -> PASS
+2026-12-24T07:43:42.068 [41639] TX {"v":1,"type":"result","job_id":6431,"part_id":19,"verdict":"PASS","N":7,"K":3}
+2026-12-24T07:43:42.120 [41690] TX {"v":1,"type":"hb","dev":"station_b","seq":10,"up_ms":41689,"state":"Idle","rule_set":true,"busy":false,"fw":"0448d83","rssi":-14}
+2026-12-24T07:43:42.260 [41837] RX {"v":1,"type":"job","job_id":6432,"part_id":20}
+2026-12-24T07:43:42.265 [41838] TX {"v":1,"type":"ack","job_id":6432,"status":"accepted"}
+2026-12-24T07:43:42.562 [42139] VERDICT job=6432 part=20 N=7 K=3 -> PASS
+2026-12-24T07:43:42.568 [42140] TX {"v":1,"type":"result","job_id":6432,"part_id":20,"verdict":"PASS","N":7,"K":3}

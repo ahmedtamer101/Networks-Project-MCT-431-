@@ -2,6 +2,8 @@
 
 Message formats are in `docs/messages.md` (sections 3, 4, 5, 6, 7, 8). This file is only how to set up and run it.
 
+**Milestone 2 decision:** the B <-> gateway production link stays on this custom TCP link. It was chosen after benchmarking it against MQTT QoS 1 and Modbus TCP (and UDP); the data and the argument are in `docs/report/MCT431_M2_Report.docx`, section 10. A and B never talk directly: a part goes A -> gateway queue -> B (the PDF allows "via gateway", so no ESP-NOW or BLE is used).
+
 ## What talks to what
 | Link | Medium | Framing | Who is server |
 |---|---|---|---|

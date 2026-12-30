@@ -1,0 +1,55 @@
+{"t":0.000278,"wall":"2026-12-24T07:59:46.229","link":"gw","dir":"evt","event":"run_config","args":{"serial":"COM6","b_host":"station-b.local","b_port":5000,"target":3,"cycle_ms":500,"inspect_ms":300,"N":7,"K":3,"queue_cap":16,"log":"../results/logs/20261224_075943_crypt_wrongkey_gateway.jsonl","pause_at":null,"resume_after":3.0,"max_seconds":8.0,"encrypt_b":true},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5}}
+{"t":0.000408,"wall":"2026-12-24T07:59:46.229","link":"gw","dir":"info","text":"log file: ../results/logs/20261224_075943_crypt_wrongkey_gateway.jsonl"}
+{"t":0.002712,"wall":"2026-12-24T07:59:46.231","link":"gw","dir":"info","text":"production link to B: ENCRYPTED (AES-128-GCM)"}
+{"t":0.003485,"wall":"2026-12-24T07:59:46.232","link":"gw","dir":"info","text":"waiting for A (serial) and B (Wi-Fi TCP) heartbeats ..."}
+{"t":0.129565,"wall":"2026-12-24T07:59:46.358","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.609615,"wall":"2026-12-24T07:59:46.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20812,"up_ms":20813133,"state":"Idle","fw":"75c16fa"}}
+{"t":0.779783,"wall":"2026-12-24T07:59:47.008","link":"gw","dir":"info","text":"A connected (heartbeat OK)"}
+{"t":0.779926,"wall":"2026-12-24T07:59:47.009","link":"gw","dir":"evt","event":"connected","dev":"A"}
+{"t":1.00972,"wall":"2026-12-24T07:59:47.238","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=399ms B_hb=Nonems"}
+{"t":1.609743,"wall":"2026-12-24T07:59:47.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20813,"up_ms":20814133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.011386,"wall":"2026-12-24T07:59:48.240","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=401ms B_hb=Nonems"}
+{"t":2.6095,"wall":"2026-12-24T07:59:48.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20814,"up_ms":20815133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.963118,"wall":"2026-12-24T07:59:49.192","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":2.963176,"wall":"2026-12-24T07:59:49.192","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":3.012476,"wall":"2026-12-24T07:59:49.241","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=402ms B_hb=Nonems"}
+{"t":3.609585,"wall":"2026-12-24T07:59:49.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20815,"up_ms":20816133,"state":"Idle","fw":"75c16fa"}}
+{"t":3.96475,"wall":"2026-12-24T07:59:50.193","link":"tcp","dir":"evt","event":"crypto_fail","why":"authentication failed (forged, corrupted, replayed, reordered or wrong key)"}
+{"t":3.964979,"wall":"2026-12-24T07:59:50.194","link":"gw","dir":"info","text":"B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting"}
+{"t":3.965112,"wall":"2026-12-24T07:59:50.194","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":4.018572,"wall":"2026-12-24T07:59:50.247","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=406ms B_hb=Nonems"}
+{"t":4.609609,"wall":"2026-12-24T07:59:50.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20816,"up_ms":20817133,"state":"Idle","fw":"75c16fa"}}
+{"t":4.726786,"wall":"2026-12-24T07:59:50.955","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":4.726895,"wall":"2026-12-24T07:59:50.956","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":5.033724,"wall":"2026-12-24T07:59:51.262","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=423ms B_hb=Nonems"}
+{"t":5.609683,"wall":"2026-12-24T07:59:51.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20817,"up_ms":20818133,"state":"Idle","fw":"75c16fa"}}
+{"t":5.736832,"wall":"2026-12-24T07:59:51.965","link":"tcp","dir":"evt","event":"crypto_fail","why":"authentication failed (forged, corrupted, replayed, reordered or wrong key)"}
+{"t":5.736986,"wall":"2026-12-24T07:59:51.966","link":"gw","dir":"info","text":"B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting"}
+{"t":5.737072,"wall":"2026-12-24T07:59:51.966","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":6.036711,"wall":"2026-12-24T07:59:52.265","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=426ms B_hb=Nonems"}
+{"t":6.522236,"wall":"2026-12-24T07:59:52.751","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":6.522311,"wall":"2026-12-24T07:59:52.751","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":6.609629,"wall":"2026-12-24T07:59:52.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20818,"up_ms":20819133,"state":"Idle","fw":"75c16fa"}}
+{"t":7.042379,"wall":"2026-12-24T07:59:53.271","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=432ms B_hb=Nonems"}
+{"t":7.532755,"wall":"2026-12-24T07:59:53.761","link":"tcp","dir":"evt","event":"crypto_fail","why":"authentication failed (forged, corrupted, replayed, reordered or wrong key)"}
+{"t":7.532864,"wall":"2026-12-24T07:59:53.761","link":"gw","dir":"info","text":"B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting"}
+{"t":7.532912,"wall":"2026-12-24T07:59:53.762","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":7.609759,"wall":"2026-12-24T07:59:53.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20819,"up_ms":20820133,"state":"Idle","fw":"75c16fa"}}
+{"t":8.050803,"wall":"2026-12-24T07:59:54.279","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=440ms B_hb=Nonems"}
+{"t":8.280652,"wall":"2026-12-24T07:59:54.509","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":8.280725,"wall":"2026-12-24T07:59:54.509","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":8.609682,"wall":"2026-12-24T07:59:54.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20820,"up_ms":20821133,"state":"Idle","fw":"75c16fa"}}
+{"t":9.066946,"wall":"2026-12-24T07:59:55.296","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=456ms B_hb=Nonems"}
+{"t":9.30302,"wall":"2026-12-24T07:59:55.532","link":"tcp","dir":"evt","event":"crypto_fail","why":"authentication failed (forged, corrupted, replayed, reordered or wrong key)"}
+{"t":9.303173,"wall":"2026-12-24T07:59:55.532","link":"gw","dir":"info","text":"B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting"}
+{"t":9.303237,"wall":"2026-12-24T07:59:55.532","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":9.609813,"wall":"2026-12-24T07:59:55.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20821,"up_ms":20822133,"state":"Idle","fw":"75c16fa"}}
+{"t":10.075767,"wall":"2026-12-24T07:59:56.304","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=465ms B_hb=Nonems"}
+{"t":10.0802,"wall":"2026-12-24T07:59:56.309","link":"tcp","dir":"evt","event":"encrypted_session_up"}
+{"t":10.080311,"wall":"2026-12-24T07:59:56.309","link":"tcp","dir":"evt","event":"connected","peer":"station-b.local:5000","encrypted":true}
+{"t":10.609728,"wall":"2026-12-24T07:59:56.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20822,"up_ms":20823133,"state":"Idle","fw":"75c16fa"}}
+{"t":11.082879,"wall":"2026-12-24T07:59:57.312","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=473ms B_hb=Nonems"}
+{"t":11.093939,"wall":"2026-12-24T07:59:57.323","link":"tcp","dir":"evt","event":"crypto_fail","why":"authentication failed (forged, corrupted, replayed, reordered or wrong key)"}
+{"t":11.094024,"wall":"2026-12-24T07:59:57.323","link":"gw","dir":"info","text":"B link: encryption check failed (authentication failed (forged, corrupted, replayed, reordered or wrong key)): reconnecting"}
+{"t":11.094073,"wall":"2026-12-24T07:59:57.323","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":11.609858,"wall":"2026-12-24T07:59:57.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20823,"up_ms":20824133,"state":"Idle","fw":"75c16fa"}}

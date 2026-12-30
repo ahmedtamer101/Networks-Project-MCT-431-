@@ -37,16 +37,3 @@ topic read s7/op/ack
 
 user viewer
 topic read s7/gw/#
-
-# Throwaway user for Wireshark captures only (its password is in clear text in a capture).
-# Same rights as the gateway for the MQTT benchmark and nothing else. Not for real use.
-user captest
-topic write s7/bench/b/req/#
-topic read s7/bench/b/resp/#
-
-# Throwaway user for the Wireshark capture of an unauthorised operator command (captures only).
-# Same MQTT rights as the operator user. Not for real use.
-user captop
-topic write s7/op/cmd
-topic read s7/gw/#
-topic read s7/op/ack

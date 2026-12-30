@@ -1,0 +1,60 @@
+{"t":0.01403,"wall":"2026-12-24T07:55:48.627","link":"gw","dir":"evt","event":"run_config","args":{"serial":"COM6","b_host":"station-b.local","b_port":5000,"target":3,"cycle_ms":500,"inspect_ms":300,"N":7,"K":3,"queue_cap":16,"log":"../results/logs/20261224_075548_crypt_gw_only_gateway.jsonl","pause_at":null,"resume_after":3.0,"max_seconds":8.0,"encrypt_b":true},"cfg":{"queue_capacity":16,"ack_timeout_s":1.0,"max_retries":3,"completion_slack_s":5.0,"max_result_age_s":10.0,"hb_timeout_s":3.0,"serial_baud":115200,"serial_retry_s":0.25,"tcp_retry_s":0.5}}
+{"t":0.014298,"wall":"2026-12-24T07:55:48.627","link":"gw","dir":"info","text":"log file: ../results/logs/20261224_075548_crypt_gw_only_gateway.jsonl"}
+{"t":0.030991,"wall":"2026-12-24T07:55:48.644","link":"gw","dir":"info","text":"production link to B: ENCRYPTED (AES-128-GCM)"}
+{"t":0.032419,"wall":"2026-12-24T07:55:48.645","link":"gw","dir":"info","text":"waiting for A (serial) and B (Wi-Fi TCP) heartbeats ..."}
+{"t":0.149087,"wall":"2026-12-24T07:55:48.762","link":"serial","dir":"evt","event":"port_open","port":"COM6","discarded_bytes":0}
+{"t":0.224798,"wall":"2026-12-24T07:55:48.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20574,"up_ms":20575133,"state":"Idle","fw":"75c16fa"}}
+{"t":0.301533,"wall":"2026-12-24T07:55:48.914","link":"gw","dir":"info","text":"A connected (heartbeat OK)"}
+{"t":0.301674,"wall":"2026-12-24T07:55:48.914","link":"gw","dir":"evt","event":"connected","dev":"A"}
+{"t":1.039105,"wall":"2026-12-24T07:55:49.652","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=813ms B_hb=Nonems"}
+{"t":1.224248,"wall":"2026-12-24T07:55:49.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20575,"up_ms":20576133,"state":"Idle","fw":"75c16fa"}}
+{"t":2.044092,"wall":"2026-12-24T07:55:50.657","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=819ms B_hb=Nonems"}
+{"t":2.224253,"wall":"2026-12-24T07:55:50.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20576,"up_ms":20577133,"state":"Idle","fw":"75c16fa"}}
+{"t":3.004781,"wall":"2026-12-24T07:55:51.618","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":3.004941,"wall":"2026-12-24T07:55:51.618","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":3.005019,"wall":"2026-12-24T07:55:51.618","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":3.058145,"wall":"2026-12-24T07:55:51.671","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=833ms B_hb=Nonems"}
+{"t":3.224932,"wall":"2026-12-24T07:55:51.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20577,"up_ms":20578133,"state":"Idle","fw":"75c16fa"}}
+{"t":3.879659,"wall":"2026-12-24T07:55:52.492","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":3.882199,"wall":"2026-12-24T07:55:52.495","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":3.882344,"wall":"2026-12-24T07:55:52.495","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":4.062611,"wall":"2026-12-24T07:55:52.675","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=837ms B_hb=Nonems"}
+{"t":4.22479,"wall":"2026-12-24T07:55:52.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20578,"up_ms":20579133,"state":"Idle","fw":"75c16fa"}}
+{"t":4.643401,"wall":"2026-12-24T07:55:53.256","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":4.643667,"wall":"2026-12-24T07:55:53.256","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":4.643931,"wall":"2026-12-24T07:55:53.257","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":5.079037,"wall":"2026-12-24T07:55:53.692","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=853ms B_hb=Nonems"}
+{"t":5.2249,"wall":"2026-12-24T07:55:53.838","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20579,"up_ms":20580133,"state":"Idle","fw":"75c16fa"}}
+{"t":5.387678,"wall":"2026-12-24T07:55:54.000","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":5.387903,"wall":"2026-12-24T07:55:54.001","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":5.388001,"wall":"2026-12-24T07:55:54.001","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":6.090028,"wall":"2026-12-24T07:55:54.703","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=864ms B_hb=Nonems"}
+{"t":6.135853,"wall":"2026-12-24T07:55:54.749","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":6.136125,"wall":"2026-12-24T07:55:54.749","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":6.136244,"wall":"2026-12-24T07:55:54.749","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":6.224777,"wall":"2026-12-24T07:55:54.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20580,"up_ms":20581133,"state":"Idle","fw":"75c16fa"}}
+{"t":6.924398,"wall":"2026-12-24T07:55:55.537","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":6.924629,"wall":"2026-12-24T07:55:55.537","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":6.924734,"wall":"2026-12-24T07:55:55.537","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":7.099498,"wall":"2026-12-24T07:55:55.712","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=874ms B_hb=Nonems"}
+{"t":7.224445,"wall":"2026-12-24T07:55:55.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20581,"up_ms":20582133,"state":"Idle","fw":"75c16fa"}}
+{"t":7.697376,"wall":"2026-12-24T07:55:56.310","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":7.697614,"wall":"2026-12-24T07:55:56.310","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":7.697719,"wall":"2026-12-24T07:55:56.310","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":8.10843,"wall":"2026-12-24T07:55:56.721","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=883ms B_hb=Nonems"}
+{"t":8.224573,"wall":"2026-12-24T07:55:56.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20582,"up_ms":20583133,"state":"Idle","fw":"75c16fa"}}
+{"t":8.475404,"wall":"2026-12-24T07:55:57.088","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":8.475623,"wall":"2026-12-24T07:55:57.088","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":8.475709,"wall":"2026-12-24T07:55:57.088","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":9.119422,"wall":"2026-12-24T07:55:57.732","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=894ms B_hb=Nonems"}
+{"t":9.224616,"wall":"2026-12-24T07:55:57.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20583,"up_ms":20584133,"state":"Idle","fw":"75c16fa"}}
+{"t":9.264524,"wall":"2026-12-24T07:55:57.877","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":9.264902,"wall":"2026-12-24T07:55:57.878","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":9.265037,"wall":"2026-12-24T07:55:57.878","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":10.035217,"wall":"2026-12-24T07:55:58.648","link":"tcp","dir":"evt","event":"crypto_fail","why":"expected the peer's hello (is encryption on at both ends?)"}
+{"t":10.035476,"wall":"2026-12-24T07:55:58.648","link":"gw","dir":"info","text":"B link: encryption check failed (expected the peer's hello (is encryption on at both ends?)): reconnecting"}
+{"t":10.035587,"wall":"2026-12-24T07:55:58.648","link":"tcp","dir":"evt","event":"disconnected"}
+{"t":10.12157,"wall":"2026-12-24T07:55:58.734","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=896ms B_hb=Nonems"}
+{"t":10.224111,"wall":"2026-12-24T07:55:58.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20584,"up_ms":20585133,"state":"Idle","fw":"75c16fa"}}
+{"t":11.129684,"wall":"2026-12-24T07:55:59.742","link":"gw","dir":"info","text":"Idle    produced=0 inspected=0 PASS=0 FAIL=0 queue=0/16 A_hb=905ms B_hb=Nonems"}
+{"t":11.224518,"wall":"2026-12-24T07:55:59.837","link":"serial","dir":"rx","msg":{"v":1,"type":"hb","dev":"station_a","seq":20585,"up_ms":20586133,"state":"Idle","fw":"75c16fa"}}
